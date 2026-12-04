@@ -15,6 +15,7 @@ const pages = [
 
 export default function App() {
   const [page, setPage] = useState<(typeof pages)[number]['id']>('scan')
+  const [cameraOpen, setCameraOpen] = useState(false)
   const [preferences, setPreferences] = useState(readPreferences)
   const { language } = preferences
   const t: Translate = message => translate(language, message)
@@ -37,13 +38,13 @@ export default function App() {
         </a>
         <nav aria-label={t('Основное меню')}>
           {pages.map(item => <button key={item.id} aria-current={page === item.id ? 'page' : undefined}
-            onClick={() => setPage(item.id)}>{t(item.label)}</button>)}
+            onClick={() => { if (item.id !== 'scan') setCameraOpen(false); setPage(item.id) }}>{t(item.label)}</button>)}
         </nav>
       </div>
     </header>
     <main>
       {mockMode && <p className="mock-notice">{t('Тестовый режим · рамки и счётчики заданы заранее')}</p>}
-      <div hidden={page !== 'scan'}><Scan t={t} language={language} /></div>
+      <div hidden={page !== 'scan'}><Scan t={t} language={language} cameraOpen={cameraOpen} setCameraOpen={setCameraOpen} /></div>
       {page === 'history' && <History t={t} language={language} />}
       {page === 'settings' && <Settings preferences={preferences} update={setPreferences} t={t} />}
     </main>

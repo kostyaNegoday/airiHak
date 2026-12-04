@@ -99,7 +99,11 @@ h2 { font-size: 1.2rem; }
   box-shadow: var(--shadow);
 }
 .drop-zone strong { font-size: 1.2rem; }
-.drop-zone button { margin-top: .35rem; }
+.drop-zone .photo-actions { justify-content: center; margin-top: .35rem; }
+.photo-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.camera { display: grid; gap: 1rem; }
+.camera video { width: 100%; aspect-ratio: 4 / 3; max-height: 65vh; object-fit: contain; border-radius: .75rem; background: var(--subtle); }
+.camera .error { margin-block: 0; }
 .photo-tip {
   margin-top: var(--space);
   display: flex;
