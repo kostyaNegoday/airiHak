@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from collections import Counter
+from math import isfinite
 from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
@@ -21,11 +22,14 @@ def ground_truth(path: Path, size: tuple[int, int]) -> list[tuple[int, np.ndarra
     for line in path.read_text().splitlines():
         if not line.strip():
             continue
-        category, x, y, w, h = map(float, line.split())
-        if int(category) != category or not 0 <= category < len(CLASSES) or min(w, h) <= 0:
+        category, x, y, w, h = values = tuple(map(float, line.split()))
+        left, top, right, bottom = x - w / 2, y - h / 2, x + w / 2, y + h / 2
+        if (not all(map(isfinite, values)) or not category.is_integer()
+                or not 0 <= category < len(CLASSES) or min(w, h) <= 0
+                or min(left, top) < -1e-6 or max(right, bottom) > 1 + 1e-6):
             raise ValueError(f"Invalid annotation: {path}: {line}")
-        objects.append((int(category), np.array([(x-w/2)*width, (y-h/2)*height,
-                                                (x+w/2)*width, (y+h/2)*height])))
+        normalized = np.clip([left, top, right, bottom], 0, 1)
+        objects.append((int(category), normalized * [width, height, width, height]))
     return objects
 
 

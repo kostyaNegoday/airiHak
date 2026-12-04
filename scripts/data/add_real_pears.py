@@ -82,6 +82,8 @@ def main():
     args.out.mkdir(parents=True, exist_ok=False)
     for child in ("images", "labels"):
         shutil.copytree(args.base / child, args.out / child, ignore=shutil.ignore_patterns("*.cache"))
+    for metadata in args.base.glob("*.json"):
+        shutil.copyfile(metadata, args.out / metadata.name)
     for image, annotation, name, _ in pears + negatives:
         shutil.copyfile(image, args.out / "images/train" / (name + image.suffix))
         shutil.copyfile(annotation, args.out / "labels/train" / (name + ".txt"))
