@@ -37,12 +37,10 @@ export default function Settings({ preferences, update, t }: {
       <Setting name="language" label={t('Язык')} value={preferences.language}
         onChange={language => update({ ...preferences, language })}
         options={[{ value: 'ru', label: 'Русский' }, { value: 'en', label: 'English' }]} />
-      <Setting name="text-size" label={t('Размер текста')} value={preferences.textSize}
-        onChange={textSize => update({ ...preferences, textSize })}
+      <Setting name="interface-size" label={t('Масштаб интерфейса')} value={preferences.interfaceSize}
+        onChange={interfaceSize => update({ ...preferences, interfaceSize })}
+        hint={t('Меняет размер текста, кнопок и карточек.')}
         options={[{ value: 'small', label: t('Мелкий') }, { value: 'standard', label: t('Обычный') }, { value: 'large', label: t('Крупный') }]} />
-      <Setting name="layout-size" label={t('Размер элементов')} value={preferences.layoutSize}
-        onChange={layoutSize => update({ ...preferences, layoutSize })} hint={t('Меняет размер кнопок, карточек и отступов.')}
-        options={[{ value: 'compact', label: t('Компактный') }, { value: 'standard', label: t('Обычный') }, { value: 'roomy', label: t('Просторный') }]} />
     </div>
   </>
 }
