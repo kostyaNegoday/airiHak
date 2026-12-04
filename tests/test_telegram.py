@@ -57,7 +57,7 @@ class TelegramTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(request.url.path.endswith("/sendMessage"))
             reply = json.loads(request.content)
             self.assertEqual(reply["chat_id"], 123)
-            self.assertIn("Привет! Я AIRI", reply["text"])
+            self.assertIn("Привет! Пришли фото", reply["text"])
             self.assertIn("JPEG/PNG", reply["text"])
             return httpx.Response(200, json={"ok": True, "result": {}})
 

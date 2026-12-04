@@ -11,7 +11,7 @@ from ml.detector import ImageError
 logger = logging.getLogger("uvicorn.error").getChild("telegram")
 API = "https://api.telegram.org"
 START = (
-    "Привет! Я AIRI и считаю фрукты на фото.\n\n"
+    "Привет! Пришли фото, и я посчитаю фрукты.\n\n"
     "Пришли снимок или файл JPEG/PNG до 15 МиБ. "
     "Я посчитаю яблоки, бананы и апельсины и пришлю результат текстом.\n\n"
     "Для нового подсчёта просто пришли следующее фото."

@@ -30,14 +30,14 @@ export default function App() {
 
   useLayoutEffect(() => {
     const active = pages.find(item => item.id === page) ?? pages[0]
-    document.title = 'AIRI · ' + translate(language, active.title)
+    document.title = translate(language, active.title)
   }, [language, page])
 
   return <>
     <header className="topbar">
       <div className="topbar-inner">
-        <a className="brand" href="./" aria-label={t('AIRI, главная')}>
-          <span className="brand-icon frame-markers" aria-hidden="true"><i /><i /><i /><i /></span>AIRI
+        <a className="brand" href="./" aria-label={t('Распознавание фруктов, главная')}>
+          <span className="brand-icon frame-markers" aria-hidden="true"><i /><i /><i /><i /></span>{t('Фрукты')}
         </a>
         <nav aria-label={t('Основное меню')}>
           {pages.map(item => <button key={item.id} disabled={item.id === 'history' && !mockMode} aria-current={page === item.id ? 'page' : undefined}

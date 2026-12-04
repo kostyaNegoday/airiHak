@@ -41,7 +41,8 @@ export function savePreferences(preferences: Preferences) {
 }
 
 const english = {
-  'AIRI, главная': 'AIRI, home',
+  'Распознавание фруктов, главная': 'Fruit Detector, home',
+  'Фрукты': 'Fruit Detector',
   'Основное меню': 'Main navigation',
   'Проверка': 'Check',
   'История': 'History',
