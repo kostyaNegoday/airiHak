@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
@@ -34,6 +35,16 @@ class Settings(BaseSettings):
     max_upload_bytes: PositiveInt = 15_728_640
     max_image_pixels: PositiveInt = 25_000_000
     draft_ttl_hours: PositiveInt = 24
+    telegram_bot_token: SecretStr | None = None
+
+    @field_validator("telegram_bot_token")
+    @classmethod
+    def validate_telegram_token(cls, value: SecretStr | None) -> SecretStr | None:
+        if value is None or not value.get_secret_value():
+            return None
+        if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", value.get_secret_value()):
+            raise ValueError("Invalid Telegram bot token format")
+        return value
 
     @field_validator("postgres_password")
     @classmethod

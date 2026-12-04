@@ -14,6 +14,7 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
   cameraOpen: boolean
   setCameraOpen: (open: boolean) => void
 }) {
+  const [showBoxes, setShowBoxes] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const busy = useRef(false)
   const [scene, setScene] = useState<Scene | null>(null)
@@ -26,6 +27,7 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
     if (busy.current) return
     setCameraOpen(false)
     setScene(null)
+    setShowBoxes(false)
     setFilename(file.name)
     setError('')
     if (!/^(image\/jpeg|image\/png)$/.test(file.type) && (file.type || !/\.(jpe?g|png)$/i.test(file.name))) {
@@ -67,13 +69,17 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
   return <>
     <header className="page-title">
       <h1>{t('Проверка выкладки')}</h1>
-      <p>{t('Загрузите фото, чтобы посчитать видимые фрукты.')}</p>
+      <p>{t('Выберите фото или сделайте снимок, чтобы посчитать фрукты.')}</p>
     </header>
     <div className="workspace">
       <section className="panel preview" aria-labelledby="photo-heading">
         <div className="panel-heading">
           <h2 id="photo-heading">{t('Фото выкладки')}</h2>
           {scene && !cameraOpen && <div className="photo-actions">
+            <label className="frame-toggle">
+              <input type="checkbox" checked={showBoxes} onChange={event => setShowBoxes(event.currentTarget.checked)} />
+              {t('Рамки')}
+            </label>
             <button className="secondary" disabled={phase !== 'idle'} onClick={() => input.current?.click()}>{t('Заменить фото')}</button>
             <button className="secondary" disabled={phase !== 'idle'} onClick={() => setCameraOpen(true)}>{t('Открыть камеру')}</button>
           </div>}
@@ -84,7 +90,7 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
           if (file) void detect(file)
         }} />
         {cameraOpen ? <Camera t={t} onCapture={file => void detect(file)} onClose={() => setCameraOpen(false)} /> :
-          scene ? <SceneImage t={t} key={scene.id + scene.image.url} scene={scene} /> :
+          scene ? <SceneImage t={t} key={scene.id + scene.image.url} scene={scene} showBoxes={showBoxes} /> :
           <div className={`drop-zone ${dragging ? 'dragging' : ''}`}
             onDragOver={event => { event.preventDefault(); if (!busy.current) setDragging(true) }}
             onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false) }}
@@ -94,7 +100,7 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
               const file = event.dataTransfer.files[0]
               if (file) void detect(file)
             }}>
-            <span className="upload-icon" aria-hidden="true"><span>＋</span></span>
+            <span className="drop-markers frame-markers" aria-hidden="true"><i /><i /><i /><i /></span>
             <strong>{phase === 'detecting' ? t('Обрабатываем фото…') : t('Перетащите фото сюда')}</strong>
             <p>{t('JPEG или PNG · до 15 МиБ')}</p>
             <div className="photo-actions">
@@ -102,12 +108,7 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
               <button className="secondary" disabled={phase !== 'idle'} onClick={() => setCameraOpen(true)}>{t('Открыть камеру')}</button>
             </div>
           </div>}
-        {!cameraOpen && !scene && phase === 'idle' && <aside className="photo-tip">
-          <span className="tip-icon" aria-hidden="true">✦</span>
-          <div><strong>{t('Весь лоток в кадре')}</strong>
-            <p>{t('Снимайте при ровном освещении.')} {t('Разложите фрукты так, чтобы их было видно.')}</p>
-          </div>
-        </aside>}
+        {!cameraOpen && !filename && <p className="photo-tip">{t('Снимайте весь лоток при ровном освещении.')}</p>}
         {filename && <p className="filename">{filename}</p>}
       </section>
       <section className="panel result" aria-labelledby="result-heading" aria-busy={phase !== 'idle'}>
@@ -119,10 +120,10 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
             scene ? (scene.detections.length ? `${t('Всего обнаружено')} · ${scene.detections.length}` : t('На фото не обнаружено целевых фруктов')) :
             t('Здесь появятся результаты распознавания')}
         </p>
-        {!mockMode && <p>{t('YOLO11n распознаёт яблоки, бананы и апельсины. Груши и сохранение сцен появятся позже.')}</p>}
-        <button className="primary" disabled={!mockMode || cameraOpen || !scene || scene.status === 'saved' || phase !== 'idle'} onClick={() => void save()}>
+        {!mockMode && <p className="result-note">{t('Груши пока не распознаются. История доступна в деморежиме.')}</p>}
+        {mockMode && <button className="primary" disabled={cameraOpen || !scene || scene.status === 'saved' || phase !== 'idle'} onClick={() => void save()}>
           {phase === 'saving' ? t('Сохраняем…') : scene?.status === 'saved' ? t('Сохранено') : t('Сохранить сцену')}
-        </button>
+        </button>}
       </section>
     </div>
     {error && <p className="error" role="alert">{translateError(language, error)}</p>}

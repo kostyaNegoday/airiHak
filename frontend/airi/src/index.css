@@ -1,65 +1,59 @@
 * { box-sizing: border-box; }
+
 :root {
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
   color-scheme: light;
   color: var(--text);
   background: var(--canvas);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
-  --canvas: #edf1ec;
-  --surface: #f9fbf7;
-  --subtle: #f0f4ee;
-  --raised: #e6eee4;
-  --text: #23332b;
-  --muted: #52635a;
-  --border: #d3ded3;
-  --control-border: #8e9f94;
-  --accent: #32634c;
-  --accent-hover: #284f3d;
+  --canvas: #f5f2ed;
+  --surface: #fcfaf6;
+  --subtle: #eee9df;
+  --raised: #e5ded2;
+  --text: #28241f;
+  --muted: #655c51;
+  --border: #d6cdc0;
+  --control-border: #8b7b6b;
+  --accent: #754735;
+  --accent-hover: #5c3526;
   --on-accent: #fff;
-  --disabled: #e1e9e0;
-  --disabled-text: #58685d;
-  --focus: #257456;
+  --disabled: #e9e3da;
+  --disabled-text: #736a60;
+  --focus: #8b4f35;
   --error-bg: #f6e5e3;
   --error-text: #862e31;
   --note-bg: #f4edda;
   --note-text: #685021;
-  --shadow: 0 0.5rem 1.5rem #2a473209;
-  --apple: #f5e1df;
-  --banana: #f4edcf;
-  --pear: #e6edd5;
-  --orange: #f7e6d5;
   --space: 1rem;
 }
+
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --canvas: #1b2420;
-  --surface: #242f28;
-  --subtle: #202a23;
-  --raised: #344438;
-  --text: #ebf1e9;
-  --muted: #b7c7ba;
-  --border: #425348;
-  --control-border: #7d9785;
-  --accent: #b7dcad;
-  --accent-hover: #cceac5;
-  --on-accent: #182b1e;
-  --disabled: #38483e;
-  --disabled-text: #b4c4b8;
-  --focus: #b7dcad;
+  --canvas: #1b1b1a;
+  --surface: #232220;
+  --subtle: #252421;
+  --raised: #312e29;
+  --text: #eee8df;
+  --muted: #bbb0a2;
+  --border: #403b34;
+  --control-border: #82766a;
+  --accent: #c5a18a;
+  --accent-hover: #d5b39c;
+  --on-accent: #291d16;
+  --disabled: #2d2b28;
+  --disabled-text: #a49a8e;
+  --focus: #c5a18a;
   --error-bg: #432b30;
   --error-text: #ffd1d5;
-  --note-bg: #3e3524;
-  --note-text: #f5d992;
-  --shadow: 0 0.5rem 1.5rem #0002;
-  --apple: #513736;
-  --banana: #4a412a;
-  --pear: #394835;
-  --orange: #513c2e;
+  --note-bg: #382d23;
+  --note-text: #e0c49c;
 }
+
 :root[data-interface-size='small'] { font-size: 87.5%; }
 :root[data-interface-size='large'] { font-size: 118.75%; }
+
 body { margin: 0; min-width: 280px; }
 button, input { font: inherit; }
 button { cursor: pointer; }
