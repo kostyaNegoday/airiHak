@@ -28,8 +28,8 @@ class Settings(BaseSettings):
     media_root: Path = ROOT / "var/media"
     artifacts_root: Path = ROOT / "var/artifacts"
     dataset_root: Path = ROOT / "dataset"
-    model_weights_path: Path = ROOT / "var/artifacts/models/best.pt"
-    model_config_path: Path = ROOT / "var/artifacts/models/inference.json"
+    model_weights_path: Path = ROOT / "var/artifacts/models/yolo11n.pt"
+    model_config_path: Path = ROOT / "ml/yolo11n.json"
     model_device: str = "auto"
     max_upload_bytes: PositiveInt = 15_728_640
     max_image_pixels: PositiveInt = 25_000_000
