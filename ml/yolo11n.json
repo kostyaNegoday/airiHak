@@ -1,0 +1,5 @@
+{
+  "image_size": 640,
+  "confidence_threshold": 0.25,
+  "iou_threshold": 0.7
+}
