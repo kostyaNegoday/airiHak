@@ -48,7 +48,7 @@ export default function App() {
       {page === 'history' && <History t={t} language={language} />}
       {page === 'settings' && <Settings preferences={preferences} update={setPreferences} t={t} />}
     </main>
-    <footer className="bot-footer">
+    {page === 'scan' && <footer className="bot-footer">
       <div className="bot-card">
         <span className="bot-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor">
@@ -63,6 +63,6 @@ export default function App() {
           {t('Открыть бота')}
         </a>
       </div>
-    </footer>
+    </footer>}
   </>
 }
