@@ -170,7 +170,7 @@ h2 { font-size: 1.2rem; }
 .scene-list p { font-size: .875rem; }
 .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: var(--space); }
 .details { margin-top: calc(1.25 * var(--space)); }
-.settings-grid { max-width: 53rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space); }
+.settings-grid { max-width: 53rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space); }
 .setting { margin: 0; }
 .setting legend { padding-inline: .35rem; font-size: 1.05rem; font-weight: 730; }
 .setting p { margin-bottom: .7rem; font-size: .9rem; }
@@ -192,7 +192,6 @@ h2 { font-size: 1.2rem; }
   .workspace { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 38em) {
-  .settings-grid { grid-template-columns: minmax(0, 1fr); }
   .topbar-inner { gap: calc(.5 * var(--space)) var(--space); }
   .scene-list li { grid-template-columns: auto minmax(0, 1fr) auto; gap: .4rem; }
   .scene-list img { display: none; }
