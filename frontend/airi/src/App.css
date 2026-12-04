@@ -136,6 +136,8 @@ h2 { font-size: 1.2rem; }
   font-size: calc(1.5 * var(--space));
   line-height: 1;
 }
+.fruit-sticker > * { grid-area: 1 / 1; }
+.fruit-sticker img { width: 1.65rem; height: 1.65rem; object-fit: contain; }
 .fruit-sticker[data-fruit='apple'] { background: var(--apple); }
 .fruit-sticker[data-fruit='banana'] { background: var(--banana); }
 .fruit-sticker[data-fruit='pear'] { background: var(--pear); }

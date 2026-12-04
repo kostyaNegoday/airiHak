@@ -3,12 +3,29 @@ import { fruits, imageUrl } from './api'
 import type { Scene } from './api'
 import type { Translate } from './preferences'
 
-const stickers = { apple: '🍎', banana: '🍌', pear: '🍐', orange: '🍊' } as const
+const stickers = {
+  apple: { emoji: '🍎', file: '391/red-apple_1f34e.png' },
+  banana: { emoji: '🍌', file: '391/banana_1f34c.png' },
+  pear: { emoji: '🍐', file: '419/pear_1f350.png' },
+  orange: { emoji: '🍊', file: '391/tangerine_1f34a.png' },
+} as const
+
+function FruitSticker({ fruit }: { fruit: keyof typeof stickers }) {
+  const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading')
+  const { emoji, file } = stickers[fruit]
+
+  return <span className="fruit-sticker" data-fruit={fruit} aria-hidden="true">
+    {status !== 'ready' && <span>{emoji}</span>}
+    {status !== 'failed' && <img src={`https://em-content.zobj.net/source/apple/${file}`} alt=""
+      referrerPolicy="no-referrer" style={{ visibility: status === 'ready' ? 'visible' : 'hidden' }}
+      onLoad={() => setStatus('ready')} onError={() => setStatus('failed')} />}
+  </span>
+}
 
 export function Counts({ scene, t }: { scene: Scene | null; t: Translate }) {
   return <dl className="counts">
     {fruits.map(fruit => <div key={fruit.key} className="count">
-      <dt><span className="fruit-sticker" data-fruit={fruit.key} aria-hidden="true">{stickers[fruit.key]}</span>{t(fruit.label)}</dt>
+      <dt><FruitSticker fruit={fruit.key} />{t(fruit.label)}</dt>
       <dd>{scene ? scene.counts[fruit.key] : '—'}</dd>
     </div>)}
   </dl>
