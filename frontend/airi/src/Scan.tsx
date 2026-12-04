@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { api, errorMessage } from './api'
+import { api, errorMessage, mockMode } from './api'
 import type { Scene } from './api'
 import { Counts, SceneImage } from './Result'
 
@@ -94,10 +94,11 @@ export default function Scan() {
         <p className="result-status" role="status">
           {phase === 'detecting' ? 'Распознавание в процессе' :
             scene?.status === 'saved' ? 'Сцена сохранена в истории' :
-            scene ? (scene.detections.length ? `Всего обнаружено · ${scene.detections.length}` : 'На фото не обнаружено целевых фруктов') :
+            scene ? (scene.detections.length ? `Всего обнаружено · ${scene.detections.length}` : 'Поддерживаемые фрукты не обнаружены') :
             'Здесь появятся результаты распознавания'}
         </p>
-        <button className="primary" disabled={!scene || scene.status === 'saved' || phase !== 'idle'} onClick={() => void save()}>
+        {!mockMode && <p>YOLO11n распознаёт яблоки, бананы и апельсины. Груши и сохранение сцен появятся позже.</p>}
+        <button className="primary" disabled={!mockMode || !scene || scene.status === 'saved' || phase !== 'idle'} onClick={() => void save()}>
           {phase === 'saving' ? 'Сохраняем…' : scene?.status === 'saved' ? 'Сохранено' : 'Сохранить сцену'}
         </button>
       </section>

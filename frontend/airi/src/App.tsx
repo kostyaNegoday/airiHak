@@ -15,7 +15,7 @@ export default function App() {
         </a>
         <nav aria-label="Основное меню">
           <button aria-current={page === 'scan' ? 'page' : undefined} onClick={() => setPage('scan')}>Проверка</button>
-          <button aria-current={page === 'history' ? 'page' : undefined} onClick={() => setPage('history')}>История</button>
+          <button disabled={!mockMode} aria-current={page === 'history' ? 'page' : undefined} onClick={() => setPage('history')}>История</button>
         </nav>
       </div>
     </header>
