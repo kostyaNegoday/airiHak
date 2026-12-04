@@ -57,7 +57,7 @@ def match(predictions, targets):
     return matches
 
 
-def calculate(rows, operating, select_threshold):
+def calculate(rows, operating, select_threshold, select_per_class=False, fixed_class_thresholds=None):
     from ultralytics.utils.metrics import ap_per_class
 
     truth_ids = []
@@ -80,9 +80,12 @@ def calculate(rows, operating, select_threshold):
     scores = np.array(confidences)
     matched = np.array(matches, dtype=bool).reshape((-1, len(IOU_THRESHOLDS)))
     truths = Counter(truth_ids)
-    if not truths:
-        raise ValueError("AP requires at least one annotated positive")
-    *_, ap, categories, _, _, _, _, _ = ap_per_class(matched, scores, preds, np.array(truth_ids), plot=False)
+    if not truths and (select_threshold or select_per_class):
+        raise ValueError("Threshold selection requires annotated positives")
+    if truths:
+        *_, ap, categories, _, _, _, _, _ = ap_per_class(matched, scores, preds, np.array(truth_ids), plot=False)
+    else:
+        ap, categories = np.empty((0, len(IOU_THRESHOLDS))), []
     by_ap = {int(category): values for category, values in zip(categories, ap)}
 
     def at(threshold):
@@ -100,27 +103,43 @@ def calculate(rows, operating, select_threshold):
                 "f1": 2 * tp / (2 * tp + fp + fn) if tp + fn else None,
             }
         values = [row["f1"] for row in per_class.values() if row["f1"] is not None]
-        return per_class, sum(values) / len(values)
+        return per_class, sum(values) / len(values) if values else None
 
     if select_threshold:
         operating = max((i / 100 for i in range(10, 81, 5)),
                         key=lambda candidate: (at(candidate)[1], -abs(candidate - operating)))
-    per_class, macro = at(operating)
+    class_thresholds = dict(fixed_class_thresholds or {})
+    if select_per_class:
+        options = [(i / 100, at(i / 100)[0]) for i in range(10, 86, 5)]
+        class_thresholds.update({
+            name: max(options, key=lambda item: (item[1][name]["f1"], -abs(item[0] - operating)))[0]
+            for i, name in enumerate(CLASSES) if truths[i]
+        })
+    def target_threshold(class_id):
+        return class_thresholds.get(CLASSES[class_id], operating)
+
+    per_class, macro = at(np.array([target_threshold(int(class_id)) for class_id in preds]))
     errors_total = []
     errors_per_class = []
     for target_ids, predicted, image_scores in image_counts:
         gt = Counter(target_ids)
-        selected = Counter(category for category, score in zip(predicted, image_scores) if score >= operating)
+        selected = Counter(category for category, score in zip(predicted, image_scores) if score >= target_threshold(category))
         errors_total.append(abs(sum(selected.values()) - len(target_ids)))
         errors_per_class.extend(abs(selected[i] - gt[i]) for i in range(len(CLASSES)))
     for category, name in enumerate(CLASSES):
         values = by_ap.get(category)
         per_class[name]["ap50"] = float(values[0]) if values is not None else None
         per_class[name]["ap50_95"] = float(values.mean()) if values is not None else None
+    negative_flags = [any(score >= target_threshold(category) for category, score in zip(predicted, scores))
+                      for true_classes, predicted, scores in image_counts if not true_classes]
     return {
-        "images": len(rows), "negative_images": sum(not targets for _, targets in rows),
-        "map50": float(ap[:, 0].mean()), "map50_95": float(ap.mean()),
-        "confidence_threshold": operating, "matching_iou": 0.50, "macro_f1": macro,
+        "images": len(rows), "negative_images": len(negative_flags),
+        "negative_images_with_false_positives": sum(negative_flags),
+        "negative_image_false_positive_rate": sum(negative_flags) / len(negative_flags) if negative_flags else None,
+        "map50": float(ap[:, 0].mean()) if len(ap) else None,
+        "map50_95": float(ap.mean()) if len(ap) else None,
+        "confidence_threshold": operating, "class_thresholds": class_thresholds,
+        "matching_iou": 0.50, "macro_f1": macro,
         "macro_f1_over_present_classes": len(truths),
         "mae_count_total": sum(errors_total) / len(errors_total),
         "mae_count_per_image_class": sum(errors_per_class) / len(errors_per_class), "per_class": per_class,
@@ -137,6 +156,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--confidence", type=float, default=0.25)
     parser.add_argument("--select-threshold", action="store_true", help="Tune Macro F1 on this split, never use on held-out test")
+    parser.add_argument("--select-per-class", action="store_true", help="Tune per-class F1 on val only")
+    parser.add_argument("--class-thresholds", type=Path, help="JSON object of already frozen class thresholds")
     parser.add_argument("--image-size", type=int, default=416)
     parser.add_argument("--device", default="cpu")
     args = parser.parse_args()
@@ -149,6 +170,11 @@ def main():
                     if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
     if not images:
         parser.error("No validation images")
+    fixed = json.loads(args.class_thresholds.read_text()) if args.class_thresholds else {}
+    if set(fixed) - set(CLASSES) or any(not 0 <= t <= 1 for t in fixed.values()):
+        parser.error("Class thresholds must map supported fruit names to numbers in [0,1]")
+    if fixed and args.select_per_class:
+        parser.error("Select thresholds on val or use already fixed values")
     report = {}
     with TemporaryDirectory() as directory:
         config = Path(directory) / "inference.json"
@@ -164,7 +190,13 @@ def main():
                 result, inference = detector.predict(image)
                 scans.append((result, targets))
                 times.append(inference["duration_ms"])
-            metrics = calculate(scans, args.confidence, args.select_threshold)
+            metrics = calculate(scans, args.confidence, args.select_threshold, args.select_per_class, fixed)
+            metrics["negative_cases"] = [
+                {"file": image_path.name,
+                 "false_positives": [item for item in detections if item["confidence"] >= metrics["class_thresholds"].get(
+                     item["class_name"], metrics["confidence_threshold"])]}
+                for image_path, (detections, targets) in zip(images, scans) if not targets
+            ]
             metrics.update(weights_sha256=detector.model_sha256, median_detector_ms=median(times),
                            image_size=args.image_size, named_classes=[item[1] for item in detector.labels.values()])
             report[str(path)] = metrics

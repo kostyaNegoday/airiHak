@@ -1,0 +1,281 @@
+{
+  "source": "user2036/fruit-freshness-dataset-v1",
+  "version": 2,
+  "license": "CC0: Public Domain",
+  "provider_split": "train/test",
+  "feature_extractor": "torchvision MobileNetV3-small IMAGENET1K_V1, frozen, CPU, global-average pooled 576-d embeddings",
+  "training": "No fine-tuning. Per-fruit ridge classifiers; fixed alpha=1.0; fixed RBF gamma=1/d after L2 normalization. No test tuning.",
+  "seed": 1927,
+  "selection": "24 deterministic hash-ranked images per provider train/test × fruit × state folder; metrics use only the selected source-test subset",
+  "duplicate_audit": {
+    "apple": {
+      "train_images": 48,
+      "provider_test_images": 48,
+      "exact_or_dhash_le_1_test_duplicates_excluded": 0,
+      "excluded_items": [],
+      "policy": "test item excluded if exact SHA-256 or 64-bit dHash distance <= 1 from any train item"
+    },
+    "banana": {
+      "train_images": 48,
+      "provider_test_images": 48,
+      "exact_or_dhash_le_1_test_duplicates_excluded": 1,
+      "excluded_items": [
+        {
+          "path": "var/datasets/appearance/subset/test/banana/fresh/vertical_flip_Screen Shot 2018-06-12 at 9.40.02 PM.png",
+          "exact_sha256_match": false,
+          "minimum_dhash_distance": 0
+        }
+      ],
+      "policy": "test item excluded if exact SHA-256 or 64-bit dHash distance <= 1 from any train item"
+    },
+    "orange": {
+      "train_images": 48,
+      "provider_test_images": 48,
+      "exact_or_dhash_le_1_test_duplicates_excluded": 0,
+      "excluded_items": [],
+      "policy": "test item excluded if exact SHA-256 or 64-bit dHash distance <= 1 from any train item"
+    }
+  },
+  "per_fruit": {
+    "apple": {
+      "selected_train_counts": {
+        "fresh": 24,
+        "rotten": 24
+      },
+      "selected_provider_test_counts": {
+        "fresh": 24,
+        "rotten": 24
+      },
+      "evaluated_test_counts": {
+        "fresh": 24,
+        "rotten": 24
+      },
+      "linear_ridge": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "fresh": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 24
+          },
+          "rotten": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 24
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns_fresh_rotten": [
+          [
+            24,
+            0
+          ],
+          [
+            0,
+            24
+          ]
+        ]
+      },
+      "rbf_kernel_ridge": {
+        "accuracy": 0.9583333333333334,
+        "macro_f1": 0.9582608695652175,
+        "per_class": {
+          "fresh": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1": 0.9565217391304348,
+            "support": 24
+          },
+          "rotten": {
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "f1": 0.9600000000000001,
+            "support": 24
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns_fresh_rotten": [
+          [
+            22,
+            2
+          ],
+          [
+            0,
+            24
+          ]
+        ]
+      }
+    },
+    "banana": {
+      "selected_train_counts": {
+        "fresh": 24,
+        "rotten": 24
+      },
+      "selected_provider_test_counts": {
+        "fresh": 24,
+        "rotten": 24
+      },
+      "evaluated_test_counts": {
+        "fresh": 23,
+        "rotten": 24
+      },
+      "linear_ridge": {
+        "accuracy": 0.9787234042553191,
+        "macro_f1": 0.9787234042553191,
+        "per_class": {
+          "fresh": {
+            "precision": 0.9583333333333334,
+            "recall": 1.0,
+            "f1": 0.9787234042553191,
+            "support": 23
+          },
+          "rotten": {
+            "precision": 1.0,
+            "recall": 0.9583333333333334,
+            "f1": 0.9787234042553191,
+            "support": 24
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns_fresh_rotten": [
+          [
+            23,
+            0
+          ],
+          [
+            1,
+            23
+          ]
+        ]
+      },
+      "rbf_kernel_ridge": {
+        "accuracy": 0.9361702127659575,
+        "macro_f1": 0.9361702127659574,
+        "per_class": {
+          "fresh": {
+            "precision": 0.9166666666666666,
+            "recall": 0.9565217391304348,
+            "f1": 0.9361702127659574,
+            "support": 23
+          },
+          "rotten": {
+            "precision": 0.9565217391304348,
+            "recall": 0.9166666666666666,
+            "f1": 0.9361702127659574,
+            "support": 24
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns_fresh_rotten": [
+          [
+            22,
+            1
+          ],
+          [
+            2,
+            22
+          ]
+        ]
+      }
+    },
+    "orange": {
+      "selected_train_counts": {
+        "fresh": 24,
+        "rotten": 24
+      },
+      "selected_provider_test_counts": {
+        "fresh": 24,
+        "rotten": 24
+      },
+      "evaluated_test_counts": {
+        "fresh": 24,
+        "rotten": 24
+      },
+      "linear_ridge": {
+        "accuracy": 0.9375,
+        "macro_f1": 0.9372549019607843,
+        "per_class": {
+          "fresh": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1": 0.9411764705882353,
+            "support": 24
+          },
+          "rotten": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.9333333333333333,
+            "support": 24
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns_fresh_rotten": [
+          [
+            24,
+            0
+          ],
+          [
+            3,
+            21
+          ]
+        ]
+      },
+      "rbf_kernel_ridge": {
+        "accuracy": 0.9583333333333334,
+        "macro_f1": 0.9582608695652175,
+        "per_class": {
+          "fresh": {
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "f1": 0.9600000000000001,
+            "support": 24
+          },
+          "rotten": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1": 0.9565217391304348,
+            "support": 24
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns_fresh_rotten": [
+          [
+            24,
+            0
+          ],
+          [
+            2,
+            22
+          ]
+        ]
+      }
+    }
+  },
+  "baseline_comparison": {
+    "apple": {
+      "previous_hsv_hog_accuracy": 0.75,
+      "previous_hsv_hog_macro_f1": 0.746031746031746,
+      "linear_ridge_accuracy_delta": 0.25,
+      "linear_ridge_macro_f1_delta": 0.25396825396825395,
+      "rbf_kernel_ridge_accuracy_delta": 0.20833333333333337,
+      "rbf_kernel_ridge_macro_f1_delta": 0.21222912353347145
+    },
+    "banana": {
+      "previous_hsv_hog_accuracy": 0.6595744680851063,
+      "previous_hsv_hog_macro_f1": 0.6398467432950192,
+      "linear_ridge_accuracy_delta": 0.3191489361702128,
+      "linear_ridge_macro_f1_delta": 0.3388766609602999,
+      "rbf_kernel_ridge_accuracy_delta": 0.27659574468085113,
+      "rbf_kernel_ridge_macro_f1_delta": 0.29632346947093813
+    },
+    "orange": {
+      "previous_hsv_hog_accuracy": 0.7083333333333334,
+      "previous_hsv_hog_macro_f1": 0.7078260869565217,
+      "linear_ridge_accuracy_delta": 0.22916666666666663,
+      "linear_ridge_macro_f1_delta": 0.2294288150042626,
+      "rbf_kernel_ridge_accuracy_delta": 0.25,
+      "rbf_kernel_ridge_macro_f1_delta": 0.2504347826086958
+    }
+  },
+  "limits": [
+    "Fresh/rotten only; no maturity stages, pears, cut state, or food-safety prediction.",
+    "Scores are uncalibrated margins; no confidence is emitted."
+  ]
+}

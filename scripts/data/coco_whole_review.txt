@@ -1,0 +1,16 @@
+# COCO photos accepted after reviewing the source overlays for whole-fruit boxes.
+# COCO labels covering a bunch, fake fruit, slices or unclear/incorrect labels were omitted.
+train2017/000000432636
+train2017/000000155575
+train2017/000000510898
+train2017/000000113654
+train2017/000000181216
+train2017/000000358482
+train2017/000000377973
+train2017/000000042828
+train2017/000000459037
+val2017/000000059598
+val2017/000000114871
+val2017/000000279769
+val2017/000000050896
+val2017/000000060855
