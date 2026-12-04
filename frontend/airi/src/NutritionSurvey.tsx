@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { fruits } from './api'
+import { surveyOptions } from './fruitTracking'
+import type { FruitPlan, SurveyAnswers } from './fruitTracking'
 import type { Translate } from './preferences'
-
-type Fruit = (typeof fruits)[number]['key']
-type Answers = { age: number; excluded: Set<Fruit>; hasOtherAllergies: boolean }
 
 const vitamins = {
   apple: 'C, B6',
   banana: 'C, B6',
   pear: 'C, K',
   orange: 'C, B9',
-} satisfies Record<Fruit, string>
+} satisfies Record<(typeof fruits)[number]['key'], string>
 
 const sources = [
   ['ВОЗ · Суточный ориентир', 'https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates/'],
@@ -23,9 +22,13 @@ const sources = [
   ['NIH · Витамин B6', 'https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/'],
 ] as const
 
-export default function NutritionSurvey({ t }: { t: Translate }) {
+export default function NutritionSurvey({ t, answers, plan, onAnswersChange }: {
+  t: Translate
+  answers: SurveyAnswers | null
+  plan: FruitPlan | null
+  onAnswersChange: (answers: SurveyAnswers | null) => void
+}) {
   const [open, setOpen] = useState(false)
-  const [answers, setAnswers] = useState<Answers | null>(null)
   const [formVersion, setFormVersion] = useState(0)
   const resultTitle = useRef<HTMLHeadingElement>(null)
   const ageField = useRef<HTMLInputElement>(null)
@@ -39,7 +42,7 @@ export default function NutritionSurvey({ t }: { t: Translate }) {
     event.preventDefault()
     const fields = new FormData(event.currentTarget)
     const age = Number(fields.get('age'))
-    setAnswers({
+    onAnswersChange({
       age,
       excluded: new Set(fruits.filter(fruit => fields.has(fruit.key)).map(fruit => fruit.key)),
       hasOtherAllergies: Boolean(String(fields.get('otherAllergies') ?? '').trim()),
@@ -47,7 +50,7 @@ export default function NutritionSurvey({ t }: { t: Translate }) {
   }
 
   const target = answers && answers.age >= 2 ? (answers.age < 6 ? 250 : answers.age < 10 ? 350 : 400) : null
-  const options = answers && !answers.hasOtherAllergies ? fruits.filter(fruit => !answers.excluded.has(fruit.key)) : []
+  const options = answers ? surveyOptions(answers) : []
 
   return <section className="panel nutrition-panel" aria-labelledby="nutrition-heading">
     <div className="panel-heading">
@@ -56,7 +59,7 @@ export default function NutritionSurvey({ t }: { t: Translate }) {
         <p>{t('Заполните анкету, чтобы узнать ориентир по фруктам и овощам и сравнить витамины во фруктах.')}</p>
       </div>
       <button type="button" className="secondary" aria-expanded={open} aria-controls="nutrition-content" onClick={() => setOpen(value => !value)}>
-        {t(open ? 'Свернуть анкету' : 'Заполнить анкету')}
+        {t(open ? 'Свернуть анкету' : answers ? 'Развернуть анкету' : 'Заполнить анкету')}
       </button>
     </div>
     <div id="nutrition-content" hidden={!open}>
@@ -95,9 +98,16 @@ export default function NutritionSurvey({ t }: { t: Translate }) {
             <p>{t('Ориентир ВОЗ для вашей возрастной группы. Это общий объём фруктов и овощей вместе.')}</p>
           </>}
         </div>
-        {options.length > 0 && target !== null && (answers.age >= 18 ?
-          <div><strong>{t('Пример взрослой порции')}</strong><p>{t('Около 80 г привычного фрукта можно включить в один из приёмов пищи. Добавляйте овощи и другие переносимые продукты в течение дня.')}</p></div> :
-          <p>{t('Для ребёнка размер порции зависит от возраста и аппетита. Ориентир выше относится к общему объёму фруктов и овощей.')}</p>)}
+        {plan ? <div>
+          <h3>{t('Пример порций фруктов на день')}</h3>
+          <p>{t('Вариант на две взрослые порции. Выбирайте привычные фрукты, которые переносите, и добавляйте овощи в течение дня.')}</p>
+          <dl className="counts daily-counts">
+            {options.map(fruit => <div key={fruit.key} className="count">
+              <dt>{t(fruit.label)}</dt><dd>{plan[fruit.key]} {t('г')}</dd>
+            </div>)}
+          </dl>
+        </div> : options.length > 0 && target !== null &&
+          <p>{t('Для ребёнка размер порции зависит от возраста и аппетита. Ориентир выше относится к общему объёму фруктов и овощей.')}</p>}
         {answers.hasOtherAllergies ? <p>{t('Вы указали другие аллергии. Анкета не может проверить их совместимость с фруктами, поэтому варианты не предлагаются.')}</p> :
           options.length === 0 ? <p>{t('По указанным ограничениям в списке не осталось вариантов.')}</p> :
           <div>
@@ -112,7 +122,7 @@ export default function NutritionSurvey({ t }: { t: Translate }) {
         <div className="nutrition-sources">
           {sources.map(([label, url]) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">{t(label)}</a>)}
         </div>
-        <button type="button" className="secondary" onClick={() => { setAnswers(null); setFormVersion(version => version + 1) }}>
+        <button type="button" className="secondary" onClick={() => { onAnswersChange(null); setFormVersion(version => version + 1) }}>
           {t('Сбросить анкету')}
         </button>
       </section>}

@@ -1,6 +1,9 @@
 import { useRef, useState } from 'react'
 import { api, errorMessage } from './api'
 import Camera from './Camera'
+import DailyFruit from './DailyFruit'
+import { fruitPlan, useDailyFruit } from './fruitTracking'
+import type { SurveyAnswers } from './fruitTracking'
 import NutritionSurvey from './NutritionSurvey'
 import type { Scene } from './api'
 import { Counts, SceneImage } from './Result'
@@ -15,6 +18,9 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
   cameraOpen: boolean
   setCameraOpen: (open: boolean) => void
 }) {
+  const [surveyAnswers, setSurveyAnswers] = useState<SurveyAnswers | null>(null)
+  const daily = useDailyFruit()
+  const plan = fruitPlan(surveyAnswers)
   const input = useRef<HTMLInputElement>(null)
   const busy = useRef(false)
   const [scene, setScene] = useState<Scene | null>(null)
@@ -41,7 +47,9 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
     busy.current = true
     setPhase('detecting')
     try {
-      setScene(await api.detect(file))
+      const detected = await api.detect(file)
+      setScene(detected)
+      daily.record(detected, file.name)
     } catch (error) {
       setError(errorMessage(error))
     } finally {
@@ -70,7 +78,7 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
       <h1>{t('Проверка выкладки')}</h1>
       <p>{t('Загрузите фото, чтобы посчитать видимые фрукты.')}</p>
     </header>
-    <NutritionSurvey t={t} />
+    <NutritionSurvey t={t} answers={surveyAnswers} plan={plan} onAnswersChange={setSurveyAnswers} />
     <div className="workspace">
       <section className="panel preview" aria-labelledby="photo-heading">
         <div className="panel-heading">
@@ -127,5 +135,6 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
       </section>
     </div>
     {error && <p className="error" role="alert">{translateError(language, error)}</p>}
+    <DailyFruit t={t} entries={daily.entries} plan={plan} onRemove={daily.remove} />
   </>
 }

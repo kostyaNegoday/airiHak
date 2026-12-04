@@ -247,3 +247,20 @@ h2 { font-size: 1.2rem; }
 .nutrition-target strong { color: var(--accent); }
 .nutrition-sources { display: flex; flex-wrap: wrap; gap: .4rem .8rem; color: var(--muted); font-size: .875rem; }
 .nutrition-result .secondary { justify-self: start; }
+
+.daily-fruit { margin-top: calc(1.15 * var(--space)); }
+.daily-fruit .panel-heading p { margin-top: .35rem; }
+.daily-total { background: var(--raised); color: var(--accent); border-radius: .65rem; padding: .5rem .75rem; font-weight: 680; }
+.daily-counts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin-block: .65rem; }
+.daily-counts dd { white-space: nowrap; font-size: 1rem; }
+.daily-photos { margin-top: var(--space); }
+.daily-photos summary { cursor: pointer; font-weight: 650; }
+.daily-photos .scene-list { margin-top: .6rem; }
+.daily-photos li { grid-template-columns: minmax(0, 1fr) max-content max-content; }
+.daily-photos li > span:first-child { overflow-wrap: anywhere; }
+.daily-remainder { margin-top: var(--space); padding-top: var(--space); border-top: 1px solid var(--border); }
+.daily-remainder h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+@media (max-width: 33em) {
+  .daily-photos li { grid-template-columns: minmax(0, 1fr) max-content; }
+  .daily-photos li button { grid-column: 1 / -1; justify-self: start; }
+}
