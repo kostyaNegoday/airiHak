@@ -35,6 +35,8 @@ class TelegramTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(request.headers["content-type"], "application/json")
             reply = json.loads(request.content)
             self.assertIn("Бананы: 1", reply["text"])
+            self.assertIn("Груши: 1", reply["text"])
+            self.assertNotIn("пока не распознаются", reply["text"])
             self.assertEqual(reply["reply_parameters"]["message_id"], 42)
             self.assertNotIn("photo", reply)
             return httpx.Response(200, json={"ok": True, "result": {}})
@@ -42,7 +44,7 @@ class TelegramTests(unittest.IsolatedAsyncioTestCase):
         async def analyze(data, mime):
             self.assertEqual(data, payload.getvalue())
             self.assertEqual(mime, "image/jpeg")
-            return {"apple": 0, "banana": 1, "pear": 0, "orange": 0}
+            return {"apple": 0, "banana": 1, "pear": 1, "orange": 0}, ["apple", "banana", "pear", "orange"]
 
         message = {"chat": {"type": "private", "id": 123}, "message_id": 42, "photo": [
             {"file_id": "small", "width": 80, "height": 80},

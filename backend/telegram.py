@@ -13,7 +13,7 @@ API = "https://api.telegram.org"
 START = (
     "Привет! Пришли фото, и я посчитаю фрукты.\n\n"
     "Пришли снимок или файл JPEG/PNG до 15 МиБ. "
-    "Я посчитаю яблоки, бананы и апельсины и пришлю результат текстом.\n\n"
+    "Я посчитаю фрукты и пришлю результат текстом.\n\n"
     "Для нового подсчёта просто пришли следующее фото."
 )
 HELP = "Пришли фото или файл JPEG/PNG до 15 МиБ. Чтобы результат был точнее, сними весь лоток при ровном освещении."
@@ -22,7 +22,7 @@ COMMANDS = [
     {"command": "help", "description": "Как отправить фото"},
 ]
 MAX_DOWNLOAD = 20_000_000
-Analyze = Callable[[bytes, str], Awaitable[dict[str, int]]]
+Analyze = Callable[[bytes, str], Awaitable[tuple[dict[str, int], list[str]]]]
 
 
 class TelegramError(Exception):
@@ -73,15 +73,13 @@ class Telegram:
         return bytes(data)
 
 
-def format_result(counts: dict[str, int]) -> str:
-    lines = [
-        f"Яблоки: {counts['apple']}",
-        f"Бананы: {counts['banana']}",
-        f"Апельсины: {counts['orange']}",
-    ]
+def format_result(counts: dict[str, int], supported: list[str]) -> str:
+    names = {"apple": "Яблоки", "banana": "Бананы", "pear": "Груши", "orange": "Апельсины"}
+    lines = [f"{label}: {counts[name]}" for name, label in names.items() if name in supported]
     if not any(counts.values()):
         lines.insert(0, "Поддерживаемые фрукты не обнаружены.")
-    lines.append("Груши пока не распознаются.")
+    if "pear" not in supported:
+        lines.append("Груши пока не распознаются.")
     return "\n".join(lines)
 
 
@@ -108,7 +106,7 @@ async def handle_message(bot: Telegram, message: dict, analyze: Analyze, max_byt
         if file.get("file_size", 0) > max_bytes:
             raise ImageError(413, "upload_too_large", "Фото слишком большое. Пришлите файл до 15 МиБ.")
         data = await bot.download(file["file_id"], max_bytes)
-        counts = await analyze(data, mime)
+        counts, supported = await analyze(data, mime)
     except ImageError as exc:
         await bot.call("sendMessage", chat_id=chat_id, text=str(exc))
         return
@@ -124,7 +122,7 @@ async def handle_message(bot: Telegram, message: dict, analyze: Analyze, max_byt
         reply["reply_parameters"] = {
             "message_id": message["message_id"], "allow_sending_without_reply": True,
         }
-    await bot.call("sendMessage", chat_id=chat_id, text=format_result(counts), **reply)
+    await bot.call("sendMessage", chat_id=chat_id, text=format_result(counts, supported), **reply)
     logger.info("Telegram sent text counts")
 
 

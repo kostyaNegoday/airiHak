@@ -98,5 +98,6 @@ class Detector:
             "model_sha256": self.model_sha256,
             "config_sha256": self.config_sha256,
             "confidence_threshold": self.config.confidence_threshold,
+            "supported_classes": [name for name in CLASSES if any(label == name for _, label in self.labels.values())],
             "duration_ms": round((perf_counter() - start) * 1000),
         }

@@ -7,7 +7,7 @@ export function Counts({ scene, t }: { scene: Scene | null; t: Translate }) {
   return <dl className="counts">
     {fruits.map(fruit => <div key={fruit.key} className="count">
       <dt><span className="fruit-key" style={{ background: fruit.color }} aria-hidden="true" />{t(fruit.label)}</dt>
-      <dd>{scene && (mockMode || fruit.key !== 'pear') ? scene.counts[fruit.key] : '—'}</dd>
+      <dd>{scene && (scene.inference.supported_classes?.includes(fruit.key) ?? (mockMode || fruit.key !== 'pear')) ? scene.counts[fruit.key] : '—'}</dd>
     </div>)}
   </dl>
 }

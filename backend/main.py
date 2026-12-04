@@ -51,10 +51,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
                     async def telegram_analyze(data: bytes, mime: str):
                         async with app.state.scan_slots:
-                            _, _, counts, _ = await run_in_threadpool(
+                            _, _, counts, inference = await run_in_threadpool(
                                 analyze_image, app.state.detector, data, mime, settings.max_image_pixels,
                             )
-                            return counts
+                            return counts, inference["supported_classes"]
 
                     tasks.start_soon(
                         poll_telegram, settings.telegram_bot_token.get_secret_value(),

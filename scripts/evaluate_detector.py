@@ -1,0 +1,178 @@
+"""Evaluate apple/banana/pear/orange detectors on a YOLO split with fixed-threshold counts."""
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+from statistics import median
+from tempfile import TemporaryDirectory
+
+import numpy as np
+from PIL import Image, ImageOps
+
+from ml.detector import CLASSES, Detector
+
+IOU_THRESHOLDS = np.arange(50, 100, 5) / 100
+
+
+def ground_truth(path: Path, size: tuple[int, int]) -> list[tuple[int, np.ndarray]]:
+    width, height = size
+    objects = []
+    for line in path.read_text().splitlines():
+        if not line.strip():
+            continue
+        category, x, y, w, h = map(float, line.split())
+        if int(category) != category or not 0 <= category < len(CLASSES) or min(w, h) <= 0:
+            raise ValueError(f"Invalid annotation: {path}: {line}")
+        objects.append((int(category), np.array([(x-w/2)*width, (y-h/2)*height,
+                                                (x+w/2)*width, (y+h/2)*height])))
+    return objects
+
+
+def iou(box, other):
+    span = np.maximum(0, np.minimum(box[2:], other[2:]) - np.maximum(box[:2], other[:2]))
+    intersection = np.prod(span)
+    area = np.prod(box[2:] - box[:2]) + np.prod(other[2:] - other[:2]) - intersection
+    return intersection / area if area else 0
+
+
+def match(predictions, targets):
+    """Match one truth to at most one prediction, in descending confidence order."""
+    matches = np.zeros((len(predictions), len(IOU_THRESHOLDS)), dtype=bool)
+    used = [set() for _ in IOU_THRESHOLDS]
+    for row, prediction in enumerate(predictions):
+        box = np.array(prediction["bbox_xyxy"])
+        candidates = sorted(
+            ((iou(box, truth), idx) for idx, (category, truth) in enumerate(targets)
+             if category == prediction["class_id"]),
+            reverse=True,
+        )
+        for col, threshold in enumerate(IOU_THRESHOLDS):
+            for overlap, idx in candidates:
+                if overlap < threshold:
+                    break
+                if idx not in used[col]:
+                    used[col].add(idx)
+                    matches[row, col] = True
+                    break
+    return matches
+
+
+def calculate(rows, operating, select_threshold):
+    from ultralytics.utils.metrics import ap_per_class
+
+    truth_ids = []
+    prediction_ids = []
+    confidences = []
+    matches = []
+    image_counts = []
+    for predictions, targets in rows:
+        predictions = sorted(predictions, key=lambda row: row["confidence"], reverse=True)
+        flags = match(predictions, targets)
+        true_classes = [category for category, _ in targets]
+        predicted_classes = [prediction["class_id"] for prediction in predictions]
+        scores = [prediction["confidence"] for prediction in predictions]
+        truth_ids.extend(true_classes)
+        prediction_ids.extend(predicted_classes)
+        confidences.extend(scores)
+        matches.extend(flags)
+        image_counts.append((true_classes, predicted_classes, scores))
+    preds = np.array(prediction_ids)
+    scores = np.array(confidences)
+    matched = np.array(matches, dtype=bool).reshape((-1, len(IOU_THRESHOLDS)))
+    truths = Counter(truth_ids)
+    if not truths:
+        raise ValueError("AP requires at least one annotated positive")
+    *_, ap, categories, _, _, _, _, _ = ap_per_class(matched, scores, preds, np.array(truth_ids), plot=False)
+    by_ap = {int(category): values for category, values in zip(categories, ap)}
+
+    def at(threshold):
+        kept = scores >= threshold
+        per_class = {}
+        for category, name in enumerate(CLASSES):
+            selected = (preds == category) & kept
+            tp = int(matched[selected, 0].sum())
+            fp = int(selected.sum()) - tp
+            fn = truths[category] - tp
+            per_class[name] = {
+                "support": truths[category], "tp": tp, "fp": fp, "fn": fn,
+                "precision": tp / (tp + fp) if tp + fp else (0 if truths[category] else None),
+                "recall": tp / (tp + fn) if tp + fn else None,
+                "f1": 2 * tp / (2 * tp + fp + fn) if tp + fn else None,
+            }
+        values = [row["f1"] for row in per_class.values() if row["f1"] is not None]
+        return per_class, sum(values) / len(values)
+
+    if select_threshold:
+        operating = max((i / 100 for i in range(10, 81, 5)),
+                        key=lambda candidate: (at(candidate)[1], -abs(candidate - operating)))
+    per_class, macro = at(operating)
+    errors_total = []
+    errors_per_class = []
+    for target_ids, predicted, image_scores in image_counts:
+        gt = Counter(target_ids)
+        selected = Counter(category for category, score in zip(predicted, image_scores) if score >= operating)
+        errors_total.append(abs(sum(selected.values()) - len(target_ids)))
+        errors_per_class.extend(abs(selected[i] - gt[i]) for i in range(len(CLASSES)))
+    for category, name in enumerate(CLASSES):
+        values = by_ap.get(category)
+        per_class[name]["ap50"] = float(values[0]) if values is not None else None
+        per_class[name]["ap50_95"] = float(values.mean()) if values is not None else None
+    return {
+        "images": len(rows), "negative_images": sum(not targets for _, targets in rows),
+        "map50": float(ap[:, 0].mean()), "map50_95": float(ap.mean()),
+        "confidence_threshold": operating, "matching_iou": 0.50, "macro_f1": macro,
+        "macro_f1_over_present_classes": len(truths),
+        "mae_count_total": sum(errors_total) / len(errors_total),
+        "mae_count_per_image_class": sum(errors_per_class) / len(errors_per_class), "per_class": per_class,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument("--split", choices=("train", "val", "test"), default="val")
+    parser.add_argument("--flat", action="store_true", help="Use flat images/labels folders for a dedicated holdout")
+    parser.add_argument("--prefix", default="")
+    parser.add_argument("--weights", type=Path, nargs="+", required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--confidence", type=float, default=0.25)
+    parser.add_argument("--select-threshold", action="store_true", help="Tune Macro F1 on this split, never use on held-out test")
+    parser.add_argument("--image-size", type=int, default=416)
+    parser.add_argument("--device", default="cpu")
+    args = parser.parse_args()
+    image_dir = args.dataset / "images"
+    label_dir = args.dataset / "labels"
+    if not args.flat:
+        image_dir /= args.split
+        label_dir /= args.split
+    images = sorted(p for p in image_dir.glob(args.prefix + "*")
+                    if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
+    if not images:
+        parser.error("No validation images")
+    report = {}
+    with TemporaryDirectory() as directory:
+        config = Path(directory) / "inference.json"
+        config.write_text(json.dumps({"image_size": args.image_size,
+                                      "confidence_threshold": 0.001, "iou_threshold": 0.7}))
+        for path in args.weights:
+            detector = Detector(path, config, args.device)
+            scans, times = [], []
+            for image_path in images:
+                with Image.open(image_path) as source:
+                    image = ImageOps.exif_transpose(source).convert("RGB")
+                targets = ground_truth(label_dir / (image_path.stem + ".txt"), image.size)
+                result, inference = detector.predict(image)
+                scans.append((result, targets))
+                times.append(inference["duration_ms"])
+            metrics = calculate(scans, args.confidence, args.select_threshold)
+            metrics.update(weights_sha256=detector.model_sha256, median_detector_ms=median(times),
+                           image_size=args.image_size, named_classes=[item[1] for item in detector.labels.values()])
+            report[str(path)] = metrics
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, indent=2) + "\n")
+    for path, metrics in report.items():
+        print(path, {key: metrics[key] for key in ("map50", "map50_95", "macro_f1", "confidence_threshold", "mae_count_total")})
+
+
+if __name__ == "__main__":
+    main()

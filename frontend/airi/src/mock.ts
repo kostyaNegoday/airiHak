@@ -39,7 +39,7 @@ export const mock = {
     const scene: Scene = {
       id: crypto.randomUUID(), created_at: new Date().toISOString(), saved_at: null,
       status: 'draft', image: { url, width, height }, detections, counts,
-      inference: { model_sha256: '0'.repeat(64), config_sha256: '0'.repeat(64), confidence_threshold: .4, duration_ms: 0 },
+      inference: { model_sha256: '0'.repeat(64), config_sha256: '0'.repeat(64), confidence_threshold: .4, duration_ms: 0, supported_classes: ['apple', 'banana', 'pear', 'orange'] },
       expected_counts: null, comparison: null,
     }
     drafts.set(scene.id, scene)

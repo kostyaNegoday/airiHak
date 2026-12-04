@@ -25,6 +25,7 @@ export type Scene = {
     config_sha256: string
     confidence_threshold: number
     duration_ms: number
+    supported_classes?: (keyof Counts)[]
   }
   expected_counts: null
   comparison: null
