@@ -4,14 +4,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import UUID
 
-from anyio import CapacityLimiter
+from anyio import CapacityLimiter, create_task_group
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from backend.database import database_is_ready, make_engine
-from backend.detection import detect_scene, read_upload
+from backend.detection import analyze_image, detect_scene, read_upload
 from backend.settings import Settings
 from ml.detector import Detector, ImageError
 
@@ -44,7 +44,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         logger.exception("Could not initialize the local detector")
                 else:
                     logger.warning("Local detector weights not found at %s", settings.model_weights_path)
-                yield
+                async with create_task_group() as tasks:
+                    if settings.telegram_bot_token is not None and app.state.detector is not None:
+                        from backend.telegram import poll_telegram
+
+                        async def telegram_analyze(data: bytes, mime: str):
+                            async with app.state.scan_slots:
+                                _, _, counts, _ = await run_in_threadpool(
+                                    analyze_image, app.state.detector, data, mime, settings.max_image_pixels,
+                                )
+                                return counts
+
+                        tasks.start_soon(
+                            poll_telegram, settings.telegram_bot_token.get_secret_value(),
+                            telegram_analyze, settings.max_upload_bytes,
+                        )
+                    elif settings.telegram_bot_token is not None:
+                        logger.warning("Telegram bot not started: detector is unavailable")
+                    try:
+                        yield
+                    finally:
+                        tasks.cancel_scope.cancel()
         finally:
             engine.dispose()
 

@@ -4,6 +4,7 @@ from time import time
 from uuid import uuid4
 
 from fastapi import Request
+from PIL import Image
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
@@ -44,14 +45,21 @@ async def read_upload(request: Request, max_bytes: int) -> tuple[bytes, str]:
         await form.close()
 
 
-def detect_scene(detector: Detector, media: Path, data: bytes, content_type: str,
-                 max_pixels: int, ttl_hours: int) -> dict:
+def analyze_image(detector: Detector, data: bytes, content_type: str, max_pixels: int
+                  ) -> tuple[Image.Image, list[dict], dict[str, int], dict]:
     image = decode_image(data, content_type, max_pixels)
     detections, inference = detector.predict(image)
     counts = dict.fromkeys(CLASSES, 0)
     for detection in detections:
-        detection["id"] = str(uuid4())
         counts[detection["class_name"]] += 1
+    return image, detections, counts, inference
+
+
+def detect_scene(detector: Detector, media: Path, data: bytes, content_type: str,
+                 max_pixels: int, ttl_hours: int) -> dict:
+    image, detections, counts, inference = analyze_image(detector, data, content_type, max_pixels)
+    for detection in detections:
+        detection["id"] = str(uuid4())
 
     cutoff = time() - ttl_hours * 3600
     for photo in media.glob("*.png"):
