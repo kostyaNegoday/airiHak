@@ -109,6 +109,10 @@ def merge(args):
     for manifest in args.base.glob("*manifest.json"):
         shutil.copyfile(manifest, args.out / manifest.name)
     allow = {line.strip() for line in args.review.read_text().splitlines() if line.strip() and not line.startswith("#")}
+    replacements = json.loads(args.training_boxes.read_text()) if args.training_boxes else {}
+    if any(not key.startswith("train2017/") for key in replacements):
+        raise ValueError("Manual annotations are permitted only on COCO training images")
+    allow.update(replacements)
     rows = json.loads((args.candidates/"candidates.json").read_text())
     selected = [row for row in rows if row["key"] in allow and not row.get("missing")]
     if len(selected) != len(allow):
@@ -121,6 +125,16 @@ def merge(args):
             continue
         seen.add(row["sha256"])
         image = args.candidates/"images"/(row["key"]+".jpg")
+        if correction := replacements.get(row["key"]):
+            with Image.open(image) as raw:
+                width, height = ImageOps.exif_transpose(raw).size
+            row["boxes"] = []
+            for class_id, x1, y1, x2, y2 in correction["xyxy"]:
+                if class_id not in range(4) or not (0 <= x1 < x2 <= width and 0 <= y1 < y2 <= height):
+                    raise ValueError(f"Invalid reviewed annotation for {row['key']}")
+                row["boxes"].append([class_id, (x1+x2)/(2*width), (y1+y2)/(2*height),
+                                     (x2-x1)/width, (y2-y1)/height])
+            row["review_note"] = correction["note"]
         shutil.copyfile(image, root/"images"/split/f"coco_{stem}.jpg")
         (root/"labels"/split/f"coco_{stem}.txt").write_text("".join(
             " ".join((str(box[0]),*(f"{value:.8f}" for value in box[1:])))+"\n" for box in row["boxes"]
@@ -146,6 +160,7 @@ def main():
     merger = modes.add_parser("merge")
     for arg in ("base","candidates","review","out","holdout"):
         merger.add_argument(f"--{arg}",type=Path,required=True)
+    merger.add_argument("--training-boxes", type=Path)
     args = parser.parse_args()
     (candidates if args.mode=="candidates" else merge)(args)
 

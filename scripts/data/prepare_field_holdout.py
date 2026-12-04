@@ -2,12 +2,13 @@
 """Fetch a tiny, manually boxed Wikimedia field holdout (never train data).
 
 Run: python3 scripts/data/prepare_field_holdout.py
-Output defaults to var/datasets/field_holdout/corpus.
+Output defaults to var/datasets/field_holdout/reviewed-v2.
 Requires curl and Pillow. Boxes below are hand-reviewed pixel xyxy coordinates
 on the exact Wikimedia thumbnail sizes (1280px max) fetched by this script.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -18,10 +19,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "var/datasets/field_holdout/corpus"
+DEFAULT_OUT = ROOT / "var/datasets/field_holdout/reviewed-v2"
 CLASSES = {"apple": 0, "banana": 1, "pear": 2, "orange": 3}
 
 # These are deliberate manual annotations, in source-image pixel coordinates.
@@ -42,15 +43,15 @@ ITEMS = [
     {
         "key": "basket_mixed_fruit", "title": "File:A few fruits in the basket.jpg", "license": "CC BY 3.0",
         "credit": "Fitrah 9131", "note": "Mixed real fruit: four apples, two bananas, orange. Non-target fruit deliberately unlabeled.",
-        "boxes": [(0, 142, 108, 368, 312), (0, 90, 274, 372, 493),
-                  (0, 49, 443, 313, 642), (0, 273, 366, 542, 643),
-                  (1, 507, 347, 778, 569), (1, 515, 331, 874, 636),
-                  (3, 608, 143, 772, 312)],
+        "boxes": [(0, 193, 145, 441, 386), (0, 148, 367, 458, 609),
+                  (0, 72, 524, 379, 829), (0, 359, 496, 684, 839),
+                  (1, 716, 587, 997, 745), (1, 707, 435, 1157, 844),
+                  (3, 804, 204, 1008, 409)],
     },
     {
         "key": "pear_studio_single", "title": "File:PearPhoto.jpg", "license": "CC BY-SA 3.0",
         "credit": "FoeNyx", "note": "Single whole studio-photographed pear, distinct source and author.",
-        "thumb_width": 960, "boxes": [(2, 18, 29, 234, 390)],
+        "thumb_width": 960, "boxes": [(2, 22, 10, 271, 415)],
     },
     {
         "key": "pear_studio_blurred", "title": "File:A pear.jpg", "license": "CC0 1.0",
@@ -101,10 +102,12 @@ def api(title: str, width: int) -> dict:
 
 
 def main() -> None:
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    (OUT / "images").mkdir(parents=True)
-    (OUT / "labels").mkdir()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    out = parser.parse_args().out
+    out.mkdir(parents=True, exist_ok=False)
+    (out / "images").mkdir()
+    (out / "labels").mkdir()
     rows, object_counts = [], Counter()
     stamp = datetime.now(timezone.utc).isoformat()
     locally_screened = {"four_pears": "00.jpg", "single_danjou_pear": "01.jpg",
@@ -115,7 +118,7 @@ def main() -> None:
     for item in ITEMS:
         ii = api(item["title"], item.get("thumb_width", 1280))
         src = ii.get("thumburl") or ii["url"]
-        image_path = OUT / "images" / f"{item['key']}.jpg"
+        image_path = out / "images" / f"{item['key']}.jpg"
         screened = ROOT / "var/datasets/field_holdout/candidates" / locally_screened[item["key"]]
         if screened.is_file():
             shutil.copy2(screened, image_path)
@@ -124,7 +127,7 @@ def main() -> None:
         with Image.open(image_path) as im:
             im.verify()
         with Image.open(image_path) as im:
-            w, h = im.size
+            w, h = ImageOps.exif_transpose(im).size
         lines, counts = [], Counter()
         for cls, x1, y1, x2, y2 in item["boxes"]:
             if not (0 <= x1 < x2 <= w and 0 <= y1 < y2 <= h):
@@ -133,7 +136,7 @@ def main() -> None:
             bw, bh = (x2-x1)/w, (y2-y1)/h
             lines.append(f"{cls} {cx:.8f} {cy:.8f} {bw:.8f} {bh:.8f}")
             counts[cls] += 1
-        label_path = OUT / "labels" / f"{item['key']}.txt"
+        label_path = out / "labels" / f"{item['key']}.txt"
         label_path.write_text("\n".join(lines) + ("\n" if lines else ""))
         for cls, n in counts.items():
             object_counts[cls] += n
@@ -150,11 +153,12 @@ def main() -> None:
             **{f"count_{name}": counts[cls] for name, cls in CLASSES.items()},
         })
     fields = list(rows[0])
-    with (OUT / "manifest.csv").open("w", newline="") as f:
+    with (out / "manifest.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields); writer.writeheader(); writer.writerows(rows)
-    (OUT / "data.yaml").write_text("path: .\ntest: images\nnc: 4\nnames: [apple, banana, pear, orange]\n# Holdout-only: intentionally has no train or val split.\n")
+    (out / "data.yaml").write_text("path: .\ntest: images\nnc: 4\nnames: [apple, banana, pear, orange]\n# Holdout-only: intentionally has no train or val split.\n")
     summary = {
         "purpose": "manually verified field holdout; all images are assigned only to holdout",
+        "annotation_revision": 2,
         "classes": CLASSES, "images": len(rows), "positive_images": sum(bool(i["boxes"]) for i in ITEMS),
         "negative_images": sum(not bool(i["boxes"]) for i in ITEMS),
         "object_counts": {name: object_counts[cls] for name, cls in CLASSES.items()},
@@ -165,8 +169,8 @@ def main() -> None:
                         "Hard negatives beyond other sliced fruit are not represented.",
                         "Wikimedia Commons sources have varied licenses; retain per-image credit and license in the manifest."],
     }
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    (OUT / "sources.md").write_text("""# Field holdout provenance and review
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (out / "sources.md").write_text("""# Field holdout provenance and review
 
 Every included image was opened and visually reviewed before annotating. Bounding boxes are manual pixel-coordinate boxes and converted to YOLO labels by `scripts/data/prepare_field_holdout.py`. The manifest preserves each Wikimedia Commons file page, original URL, source license and attribution. No images are used for training; the corpus is intentionally outside the Kaggle train/val dataset.
 
