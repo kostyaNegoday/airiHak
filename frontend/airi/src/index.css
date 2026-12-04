@@ -30,9 +30,7 @@
   --banana: #f4edcf;
   --pear: #e6edd5;
   --orange: #f7e6d5;
-  --layout-scale: 1;
-  --text-scale: 1;
-  --space: calc(var(--layout-scale) * 1rem);
+  --space: 1rem;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -60,11 +58,9 @@
   --pear: #394835;
   --orange: #513c2e;
 }
-:root[data-text-size='small'] { --text-scale: .9375; }
-:root[data-text-size='large'] { --text-scale: 1.1875; }
-:root[data-layout-size='compact'] { --layout-scale: .8; }
-:root[data-layout-size='roomy'] { --layout-scale: 1.22; }
-body { margin: 0; min-width: 280px; font-size: calc(1rem * var(--text-scale)); }
+:root[data-interface-size='small'] { font-size: 87.5%; }
+:root[data-interface-size='large'] { font-size: 118.75%; }
+body { margin: 0; min-width: 280px; }
 button, input { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }

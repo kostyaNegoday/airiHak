@@ -2,21 +2,23 @@ export type Language = 'ru' | 'en'
 export type Preferences = {
   language: Language
   theme: 'light' | 'dark'
-  textSize: 'small' | 'standard' | 'large'
-  layoutSize: 'compact' | 'standard' | 'roomy'
+  interfaceSize: 'small' | 'standard' | 'large'
 }
 
 const key = 'airi.preferences'
-const defaults: Preferences = { language: 'ru', theme: 'light', textSize: 'standard', layoutSize: 'standard' }
+const defaults: Preferences = { language: 'ru', theme: 'light', interfaceSize: 'standard' }
 
 export function readPreferences(): Preferences {
   try {
     const saved = JSON.parse(localStorage.getItem(key) ?? '{}')
+    const previousSize = saved?.textSize === 'small' || saved?.textSize === 'large'
+      ? saved.textSize
+      : saved?.layoutSize === 'compact' ? 'small' : saved?.layoutSize === 'roomy' ? 'large' : 'standard'
+    const size = saved?.interfaceSize ?? previousSize
     return {
       language: saved?.language === 'en' ? 'en' : defaults.language,
       theme: saved?.theme === 'dark' ? 'dark' : defaults.theme,
-      textSize: saved?.textSize === 'small' || saved?.textSize === 'large' ? saved.textSize : defaults.textSize,
-      layoutSize: saved?.layoutSize === 'compact' || saved?.layoutSize === 'roomy' ? saved.layoutSize : defaults.layoutSize,
+      interfaceSize: size === 'small' || size === 'large' ? size : defaults.interfaceSize,
     }
   } catch {
     return defaults
@@ -27,8 +29,7 @@ export function applyPreferences(preferences: Preferences) {
   const root = document.documentElement
   root.lang = preferences.language
   root.dataset.theme = preferences.theme
-  root.dataset.textSize = preferences.textSize
-  root.dataset.layoutSize = preferences.layoutSize
+  root.dataset.interfaceSize = preferences.interfaceSize
 }
 
 export function savePreferences(preferences: Preferences) {
@@ -51,14 +52,11 @@ const english = {
   'Светлая': 'Light',
   'Тёмная': 'Dark',
   'Язык': 'Language',
-  'Размер текста': 'Text size',
   'Мелкий': 'Small',
   'Обычный': 'Standard',
   'Крупный': 'Large',
-  'Размер элементов': 'Interface size',
-  'Компактный': 'Compact',
-  'Просторный': 'Roomy',
-  'Меняет размер кнопок, карточек и отступов.': 'Adjusts buttons, cards and spacing.',
+  'Масштаб интерфейса': 'Interface scale',
+  'Меняет размер текста, кнопок и карточек.': 'Adjusts text, buttons and cards together.',
   'Проверка выкладки': 'Produce check',
   'Загрузите фото, чтобы посчитать видимые фрукты.': 'Upload a photo to count the visible fruit.',
   'Фото выкладки': 'Display photo',

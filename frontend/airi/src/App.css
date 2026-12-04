@@ -38,10 +38,10 @@ nav button {
 }
 nav button:hover, nav button[aria-current] { background: var(--raised); color: var(--accent); }
 .page-title { margin-bottom: calc(1.7 * var(--space)); }
-h1 { font-size: calc(clamp(2rem, 5vw, 3.2rem) * var(--text-scale)); line-height: 1.1; letter-spacing: -.045em; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2rem, calc(1.3rem + 2.4vw), 3.2rem); line-height: 1.1; letter-spacing: -.045em; overflow-wrap: anywhere; }
 .page-title p { margin-top: .65rem; }
 p { color: var(--muted); line-height: 1.5; }
-h2 { font-size: calc(1.2rem * var(--text-scale)); }
+h2 { font-size: 1.2rem; }
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, calc(21.5 * var(--space)));
@@ -61,7 +61,7 @@ h2 { font-size: calc(1.2rem * var(--text-scale)); }
   border-radius: .65rem;
   min-height: calc(2.65 * var(--space));
   padding: calc(.48 * var(--space)) calc(.85 * var(--space));
-  font-size: calc(.9375rem * var(--text-scale));
+  font-size: .9375rem;
   font-weight: 680;
 }
 .primary { border: 1px solid transparent; background: var(--accent); color: var(--on-accent); }
@@ -98,7 +98,7 @@ h2 { font-size: calc(1.2rem * var(--text-scale)); }
   font-size: 2rem;
   box-shadow: var(--shadow);
 }
-.drop-zone strong { font-size: calc(1.2rem * var(--text-scale)); }
+.drop-zone strong { font-size: 1.2rem; }
 .drop-zone button { margin-top: .35rem; }
 .photo-tip {
   margin-top: var(--space);
@@ -110,9 +110,9 @@ h2 { font-size: calc(1.2rem * var(--text-scale)); }
   border-radius: .75rem;
   background: var(--subtle);
 }
-.photo-tip p { font-size: calc(.9rem * var(--text-scale)); margin-top: .18rem; }
+.photo-tip p { font-size: .9rem; margin-top: .18rem; }
 .tip-icon { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; flex: none; border-radius: .55rem; background: var(--raised); color: var(--accent); }
-.filename { font-size: calc(.875rem * var(--text-scale)); margin-top: .75rem; overflow-wrap: anywhere; }
+.filename { font-size: .875rem; margin-top: .75rem; overflow-wrap: anywhere; }
 .counts { display: grid; gap: calc(.55 * var(--space)); }
 .count {
   display: flex;
@@ -140,8 +140,8 @@ h2 { font-size: calc(1.2rem * var(--text-scale)); }
 .fruit-sticker[data-fruit='banana'] { background: var(--banana); }
 .fruit-sticker[data-fruit='pear'] { background: var(--pear); }
 .fruit-sticker[data-fruit='orange'] { background: var(--orange); }
-.count dd { font-size: calc(1.3rem * var(--text-scale)); font-weight: 720; font-variant-numeric: tabular-nums; }
-.result-status { margin-block: var(--space); min-height: 2.8em; font-size: calc(.9375rem * var(--text-scale)); }
+.count dd { font-size: 1.3rem; font-weight: 720; font-variant-numeric: tabular-nums; }
+.result-status { margin-block: var(--space); min-height: 2.8em; font-size: .9375rem; }
 .result > button { width: 100%; }
 .scene-image { position: relative; width: fit-content; max-width: 100%; margin-inline: auto; }
 .scene-image img { display: block; max-width: 100%; max-height: 65vh; width: auto; height: auto; border-radius: .65rem; }
@@ -161,13 +161,13 @@ h2 { font-size: calc(1.2rem * var(--text-scale)); }
 }
 .scene-list input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
 .scene-list img { width: 100%; height: calc(3 * var(--space)); border-radius: .5rem; object-fit: cover; background: var(--raised); }
-.scene-list p { font-size: calc(.875rem * var(--text-scale)); }
+.scene-list p { font-size: .875rem; }
 .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: var(--space); }
 .details { margin-top: calc(1.25 * var(--space)); }
 .settings-grid { max-width: 53rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space); }
 .setting { margin: 0; }
-.setting legend { padding-inline: .35rem; font-size: calc(1.05rem * var(--text-scale)); font-weight: 730; }
-.setting p { margin-bottom: .7rem; font-size: calc(.9rem * var(--text-scale)); }
+.setting legend { padding-inline: .35rem; font-size: 1.05rem; font-weight: 730; }
+.setting p { margin-bottom: .7rem; font-size: .9rem; }
 .options { display: flex; flex-wrap: wrap; gap: calc(.45 * var(--space)); }
 .options label {
   display: inline-flex;
