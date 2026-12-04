@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import History from './History'
 import Scan from './Scan'
+import { mockMode } from './api'
 import './App.css'
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
       </div>
     </header>
     <main>
+      {mockMode && <p className="mock-notice">Тестовый режим · рамки и счётчики заданы заранее</p>}
       <div hidden={page !== 'scan'}><Scan /></div>
       {page === 'history' && <History />}
     </main>

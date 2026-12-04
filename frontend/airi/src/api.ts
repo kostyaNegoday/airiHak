@@ -30,6 +30,9 @@ export type Scene = {
   comparison: null
 }
 
+const scenario = new URLSearchParams(window.location.search).get('mock')
+export const mockMode = import.meta.env.DEV && ['mixed', 'empty', 'error'].includes(scenario ?? '')
+
 const origin = import.meta.env.VITE_API_ORIGIN || window.location.origin
 export const imageUrl = (path: string) => new URL(path, origin).href
 
@@ -70,22 +73,28 @@ function json(body: object): RequestInit {
 
 export const api = {
   async detect(file: File): Promise<Scene> {
+    if (mockMode) return (await import('./mock')).mock.detect(file)
     const body = new FormData()
     body.append('file', file)
     return (await request('/api/detections', { method: 'POST', body })).json()
   },
   async save(id: string): Promise<Scene> {
+    if (mockMode) return (await import('./mock')).mock.save(id)
     return (await request(`/api/scenes/${encodeURIComponent(id)}/save`, json({}))).json()
   },
   async list(offset: number, limit: number, signal: AbortSignal): Promise<{ items: Scene[]; total: number }> {
+    if (mockMode) return (await import('./mock')).mock.list(offset, limit)
     return (await request(`/api/scenes?limit=${limit}&offset=${offset}`, { signal })).json()
   },
   async detail(id: string, signal: AbortSignal): Promise<Scene> {
+    if (mockMode) return (await import('./mock')).mock.detail(id)
     return (await request(`/api/scenes/${encodeURIComponent(id)}`, { signal })).json()
   },
   async download(ids: string[]) {
-    const response = await request('/api/exports', json({ ids, format: 'json' }))
-    const url = URL.createObjectURL(await response.blob())
+    const file = mockMode
+      ? await (await import('./mock')).mock.export(ids)
+      : await (await request('/api/exports', json({ ids, format: 'json' }))).blob()
+    const url = URL.createObjectURL(file)
     const link = document.createElement('a')
     link.href = url
     link.download = 'airi-scenes.json'
