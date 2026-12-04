@@ -99,6 +99,7 @@ const english = {
   'Открывайте сохранённые результаты и выгружайте выбранные сцены.': 'Open saved results and export selected scenes.',
   'Сохранённые сцены': 'Saved scenes',
   'Экспортируем…': 'Exporting…',
+  'Скачать всю историю': 'Download full history',
   'Экспорт JSON': 'Export JSON',
   'Повторить': 'Try again',
   'Загружаем историю…': 'Loading history…',

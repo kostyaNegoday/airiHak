@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { api, errorMessage, mockMode } from './api'
+import { api, errorMessage } from './api'
 import Camera from './Camera'
 import type { Scene } from './api'
 import { Counts, SceneImage } from './Result'
@@ -52,7 +52,7 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
   }
 
   async function save() {
-    if (!mockMode || !scene || scene.status !== 'draft' || busy.current) return
+    if (!scene || scene.status !== 'draft' || busy.current) return
     busy.current = true
     setPhase('saving')
     setError('')
@@ -120,10 +120,9 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
             scene ? (scene.detections.length ? `${t('Всего обнаружено')} · ${scene.detections.length}` : t('На фото не обнаружено целевых фруктов')) :
             t('Здесь появятся результаты распознавания')}
         </p>
-        {!mockMode && <p className="result-note">{t('Груши пока не распознаются. История доступна в деморежиме.')}</p>}
-        {mockMode && <button className="primary" disabled={cameraOpen || !scene || scene.status === 'saved' || phase !== 'idle'} onClick={() => void save()}>
+        <button className="primary" disabled={cameraOpen || !scene || scene.status === 'saved' || phase !== 'idle'} onClick={() => void save()}>
           {phase === 'saving' ? t('Сохраняем…') : scene?.status === 'saved' ? t('Сохранено') : t('Сохранить сцену')}
-        </button>}
+        </button>
       </section>
     </div>
     {error && <p className="error" role="alert">{translateError(language, error)}</p>}

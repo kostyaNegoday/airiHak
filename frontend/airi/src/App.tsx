@@ -40,7 +40,7 @@ export default function App() {
           <span className="brand-icon frame-markers" aria-hidden="true"><i /><i /><i /><i /></span>{t('Фрукты')}
         </a>
         <nav aria-label={t('Основное меню')}>
-          {pages.map(item => <button key={item.id} disabled={item.id === 'history' && !mockMode} aria-current={page === item.id ? 'page' : undefined}
+          {pages.map(item => <button key={item.id} aria-current={page === item.id ? 'page' : undefined}
             onClick={() => { if (item.id !== 'scan') setCameraOpen(false); setPage(item.id) }}>{t(item.label)}</button>)}
         </nav>
       </div>

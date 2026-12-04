@@ -90,10 +90,10 @@ export const api = {
     if (mockMode) return (await import('./mock')).mock.detail(id)
     return (await request(`/api/scenes/${encodeURIComponent(id)}`, { signal })).json()
   },
-  async download(ids: string[]) {
+  async download(ids?: string[]) {
     const file = mockMode
       ? await (await import('./mock')).mock.export(ids)
-      : await (await request('/api/exports', json({ ids, format: 'json' }))).blob()
+      : await (await request('/api/exports', json(ids ? { ids, format: 'json' } : { all: true, format: 'json' }))).blob()
     const url = URL.createObjectURL(file)
     const link = document.createElement('a')
     link.href = url

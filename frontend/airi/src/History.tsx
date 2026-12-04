@@ -59,12 +59,12 @@ export default function History({ language, t }: { language: Language; t: Transl
     setPage(index)
   }
 
-  async function download() {
-    if (!selected.length || exporting) return
+  async function download(all = false) {
+    if ((!all && !selected.length) || exporting) return
     setExportError('')
     setExporting(true)
     try {
-      await api.download(selected)
+      await api.download(all ? undefined : selected)
     } catch (error) {
       setExportError(errorMessage(error))
     } finally {
@@ -77,9 +77,14 @@ export default function History({ language, t }: { language: Language; t: Transl
     <section className="panel history" aria-labelledby="history-heading">
       <div className="panel-heading">
         <h2 id="history-heading">{t('Сохранённые сцены')}</h2>
-        <button className="primary" disabled={!selected.length || exporting} onClick={() => void download()}>
-          {exporting ? t('Экспортируем…') : `${t('Экспорт JSON')}${selected.length ? ` · ${selected.length}` : ''}`}
-        </button>
+        <div className="photo-actions">
+          <button className="secondary" disabled={!entries?.total || exporting} onClick={() => void download(true)}>
+            {t('Скачать всю историю')}
+          </button>
+          <button className="primary" disabled={!selected.length || exporting} onClick={() => void download()}>
+            {exporting ? t('Экспортируем…') : `${t('Экспорт JSON')}${selected.length ? ` · ${selected.length}` : ''}`}
+          </button>
+        </div>
       </div>
       {exportError && <p className="error" role="alert">{translateError(language, exportError)}</p>}
       {listError ? <>

@@ -67,11 +67,11 @@ export const mock = {
     return scene
   },
 
-  async export(ids: string[]) {
+  async export(ids?: string[]) {
     const { items } = await mock.list(0, saved.size)
-    const wanted = new Set(ids)
+    const wanted = new Set(ids ?? items.map(scene => scene.id))
     const selected = items.filter(scene => wanted.has(scene.id))
-    if (wanted.size !== selected.length || !wanted.size) throw new Error('Выберите сохранённые сцены.')
+    if (wanted.size !== selected.length || (ids && !wanted.size)) throw new Error('Выберите сохранённые сцены.')
     return new Blob([JSON.stringify({ schema_version: 1, items: selected }, null, 2)], { type: 'application/json' })
   },
 }

@@ -1,6 +1,5 @@
 from datetime import datetime, timezone
 from pathlib import Path
-from time import time
 from uuid import uuid4
 
 from fastapi import Request
@@ -56,17 +55,13 @@ def analyze_image(detector: Detector, data: bytes, content_type: str, max_pixels
 
 
 def detect_scene(detector: Detector, media: Path, data: bytes, content_type: str,
-                 max_pixels: int, ttl_hours: int) -> dict:
+                 max_pixels: int) -> dict:
     image, detections, counts, inference = analyze_image(detector, data, content_type, max_pixels)
     for detection in detections:
         detection["id"] = str(uuid4())
 
-    cutoff = time() - ttl_hours * 3600
-    for photo in media.glob("*.png"):
-        if photo.stat().st_mtime < cutoff:
-            photo.unlink()
-
     scene_id = str(uuid4())
+    media.mkdir(parents=True, exist_ok=True)
     image.save(media / f"{scene_id}.png")
     return {
         "id": scene_id, "created_at": datetime.now(timezone.utc).isoformat(),
