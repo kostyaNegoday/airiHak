@@ -1,8 +1,8 @@
 export const fruits = [
-  { key: 'apple', label: 'Яблоки', singular: 'Яблоко', color: '#fb858b' },
-  { key: 'banana', label: 'Бананы', singular: 'Банан', color: '#f5cb70' },
-  { key: 'pear', label: 'Груши', singular: 'Груша', color: '#bce787' },
-  { key: 'orange', label: 'Апельсины', singular: 'Апельсин', color: '#ffaa71' },
+  { key: 'apple', label: 'Яблоки', singular: 'Яблоко', color: '#c68279' },
+  { key: 'banana', label: 'Бананы', singular: 'Банан', color: '#d3ae6e' },
+  { key: 'pear', label: 'Груши', singular: 'Груша', color: '#9aaf86' },
+  { key: 'orange', label: 'Апельсины', singular: 'Апельсин', color: '#ce9777' },
 ] as const
 
 export type Counts = Record<(typeof fruits)[number]['key'], number>
