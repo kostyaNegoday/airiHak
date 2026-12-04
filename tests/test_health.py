@@ -15,6 +15,7 @@ class HealthTests(unittest.TestCase):
             _env_file=None,
             postgres_password="test@secret:/password",
             cors_origins=["http://localhost:5173"],
+            model_weights_path="var/test-missing-model.pt",
         )
         self.client = self.enterContext(TestClient(create_app(self.settings)))
 
