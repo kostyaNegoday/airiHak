@@ -2,7 +2,7 @@
 """Build a small, isolated Commons holdout of cut/fake fruit hard negatives.
 
 Run with ``uv run python scripts/data/prepare_negatives_holdout.py``. The
-corpus is written only to ``var/datasets/negative-field-holdout`` and is never
+corpus is written only to ``var/datasets/negative-field-reviewed-v2`` and is never
 merged into the train or validation datasets.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ import httpx
 from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "var/datasets/negative-field-holdout"
+OUT = ROOT / "var/datasets/negative-field-reviewed-v2"
 API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "AiriHakDatasetPrep/1.0 (https://github.com/kostyaNegoday/airiHak; educational fruit detector)"
 
@@ -52,6 +52,9 @@ ITEMS = [
     ("fake_fruit", "DSC 3404 - Wooden Apple (2336247112).jpg", "wooden apple model"),
 ]
 CLASSES = ["apple", "banana", "pear", "orange"]
+EXCLUDED = {
+    "A sliced pear.jpg": "The object facing peel-up may be a whole pear; the source does not resolve it.",
+}
 
 
 def sha256(path: Path) -> str:
@@ -187,6 +190,8 @@ def main() -> None:
     counts: Counter[str] = Counter()
     with httpx.Client(timeout=httpx.Timeout(45, connect=12), headers={"User-Agent": USER_AGENT}, follow_redirects=True) as client:
         for index, (category, title, expectation) in enumerate(ITEMS, start=1):
+            if title in EXCLUDED:
+                continue
             source = commons_info(client, title)
             info, meta = source["info"], source["info"].get("extmetadata", {})
             response = client.get(source["image_url"])
@@ -256,11 +261,12 @@ def main() -> None:
         "negative_images": len(records),
         "object_counts": {name: 0 for name in CLASSES},
         "negative_types": dict(counts),
+        "excluded_ambiguous_sources": EXCLUDED,
         "duplicate_sha256": False,
         "cross_split_leakage_check": "not applicable: no train/val split",
         "limitations": [
             "Small exploratory negative-only set; not a contract-quota corpus.",
-            "All 18 source thumbnails were reviewed in the saved contact sheet; only cut/fake fruit frames were retained.",
+            "The reviewed revision excludes an ambiguous image to avoid counting a possible whole pear as a false positive.",
             "Empty labels apply only where the image contains cut fruit or synthetic fruit and no intact target fruit.",
             "Wikimedia Commons licenses differ per file; manifest retains source, license and credit.",
         ],

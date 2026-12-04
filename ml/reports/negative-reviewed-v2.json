@@ -1,0 +1,4319 @@
+{
+  "var/artifacts/models/yolo11n.pt": {
+    "images": 17,
+    "negative_images": 17,
+    "negative_images_with_false_positives": 9,
+    "negative_image_false_positive_rate": 0.5294117647058824,
+    "map50": null,
+    "map50_95": null,
+    "confidence_threshold": 0.4,
+    "class_thresholds": {},
+    "matching_iou": 0.5,
+    "macro_f1": null,
+    "macro_f1_over_present_classes": 0,
+    "mae_count_total": 0.7058823529411765,
+    "mae_count_per_image_class": 0.17647058823529413,
+    "per_class": {
+      "apple": {
+        "support": 0,
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "banana": {
+        "support": 0,
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "pear": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "orange": {
+        "support": 0,
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      }
+    },
+    "negative_cases": [
+      {
+        "file": "cut_apple_01.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.6191858053207397,
+            "bbox_xyxy": [
+              673.5428466796875,
+              147.11582946777344,
+              1278.4554443359375,
+              775.55517578125
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.4592037796974182,
+            "bbox_xyxy": [
+              1.689687967300415,
+              205.4104766845703,
+              740.480712890625,
+              841.176513671875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8858288526535034,
+            "bbox_xyxy": [
+              317.1756896972656,
+              164.3770751953125,
+              996.3074951171875,
+              761.0625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.7872397303581238,
+            "bbox_xyxy": [
+              108.27686309814453,
+              313.70782470703125,
+              800.1708374023438,
+              957.3168334960938
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8833304643630981,
+            "bbox_xyxy": [
+              646.2811889648438,
+              102.6628189086914,
+              1204.1219482421875,
+              594.0783081054688
+            ]
+          },
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8390132784843445,
+            "bbox_xyxy": [
+              38.71342849731445,
+              194.6189727783203,
+              688.414306640625,
+              718.154052734375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.9317148327827454,
+            "bbox_xyxy": [
+              657.7543334960938,
+              101.01459503173828,
+              1277.5599365234375,
+              843.9064331054688
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.9543222188949585,
+            "bbox_xyxy": [
+              5.289119243621826,
+              5.949894905090332,
+              1279.062255859375,
+              871.8739013671875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.7480262517929077,
+            "bbox_xyxy": [
+              1.816195011138916,
+              0.32474809885025024,
+              367.86346435546875,
+              273.498779296875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8391903638839722,
+            "bbox_xyxy": [
+              1.999042272567749,
+              13.139273643493652,
+              927.5895385742188,
+              952.4190673828125
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.6245209574699402,
+            "bbox_xyxy": [
+              609.6375732421875,
+              187.95748901367188,
+              1113.0264892578125,
+              892.92529296875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8124396204948425,
+            "bbox_xyxy": [
+              92.19694519042969,
+              123.43280792236328,
+              798.155029296875,
+              862.7188110351562
+            ]
+          }
+        ]
+      }
+    ],
+    "weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "median_detector_ms": 542,
+    "p95_detector_ms": 1194.7999999999997,
+    "dataset_sha256": "30470a9eb5516d92afc9700ca4ad6c5213cc99d3a799105686784a9c0fc1f1e7",
+    "image_size": 416,
+    "device": "cpu",
+    "nms_iou": 0.7,
+    "named_classes": [
+      "banana",
+      "apple",
+      "orange"
+    ],
+    "image_counts": [
+      {
+        "file": "cut_apple_01.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 2,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.6191858053207397,
+            "bbox_xyxy": [
+              673.5428466796875,
+              147.11582946777344,
+              1278.4554443359375,
+              775.55517578125
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.4592037796974182,
+            "bbox_xyxy": [
+              1.689687967300415,
+              205.4104766845703,
+              740.480712890625,
+              841.176513671875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8858288526535034,
+            "bbox_xyxy": [
+              317.1756896972656,
+              164.3770751953125,
+              996.3074951171875,
+              761.0625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 1,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.7872397303581238,
+            "bbox_xyxy": [
+              108.27686309814453,
+              313.70782470703125,
+              800.1708374023438,
+              957.3168334960938
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 2
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8833304643630981,
+            "bbox_xyxy": [
+              646.2811889648438,
+              102.6628189086914,
+              1204.1219482421875,
+              594.0783081054688
+            ]
+          },
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8390132784843445,
+            "bbox_xyxy": [
+              38.71342849731445,
+              194.6189727783203,
+              688.414306640625,
+              718.154052734375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.9317148327827454,
+            "bbox_xyxy": [
+              657.7543334960938,
+              101.01459503173828,
+              1277.5599365234375,
+              843.9064331054688
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.9543222188949585,
+            "bbox_xyxy": [
+              5.289119243621826,
+              5.949894905090332,
+              1279.062255859375,
+              871.8739013671875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 1,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.7480262517929077,
+            "bbox_xyxy": [
+              1.816195011138916,
+              0.32474809885025024,
+              367.86346435546875,
+              273.498779296875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 2,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8391903638839722,
+            "bbox_xyxy": [
+              1.999042272567749,
+              13.139273643493652,
+              927.5895385742188,
+              952.4190673828125
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.6245209574699402,
+            "bbox_xyxy": [
+              609.6375732421875,
+              187.95748901367188,
+              1113.0264892578125,
+              892.92529296875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8124396204948425,
+            "bbox_xyxy": [
+              92.19694519042969,
+              123.43280792236328,
+              798.155029296875,
+              862.7188110351562
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "var/artifacts/models/fruit-detector.pt": {
+    "images": 17,
+    "negative_images": 17,
+    "negative_images_with_false_positives": 10,
+    "negative_image_false_positive_rate": 0.5882352941176471,
+    "map50": null,
+    "map50_95": null,
+    "confidence_threshold": 0.4,
+    "class_thresholds": {},
+    "matching_iou": 0.5,
+    "macro_f1": null,
+    "macro_f1_over_present_classes": 0,
+    "mae_count_total": 0.9411764705882353,
+    "mae_count_per_image_class": 0.23529411764705882,
+    "per_class": {
+      "apple": {
+        "support": 0,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "banana": {
+        "support": 0,
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "pear": {
+        "support": 0,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "orange": {
+        "support": 0,
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      }
+    },
+    "negative_cases": [
+      {
+        "file": "cut_apple_01.jpg",
+        "false_positives": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.8766568303108215,
+            "bbox_xyxy": [
+              238.6355438232422,
+              364.0540771484375,
+              584.1632690429688,
+              717.5269775390625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.8590227365493774,
+            "bbox_xyxy": [
+              666.9656982421875,
+              227.80792236328125,
+              1278.3104248046875,
+              777.8150024414062
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.5736231207847595,
+            "bbox_xyxy": [
+              0.0,
+              188.79563903808594,
+              496.7817687988281,
+              765.3947143554688
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.5118521451950073,
+            "bbox_xyxy": [
+              8.945594787597656,
+              240.23345947265625,
+              763.265625,
+              853.0
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.5742897391319275,
+            "bbox_xyxy": [
+              314.3235778808594,
+              158.4320526123047,
+              992.5054931640625,
+              770.3397827148438
+            ]
+          },
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.5287507772445679,
+            "bbox_xyxy": [
+              317.6495056152344,
+              151.77471923828125,
+              998.4910888671875,
+              769.4039306640625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.5908955931663513,
+            "bbox_xyxy": [
+              34.60472869873047,
+              188.44447326660156,
+              686.1946411132812,
+              738.3194580078125
+            ]
+          },
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.40335318446159363,
+            "bbox_xyxy": [
+              623.2919311523438,
+              94.84195709228516,
+              1195.0753173828125,
+              612.3770751953125
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.5255210995674133,
+            "bbox_xyxy": [
+              0.0,
+              0.0,
+              1280.0,
+              960.0
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.6214229464530945,
+            "bbox_xyxy": [
+              436.9619140625,
+              416.9989013671875,
+              779.2245483398438,
+              970.429931640625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.8711817264556885,
+            "bbox_xyxy": [
+              3.26804518699646,
+              41.33781051635742,
+              370.3648986816406,
+              271.6977233886719
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8829155564308167,
+            "bbox_xyxy": [
+              425.3700866699219,
+              117.41622161865234,
+              1108.840087890625,
+              701.7312622070312
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8080722093582153,
+            "bbox_xyxy": [
+              349.5147399902344,
+              384.583251953125,
+              955.9207153320312,
+              979.8546752929688
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.43643832206726074,
+            "bbox_xyxy": [
+              461.2156982421875,
+              991.0885009765625,
+              783.320556640625,
+              1272.6966552734375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.9017835855484009,
+            "bbox_xyxy": [
+              87.07942199707031,
+              118.73826599121094,
+              798.2741088867188,
+              877.6118774414062
+            ]
+          },
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.48873794078826904,
+            "bbox_xyxy": [
+              153.210693359375,
+              689.681640625,
+              792.3333740234375,
+              1262.0709228515625
+            ]
+          }
+        ]
+      }
+    ],
+    "weights_sha256": "eaa1205e05f1f6baa184e3d5f61adecb5600ec75d0d4a41bea91b5abfa879246",
+    "median_detector_ms": 317,
+    "p95_detector_ms": 1312.5999999999997,
+    "dataset_sha256": "30470a9eb5516d92afc9700ca4ad6c5213cc99d3a799105686784a9c0fc1f1e7",
+    "image_size": 416,
+    "device": "cpu",
+    "nms_iou": 0.7,
+    "named_classes": [
+      "apple",
+      "banana",
+      "pear",
+      "orange"
+    ],
+    "image_counts": [
+      {
+        "file": "cut_apple_01.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 1,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.8766568303108215,
+            "bbox_xyxy": [
+              238.6355438232422,
+              364.0540771484375,
+              584.1632690429688,
+              717.5269775390625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 3,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.8590227365493774,
+            "bbox_xyxy": [
+              666.9656982421875,
+              227.80792236328125,
+              1278.3104248046875,
+              777.8150024414062
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.5736231207847595,
+            "bbox_xyxy": [
+              0.0,
+              188.79563903808594,
+              496.7817687988281,
+              765.3947143554688
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.5118521451950073,
+            "bbox_xyxy": [
+              8.945594787597656,
+              240.23345947265625,
+              763.265625,
+              853.0
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 1,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.5742897391319275,
+            "bbox_xyxy": [
+              314.3235778808594,
+              158.4320526123047,
+              992.5054931640625,
+              770.3397827148438
+            ]
+          },
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.5287507772445679,
+            "bbox_xyxy": [
+              317.6495056152344,
+              151.77471923828125,
+              998.4910888671875,
+              769.4039306640625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 2
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.5908955931663513,
+            "bbox_xyxy": [
+              34.60472869873047,
+              188.44447326660156,
+              686.1946411132812,
+              738.3194580078125
+            ]
+          },
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.40335318446159363,
+            "bbox_xyxy": [
+              623.2919311523438,
+              94.84195709228516,
+              1195.0753173828125,
+              612.3770751953125
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.5255210995674133,
+            "bbox_xyxy": [
+              0.0,
+              0.0,
+              1280.0,
+              960.0
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 1,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.6214229464530945,
+            "bbox_xyxy": [
+              436.9619140625,
+              416.9989013671875,
+              779.2245483398438,
+              970.429931640625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 1,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.8711817264556885,
+            "bbox_xyxy": [
+              3.26804518699646,
+              41.33781051635742,
+              370.3648986816406,
+              271.6977233886719
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8829155564308167,
+            "bbox_xyxy": [
+              425.3700866699219,
+              117.41622161865234,
+              1108.840087890625,
+              701.7312622070312
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 2,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8080722093582153,
+            "bbox_xyxy": [
+              349.5147399902344,
+              384.583251953125,
+              955.9207153320312,
+              979.8546752929688
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.43643832206726074,
+            "bbox_xyxy": [
+              461.2156982421875,
+              991.0885009765625,
+              783.320556640625,
+              1272.6966552734375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 0,
+          "pear": 1,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.9017835855484009,
+            "bbox_xyxy": [
+              87.07942199707031,
+              118.73826599121094,
+              798.2741088867188,
+              877.6118774414062
+            ]
+          },
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.48873794078826904,
+            "bbox_xyxy": [
+              153.210693359375,
+              689.681640625,
+              792.3333740234375,
+              1262.0709228515625
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "var/runs/mixed-v3/weights/best.pt": {
+    "images": 17,
+    "negative_images": 17,
+    "negative_images_with_false_positives": 7,
+    "negative_image_false_positive_rate": 0.4117647058823529,
+    "map50": null,
+    "map50_95": null,
+    "confidence_threshold": 0.4,
+    "class_thresholds": {},
+    "matching_iou": 0.5,
+    "macro_f1": null,
+    "macro_f1_over_present_classes": 0,
+    "mae_count_total": 0.5294117647058824,
+    "mae_count_per_image_class": 0.1323529411764706,
+    "per_class": {
+      "apple": {
+        "support": 0,
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "banana": {
+        "support": 0,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "pear": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "orange": {
+        "support": 0,
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      }
+    },
+    "negative_cases": [
+      {
+        "file": "cut_apple_01.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.7555087208747864,
+            "bbox_xyxy": [
+              240.36727905273438,
+              358.7875671386719,
+              588.909912109375,
+              717.8963012695312
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.4539550542831421,
+            "bbox_xyxy": [
+              783.8798828125,
+              380.9527282714844,
+              1110.6864013671875,
+              745.8919067382812
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.6507590413093567,
+            "bbox_xyxy": [
+              682.0352172851562,
+              218.61903381347656,
+              1280.0,
+              786.1638793945312
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.4686639606952667,
+            "bbox_xyxy": [
+              694.9596557617188,
+              142.3035125732422,
+              1136.6046142578125,
+              565.6538696289062
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8629589080810547,
+            "bbox_xyxy": [
+              304.43389892578125,
+              155.36483764648438,
+              1001.4622802734375,
+              770.6249389648438
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.7925131916999817,
+            "bbox_xyxy": [
+              11.156510353088379,
+              15.640499114990234,
+              371.6426086425781,
+              266.48699951171875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.875063419342041,
+            "bbox_xyxy": [
+              439.3131408691406,
+              123.70209503173828,
+              1113.311767578125,
+              709.0576171875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.9278308749198914,
+            "bbox_xyxy": [
+              348.7311096191406,
+              389.6498718261719,
+              955.4375610351562,
+              985.1939086914062
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8944736123085022,
+            "bbox_xyxy": [
+              82.46394348144531,
+              119.36514282226562,
+              797.5619506835938,
+              884.9115600585938
+            ]
+          }
+        ]
+      }
+    ],
+    "weights_sha256": "392d0ac1e4d56730e7d269043cf6051f92348d41697208de8ed38cd0515db192",
+    "median_detector_ms": 274,
+    "p95_detector_ms": 851.5999999999999,
+    "dataset_sha256": "30470a9eb5516d92afc9700ca4ad6c5213cc99d3a799105686784a9c0fc1f1e7",
+    "image_size": 416,
+    "device": "cpu",
+    "nms_iou": 0.7,
+    "named_classes": [
+      "apple",
+      "banana",
+      "pear",
+      "orange"
+    ],
+    "image_counts": [
+      {
+        "file": "cut_apple_01.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 2,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.7555087208747864,
+            "bbox_xyxy": [
+              240.36727905273438,
+              358.7875671386719,
+              588.909912109375,
+              717.8963012695312
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.4539550542831421,
+            "bbox_xyxy": [
+              783.8798828125,
+              380.9527282714844,
+              1110.6864013671875,
+              745.8919067382812
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 2,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.6507590413093567,
+            "bbox_xyxy": [
+              682.0352172851562,
+              218.61903381347656,
+              1280.0,
+              786.1638793945312
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.4686639606952667,
+            "bbox_xyxy": [
+              694.9596557617188,
+              142.3035125732422,
+              1136.6046142578125,
+              565.6538696289062
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8629589080810547,
+            "bbox_xyxy": [
+              304.43389892578125,
+              155.36483764648438,
+              1001.4622802734375,
+              770.6249389648438
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 1,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.7925131916999817,
+            "bbox_xyxy": [
+              11.156510353088379,
+              15.640499114990234,
+              371.6426086425781,
+              266.48699951171875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.875063419342041,
+            "bbox_xyxy": [
+              439.3131408691406,
+              123.70209503173828,
+              1113.311767578125,
+              709.0576171875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.9278308749198914,
+            "bbox_xyxy": [
+              348.7311096191406,
+              389.6498718261719,
+              955.4375610351562,
+              985.1939086914062
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8944736123085022,
+            "bbox_xyxy": [
+              82.46394348144531,
+              119.36514282226562,
+              797.5619506835938,
+              884.9115600585938
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "var/runs/domain-v4/weights/best.pt": {
+    "images": 17,
+    "negative_images": 17,
+    "negative_images_with_false_positives": 10,
+    "negative_image_false_positive_rate": 0.5882352941176471,
+    "map50": null,
+    "map50_95": null,
+    "confidence_threshold": 0.4,
+    "class_thresholds": {},
+    "matching_iou": 0.5,
+    "macro_f1": null,
+    "macro_f1_over_present_classes": 0,
+    "mae_count_total": 0.8235294117647058,
+    "mae_count_per_image_class": 0.20588235294117646,
+    "per_class": {
+      "apple": {
+        "support": 0,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "banana": {
+        "support": 0,
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "pear": {
+        "support": 0,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "orange": {
+        "support": 0,
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      }
+    },
+    "negative_cases": [
+      {
+        "file": "cut_apple_01.jpg",
+        "false_positives": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.8354901671409607,
+            "bbox_xyxy": [
+              239.0540313720703,
+              363.9286193847656,
+              585.2208862304688,
+              717.3374633789062
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.7852104902267456,
+            "bbox_xyxy": [
+              674.79931640625,
+              223.8150177001953,
+              1275.8809814453125,
+              773.9425048828125
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.7057232856750488,
+            "bbox_xyxy": [
+              310.82952880859375,
+              160.6257781982422,
+              998.2725830078125,
+              762.4955444335938
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "false_positives": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.5322325825691223,
+            "bbox_xyxy": [
+              240.40594482421875,
+              341.282470703125,
+              481.1727294921875,
+              502.6031188964844
+            ]
+          },
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.5299895405769348,
+            "bbox_xyxy": [
+              457.9742126464844,
+              309.8699035644531,
+              600.7919921875,
+              466.0401611328125
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.48134320974349976,
+            "bbox_xyxy": [
+              30.22770881652832,
+              188.10958862304688,
+              707.3496704101562,
+              762.3255615234375
+            ]
+          },
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.4362523853778839,
+            "bbox_xyxy": [
+              617.955078125,
+              99.19129943847656,
+              1204.46533203125,
+              626.4319458007812
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.40047845244407654,
+            "bbox_xyxy": [
+              439.3452453613281,
+              395.53521728515625,
+              772.2664794921875,
+              982.5791015625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.8295125365257263,
+            "bbox_xyxy": [
+              0.0,
+              36.608699798583984,
+              369.51171875,
+              267.3789978027344
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.5602304339408875,
+            "bbox_xyxy": [
+              83.42548370361328,
+              114.29625701904297,
+              481.40240478515625,
+              460.1217041015625
+            ]
+          },
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.4381874203681946,
+            "bbox_xyxy": [
+              426.5433654785156,
+              125.2216796875,
+              1111.1197509765625,
+              702.768310546875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8801301717758179,
+            "bbox_xyxy": [
+              350.01556396484375,
+              389.985595703125,
+              957.0010986328125,
+              975.4011840820312
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.5926560759544373,
+            "bbox_xyxy": [
+              475.3377685546875,
+              986.489990234375,
+              782.3661499023438,
+              1272.93212890625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.9366458654403687,
+            "bbox_xyxy": [
+              79.56062316894531,
+              102.04261779785156,
+              810.2623291015625,
+              870.6357421875
+            ]
+          }
+        ]
+      }
+    ],
+    "weights_sha256": "ec951aaf0c7a51a20d49441f7ede687b2d71eb12f16aa563f59c6edc0ce6f788",
+    "median_detector_ms": 682,
+    "p95_detector_ms": 921.1999999999999,
+    "dataset_sha256": "30470a9eb5516d92afc9700ca4ad6c5213cc99d3a799105686784a9c0fc1f1e7",
+    "image_size": 416,
+    "device": "cpu",
+    "nms_iou": 0.7,
+    "named_classes": [
+      "apple",
+      "banana",
+      "pear",
+      "orange"
+    ],
+    "image_counts": [
+      {
+        "file": "cut_apple_01.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 1,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.8354901671409607,
+            "bbox_xyxy": [
+              239.0540313720703,
+              363.9286193847656,
+              585.2208862304688,
+              717.3374633789062
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 1,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.7852104902267456,
+            "bbox_xyxy": [
+              674.79931640625,
+              223.8150177001953,
+              1275.8809814453125,
+              773.9425048828125
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.7057232856750488,
+            "bbox_xyxy": [
+              310.82952880859375,
+              160.6257781982422,
+              998.2725830078125,
+              762.4955444335938
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 2,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.5322325825691223,
+            "bbox_xyxy": [
+              240.40594482421875,
+              341.282470703125,
+              481.1727294921875,
+              502.6031188964844
+            ]
+          },
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.5299895405769348,
+            "bbox_xyxy": [
+              457.9742126464844,
+              309.8699035644531,
+              600.7919921875,
+              466.0401611328125
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 2
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.48134320974349976,
+            "bbox_xyxy": [
+              30.22770881652832,
+              188.10958862304688,
+              707.3496704101562,
+              762.3255615234375
+            ]
+          },
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.4362523853778839,
+            "bbox_xyxy": [
+              617.955078125,
+              99.19129943847656,
+              1204.46533203125,
+              626.4319458007812
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 1,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.40047845244407654,
+            "bbox_xyxy": [
+              439.3452453613281,
+              395.53521728515625,
+              772.2664794921875,
+              982.5791015625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 1,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.8295125365257263,
+            "bbox_xyxy": [
+              0.0,
+              36.608699798583984,
+              369.51171875,
+              267.3789978027344
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 1,
+          "pear": 0,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.5602304339408875,
+            "bbox_xyxy": [
+              83.42548370361328,
+              114.29625701904297,
+              481.40240478515625,
+              460.1217041015625
+            ]
+          },
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.4381874203681946,
+            "bbox_xyxy": [
+              426.5433654785156,
+              125.2216796875,
+              1111.1197509765625,
+              702.768310546875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 2,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8801301717758179,
+            "bbox_xyxy": [
+              350.01556396484375,
+              389.985595703125,
+              957.0010986328125,
+              975.4011840820312
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.5926560759544373,
+            "bbox_xyxy": [
+              475.3377685546875,
+              986.489990234375,
+              782.3661499023438,
+              1272.93212890625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.9366458654403687,
+            "bbox_xyxy": [
+              79.56062316894531,
+              102.04261779785156,
+              810.2623291015625,
+              870.6357421875
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "var/runs/domain-v5-pears/weights/best.pt": {
+    "images": 17,
+    "negative_images": 17,
+    "negative_images_with_false_positives": 7,
+    "negative_image_false_positive_rate": 0.4117647058823529,
+    "map50": null,
+    "map50_95": null,
+    "confidence_threshold": 0.4,
+    "class_thresholds": {},
+    "matching_iou": 0.5,
+    "macro_f1": null,
+    "macro_f1_over_present_classes": 0,
+    "mae_count_total": 0.5294117647058824,
+    "mae_count_per_image_class": 0.1323529411764706,
+    "per_class": {
+      "apple": {
+        "support": 0,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "banana": {
+        "support": 0,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "pear": {
+        "support": 0,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "orange": {
+        "support": 0,
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      }
+    },
+    "negative_cases": [
+      {
+        "file": "cut_apple_01.jpg",
+        "false_positives": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.73087477684021,
+            "bbox_xyxy": [
+              238.37159729003906,
+              359.84588623046875,
+              585.5269775390625,
+              722.087890625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.6990084648132324,
+            "bbox_xyxy": [
+              677.7528076171875,
+              224.08587646484375,
+              1278.9906005859375,
+              783.1216430664062
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.42438775300979614,
+            "bbox_xyxy": [
+              12.777006149291992,
+              244.00274658203125,
+              767.3746948242188,
+              853.0
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8605143427848816,
+            "bbox_xyxy": [
+              307.99920654296875,
+              153.71226501464844,
+              995.6011962890625,
+              769.3700561523438
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.57401043176651,
+            "bbox_xyxy": [
+              142.01637268066406,
+              144.6415252685547,
+              455.5730895996094,
+              358.71649169921875
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.47194525599479675,
+            "bbox_xyxy": [
+              10.377044677734375,
+              3.4606757164001465,
+              364.04193115234375,
+              275.4685363769531
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "false_positives": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.9073941707611084,
+            "bbox_xyxy": [
+              435.81121826171875,
+              115.49372863769531,
+              1112.828369140625,
+              706.3245849609375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8622732162475586,
+            "bbox_xyxy": [
+              342.4570617675781,
+              388.1324768066406,
+              959.7608642578125,
+              985.242919921875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.935538113117218,
+            "bbox_xyxy": [
+              86.4949722290039,
+              111.58389282226562,
+              803.5527954101562,
+              889.0828247070312
+            ]
+          }
+        ]
+      }
+    ],
+    "weights_sha256": "fa278c76bcb9f7c60a075a650d192f7feb8a349d22fad174712c4b0ccea1bc18",
+    "median_detector_ms": 514,
+    "p95_detector_ms": 893.3999999999997,
+    "dataset_sha256": "30470a9eb5516d92afc9700ca4ad6c5213cc99d3a799105686784a9c0fc1f1e7",
+    "image_size": 416,
+    "device": "cpu",
+    "nms_iou": 0.7,
+    "named_classes": [
+      "apple",
+      "banana",
+      "pear",
+      "orange"
+    ],
+    "image_counts": [
+      {
+        "file": "cut_apple_01.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 1,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.73087477684021,
+            "bbox_xyxy": [
+              238.37159729003906,
+              359.84588623046875,
+              585.5269775390625,
+              722.087890625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 2,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.6990084648132324,
+            "bbox_xyxy": [
+              677.7528076171875,
+              224.08587646484375,
+              1278.9906005859375,
+              783.1216430664062
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.42438775300979614,
+            "bbox_xyxy": [
+              12.777006149291992,
+              244.00274658203125,
+              767.3746948242188,
+              853.0
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.8605143427848816,
+            "bbox_xyxy": [
+              307.99920654296875,
+              153.71226501464844,
+              995.6011962890625,
+              769.3700561523438
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 1,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.57401043176651,
+            "bbox_xyxy": [
+              142.01637268066406,
+              144.6415252685547,
+              455.5730895996094,
+              358.71649169921875
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.47194525599479675,
+            "bbox_xyxy": [
+              10.377044677734375,
+              3.4606757164001465,
+              364.04193115234375,
+              275.4685363769531
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 1
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 3,
+            "class_name": "orange",
+            "confidence": 0.9073941707611084,
+            "bbox_xyxy": [
+              435.81121826171875,
+              115.49372863769531,
+              1112.828369140625,
+              706.3245849609375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8622732162475586,
+            "bbox_xyxy": [
+              342.4570617675781,
+              388.1324768066406,
+              959.7608642578125,
+              985.242919921875
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.935538113117218,
+            "bbox_xyxy": [
+              86.4949722290039,
+              111.58389282226562,
+              803.5527954101562,
+              889.0828247070312
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "var/runs/domain-v5-small/weights/best.pt": {
+    "images": 17,
+    "negative_images": 17,
+    "negative_images_with_false_positives": 8,
+    "negative_image_false_positive_rate": 0.47058823529411764,
+    "map50": null,
+    "map50_95": null,
+    "confidence_threshold": 0.4,
+    "class_thresholds": {},
+    "matching_iou": 0.5,
+    "macro_f1": null,
+    "macro_f1_over_present_classes": 0,
+    "mae_count_total": 0.7647058823529411,
+    "mae_count_per_image_class": 0.19117647058823528,
+    "per_class": {
+      "apple": {
+        "support": 0,
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "banana": {
+        "support": 0,
+        "tp": 0,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "pear": {
+        "support": 0,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      },
+      "orange": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "ap50": null,
+        "ap50_95": null
+      }
+    },
+    "negative_cases": [
+      {
+        "file": "cut_apple_01.jpg",
+        "false_positives": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.9597971439361572,
+            "bbox_xyxy": [
+              240.68605041503906,
+              361.9750671386719,
+              588.6838989257812,
+              722.15234375
+            ]
+          },
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.949444591999054,
+            "bbox_xyxy": [
+              777.553955078125,
+              387.4895935058594,
+              1109.9857177734375,
+              745.0130615234375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "false_positives": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.5129367113113403,
+            "bbox_xyxy": [
+              314.90753173828125,
+              158.5836181640625,
+              991.2311401367188,
+              763.83349609375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "false_positives": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.7020017504692078,
+            "bbox_xyxy": [
+              751.5113525390625,
+              826.5330810546875,
+              1200.846923828125,
+              1027.25537109375
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.6193422675132751,
+            "bbox_xyxy": [
+              137.12356567382812,
+              807.1282348632812,
+              638.0111083984375,
+              1051.08740234375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.49968916177749634,
+            "bbox_xyxy": [
+              2.365018367767334,
+              0.0,
+              384.91339111328125,
+              279.7929992675781
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.45251592993736267,
+            "bbox_xyxy": [
+              135.39634704589844,
+              22.459716796875,
+              456.68023681640625,
+              353.57110595703125
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.4037756025791168,
+            "bbox_xyxy": [
+              139.04061889648438,
+              142.051025390625,
+              456.2242431640625,
+              350.58837890625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "false_positives": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.5960638523101807,
+            "bbox_xyxy": [
+              79.46876525878906,
+              108.85691833496094,
+              495.3846740722656,
+              420.123779296875
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.5023488998413086,
+            "bbox_xyxy": [
+              419.2355651855469,
+              111.17493438720703,
+              1105.05419921875,
+              693.9099731445312
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8819810152053833,
+            "bbox_xyxy": [
+              350.0658264160156,
+              393.26715087890625,
+              957.9734497070312,
+              970.4718017578125
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.7210065126419067,
+            "bbox_xyxy": [
+              1012.6008911132812,
+              236.90956115722656,
+              1276.8162841796875,
+              647.1113891601562
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "false_positives": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.940208911895752,
+            "bbox_xyxy": [
+              91.9695053100586,
+              109.6076889038086,
+              792.49755859375,
+              872.8399658203125
+            ]
+          }
+        ]
+      }
+    ],
+    "weights_sha256": "d1fbba463e16634855cf021d150c7becd3e53fd7dc26d5c50b332ef0f7dee24e",
+    "median_detector_ms": 880,
+    "p95_detector_ms": 1451.2,
+    "dataset_sha256": "30470a9eb5516d92afc9700ca4ad6c5213cc99d3a799105686784a9c0fc1f1e7",
+    "image_size": 416,
+    "device": "cpu",
+    "nms_iou": 0.7,
+    "named_classes": [
+      "apple",
+      "banana",
+      "pear",
+      "orange"
+    ],
+    "image_counts": [
+      {
+        "file": "cut_apple_01.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 2,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.9597971439361572,
+            "bbox_xyxy": [
+              240.68605041503906,
+              361.9750671386719,
+              588.6838989257812,
+              722.15234375
+            ]
+          },
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.949444591999054,
+            "bbox_xyxy": [
+              777.553955078125,
+              387.4895935058594,
+              1109.9857177734375,
+              745.0130615234375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_apple_02.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_apple_03.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_apple_04.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_banana_05.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 1,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 2,
+            "class_name": "pear",
+            "confidence": 0.5129367113113403,
+            "bbox_xyxy": [
+              314.90753173828125,
+              158.5836181640625,
+              991.2311401367188,
+              763.83349609375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_banana_06.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_banana_07.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_08.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_09.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_10.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_orange_11.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": []
+      },
+      {
+        "file": "cut_pear_13.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 2,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.7020017504692078,
+            "bbox_xyxy": [
+              751.5113525390625,
+              826.5330810546875,
+              1200.846923828125,
+              1027.25537109375
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.6193422675132751,
+            "bbox_xyxy": [
+              137.12356567382812,
+              807.1282348632812,
+              638.0111083984375,
+              1051.08740234375
+            ]
+          }
+        ]
+      },
+      {
+        "file": "cut_pear_14.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 0,
+          "banana": 3,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.49968916177749634,
+            "bbox_xyxy": [
+              2.365018367767334,
+              0.0,
+              384.91339111328125,
+              279.7929992675781
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.45251592993736267,
+            "bbox_xyxy": [
+              135.39634704589844,
+              22.459716796875,
+              456.68023681640625,
+              353.57110595703125
+            ]
+          },
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.4037756025791168,
+            "bbox_xyxy": [
+              139.04061889648438,
+              142.051025390625,
+              456.2242431640625,
+              350.58837890625
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_15.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 1,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 1,
+            "class_name": "banana",
+            "confidence": 0.5960638523101807,
+            "bbox_xyxy": [
+              79.46876525878906,
+              108.85691833496094,
+              495.3846740722656,
+              420.123779296875
+            ]
+          },
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.5023488998413086,
+            "bbox_xyxy": [
+              419.2355651855469,
+              111.17493438720703,
+              1105.05419921875,
+              693.9099731445312
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_16.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.8819810152053833,
+            "bbox_xyxy": [
+              350.0658264160156,
+              393.26715087890625,
+              957.9734497070312,
+              970.4718017578125
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_17.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.7210065126419067,
+            "bbox_xyxy": [
+              1012.6008911132812,
+              236.90956115722656,
+              1276.8162841796875,
+              647.1113891601562
+            ]
+          }
+        ]
+      },
+      {
+        "file": "fake_fruit_18.jpg",
+        "expected": {
+          "apple": 0,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "predicted": {
+          "apple": 1,
+          "banana": 0,
+          "pear": 0,
+          "orange": 0
+        },
+        "true_positives_at_iou50": 0,
+        "detections": [
+          {
+            "class_id": 0,
+            "class_name": "apple",
+            "confidence": 0.940208911895752,
+            "bbox_xyxy": [
+              91.9695053100586,
+              109.6076889038086,
+              792.49755859375,
+              872.8399658203125
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
