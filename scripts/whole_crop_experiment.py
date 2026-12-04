@@ -78,6 +78,8 @@ def main():
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--weights", type=Path, default=Path("var/artifacts/models/fruit-detector.pt"))
     parser.add_argument("--config", type=Path, default=Path("ml/fruit-detector-v1.json"))
+    parser.add_argument("--include-positive-prefix", action="append", default=[],
+                        help="Include every annotated training photo with this filename prefix")
     args = parser.parse_args()
     positive_root, positive_labels = args.positive_train/"images/train", args.positive_train/"labels/train"
     positive_test, positive_test_labels = args.positive_test/"images", args.positive_test/"labels"
@@ -92,7 +94,11 @@ def main():
             for category in classes:
                 train_positive[category].append(path)
     rng = random.Random(545)
-    chosen = sorted({path for group in train_positive.values() for path in rng.sample(group,min(28,len(group)))})
+    chosen = {path for group in train_positive.values() for path in rng.sample(group, min(28, len(group)))}
+    if args.include_positive_prefix:
+        chosen.update(path for group in train_positive.values() for path in group
+                      if path.name.startswith(tuple(args.include_positive_prefix)))
+    chosen = sorted(chosen)
     if not chosen or not negative_train or not positive_test_paths or not negative_test:
         parser.error("All four data partitions must contain images")
     if set(map(digest, chosen+negative_train)).intersection(map(digest, positive_test_paths+negative_test)):

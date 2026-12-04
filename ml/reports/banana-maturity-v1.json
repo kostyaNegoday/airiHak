@@ -1,0 +1,250 @@
+{
+  "source_training": {
+    "name": "InriaXagriscienceFM/bananaid_classification",
+    "revision": "h6n5srjjyw.1",
+    "license": "CC BY 4.0",
+    "rows": 1960,
+    "label_counts": {
+      "half-ripe": 488,
+      "overripe": 448,
+      "ripe": 616,
+      "green": 408
+    },
+    "parquet_url": "https://huggingface.co/datasets/InriaXagriscienceFM/bananaid_classification/resolve/19c13248aca96e9000f7357ec64bc17a22815f9e/data/train-00000-of-00001.parquet",
+    "parquet_sha256": "2dd0ad0c45651cb41fe13c8e574117ea9c38a2469005bd618d22e03a7a1b2306"
+  },
+  "external_test": {
+    "name": "Project-AgML/BananaImageBD_ripeness_classification raw config (BananaImageBD v2, DOI 10.17632/ptfscwtnyz.2)",
+    "license": "CC BY 4.0",
+    "rows": 820,
+    "label_counts": {
+      "green": 212,
+      "half-ripe": 204,
+      "overripe": 203,
+      "ripe": 201
+    },
+    "parquet_url": "https://huggingface.co/datasets/Project-AgML/BananaImageBD_ripeness_classification/resolve/1d10118219d0366851c26e35787e21a31a59fbdb/raw/train-00000-of-00001.parquet",
+    "parquet_sha256": "5c48537f0e1adc41783fc7f5cf8f4d7da191c89613dd6a5e11c64c220577130b"
+  },
+  "label_mapping": {
+    "BananaID Unripe": "green",
+    "BananaID Half_Ripe": "half-ripe",
+    "BananaImageBD Semi-ripe": "half-ripe",
+    "Ripe": "ripe",
+    "Overripe": "overripe"
+  },
+  "procedure": "Frozen torchvision MobileNetV3-small IMAGENET1K_V1 global pooled 576-d features; train-only standardization and L2 normalization; per-class alpha=1 linear ridge; no fine-tuning, augmentation, external tuning, or test-guided changes. BananaID deterministic within-class SHA256-hash split (~80/20).",
+  "split": {
+    "seed": 314159,
+    "train_counts": {
+      "green": 326,
+      "half-ripe": 390,
+      "ripe": 493,
+      "overripe": 358
+    },
+    "internal_holdout_counts": {
+      "green": 82,
+      "half-ripe": 98,
+      "ripe": 123,
+      "overripe": 90
+    },
+    "external_exact_sha_duplicates_dropped": 0,
+    "external_rows_scored": 818,
+    "external_conflicting_images": {
+      "60cdc07ffa5dcd15ad54858ef55954bef6aaf82a26243cd5d54debf664c925ff": [
+        "half-ripe",
+        "ripe"
+      ]
+    },
+    "external_conflicting_rows_dropped": 2
+  },
+  "internal_holdout": {
+    "n": 393,
+    "accuracy": 0.806615776081425,
+    "macro_recall": 0.8131975554449422,
+    "confusion_true_rows_predicted_columns": [
+      [
+        80,
+        2,
+        0,
+        0
+      ],
+      [
+        17,
+        64,
+        13,
+        4
+      ],
+      [
+        2,
+        6,
+        100,
+        15
+      ],
+      [
+        0,
+        3,
+        14,
+        73
+      ]
+    ],
+    "per_class_recall": {
+      "green": 0.975609756097561,
+      "half-ripe": 0.6530612244897959,
+      "ripe": 0.8130081300813008,
+      "overripe": 0.8111111111111111
+    },
+    "counts": {
+      "green": 82,
+      "half-ripe": 98,
+      "ripe": 123,
+      "overripe": 90
+    },
+    "per_class": {
+      "green": {
+        "precision": 0.8080808080808081,
+        "recall": 0.975609756097561,
+        "f1": 0.8839779005524862,
+        "support": 82
+      },
+      "half-ripe": {
+        "precision": 0.8533333333333334,
+        "recall": 0.6530612244897959,
+        "f1": 0.7398843930635838,
+        "support": 98
+      },
+      "ripe": {
+        "precision": 0.7874015748031497,
+        "recall": 0.8130081300813008,
+        "f1": 0.8,
+        "support": 123
+      },
+      "overripe": {
+        "precision": 0.7934782608695652,
+        "recall": 0.8111111111111111,
+        "f1": 0.8021978021978022,
+        "support": 90
+      }
+    },
+    "macro_f1": 0.8065150239534681
+  },
+  "independent_external": {
+    "n": 818,
+    "accuracy": 0.5171149144254279,
+    "macro_recall": 0.5131421368156892,
+    "confusion_true_rows_predicted_columns": [
+      [
+        189,
+        13,
+        9,
+        1
+      ],
+      [
+        19,
+        45,
+        137,
+        2
+      ],
+      [
+        2,
+        80,
+        113,
+        5
+      ],
+      [
+        56,
+        45,
+        26,
+        76
+      ]
+    ],
+    "per_class_recall": {
+      "green": 0.8915094339622641,
+      "half-ripe": 0.22167487684729065,
+      "ripe": 0.565,
+      "overripe": 0.37438423645320196
+    },
+    "counts": {
+      "green": 212,
+      "half-ripe": 203,
+      "ripe": 200,
+      "overripe": 203
+    },
+    "per_class": {
+      "green": {
+        "precision": 0.7105263157894737,
+        "recall": 0.8915094339622641,
+        "f1": 0.7907949790794979,
+        "support": 212
+      },
+      "half-ripe": {
+        "precision": 0.2459016393442623,
+        "recall": 0.22167487684729065,
+        "f1": 0.23316062176165803,
+        "support": 203
+      },
+      "ripe": {
+        "precision": 0.39649122807017545,
+        "recall": 0.565,
+        "f1": 0.465979381443299,
+        "support": 200
+      },
+      "overripe": {
+        "precision": 0.9047619047619048,
+        "recall": 0.37438423645320196,
+        "f1": 0.5296167247386759,
+        "support": 203
+      }
+    },
+    "macro_f1": 0.5048879267557828
+  },
+  "limitations": [
+    "Only dataset labels and dataset-level class semantics; no manual verification of maturity stage.",
+    "Overripe is a maturity stage label, not a spoiled/rotten label or a safety assessment.",
+    "External images are independent dataset/domain, but possible cross-dataset near duplicates were not comprehensively detected yet.",
+    "No confidence calibration; one collection setting may not represent consumer images."
+  ],
+  "original_external_with_conflicting_rows": {
+    "n": 820,
+    "accuracy": 0.5170731707317073,
+    "macro_recall": 0.5134115212035153,
+    "confusion_true_rows_predicted_columns": [
+      [
+        189,
+        13,
+        9,
+        1
+      ],
+      [
+        19,
+        45,
+        138,
+        2
+      ],
+      [
+        2,
+        80,
+        114,
+        5
+      ],
+      [
+        56,
+        45,
+        26,
+        76
+      ]
+    ],
+    "per_class_recall": {
+      "green": 0.8915094339622641,
+      "half-ripe": 0.22058823529411764,
+      "ripe": 0.5671641791044776,
+      "overripe": 0.37438423645320196
+    },
+    "counts": {
+      "green": 212,
+      "half-ripe": 204,
+      "overripe": 203,
+      "ripe": 201
+    }
+  }
+}
