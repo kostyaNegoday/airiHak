@@ -1,5 +1,6 @@
 """Evaluate apple/banana/pear/orange detectors on a YOLO split with fixed-threshold counts."""
 import argparse
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -26,6 +27,34 @@ def ground_truth(path: Path, size: tuple[int, int]) -> list[tuple[int, np.ndarra
         objects.append((int(category), np.array([(x-w/2)*width, (y-h/2)*height,
                                                 (x+w/2)*width, (y+h/2)*height])))
     return objects
+
+
+def evaluation_fingerprint(images, label_dir):
+    """Hash the exact input images and annotations in filename order."""
+    manifest = hashlib.sha256()
+    for path in images:
+        manifest.update(path.name.encode("utf-8") + b"\0")
+        for item in (path, label_dir / (path.stem + ".txt")):
+            with item.open("rb") as stream:
+                manifest.update(hashlib.file_digest(stream, "sha256").digest())
+    return manifest.hexdigest()
+
+
+def image_summary(path, detections, targets, thresholds, confidence):
+    expected = Counter(category for category, _ in targets)
+    kept = sorted(
+        (item for item in detections if item["confidence"] >= thresholds.get(item["class_name"], confidence)),
+        key=lambda item: item["confidence"],
+        reverse=True,
+    )
+    predicted = Counter(item["class_id"] for item in kept)
+    return {
+        "file": path.name,
+        "expected": {name: expected[category] for category, name in enumerate(CLASSES)},
+        "predicted": {name: predicted[category] for category, name in enumerate(CLASSES)},
+        "true_positives_at_iou50": int(match(kept, targets)[:, 0].sum()),
+        "detections": kept,
+    }
 
 
 def iou(box, other):
@@ -175,6 +204,11 @@ def main():
         parser.error("Class thresholds must map supported fruit names to numbers in [0,1]")
     if fixed and args.select_per_class:
         parser.error("Select thresholds on val or use already fixed values")
+    if not 0 <= args.confidence <= 1:
+        parser.error("--confidence must be in [0,1]")
+    if (args.select_threshold or args.select_per_class) and args.split != "val":
+        parser.error("Only choose thresholds on the validation split")
+    fingerprint = evaluation_fingerprint(images, label_dir)
     report = {}
     with TemporaryDirectory() as directory:
         config = Path(directory) / "inference.json"
@@ -198,7 +232,13 @@ def main():
                 for image_path, (detections, targets) in zip(images, scans) if not targets
             ]
             metrics.update(weights_sha256=detector.model_sha256, median_detector_ms=median(times),
-                           image_size=args.image_size, named_classes=[item[1] for item in detector.labels.values()])
+                           p95_detector_ms=float(np.percentile(times, 95)), dataset_sha256=fingerprint,
+                           image_size=args.image_size, device=args.device,
+                           nms_iou=0.7, named_classes=[item[1] for item in detector.labels.values()])
+            metrics["image_counts"] = [
+                image_summary(image, detections, targets, metrics["class_thresholds"], metrics["confidence_threshold"])
+                for image, (detections, targets) in zip(images, scans)
+            ]
             report[str(path)] = metrics
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2) + "\n")

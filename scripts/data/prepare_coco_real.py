@@ -106,6 +106,8 @@ def merge(args):
     for side in ("images","labels"):
         shutil.copytree(args.base/side,args.out/side,ignore=shutil.ignore_patterns("*.cache"))
         (args.holdout/side/"test").mkdir(parents=True)
+    for manifest in args.base.glob("*manifest.json"):
+        shutil.copyfile(manifest, args.out / manifest.name)
     allow = {line.strip() for line in args.review.read_text().splitlines() if line.strip() and not line.startswith("#")}
     rows = json.loads((args.candidates/"candidates.json").read_text())
     selected = [row for row in rows if row["key"] in allow and not row.get("missing")]
