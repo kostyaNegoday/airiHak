@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { api, errorMessage } from './api'
 import Camera from './Camera'
+import NutritionSurvey from './NutritionSurvey'
 import type { Scene } from './api'
 import { Counts, SceneImage } from './Result'
 import { translateError } from './preferences'
@@ -69,6 +70,7 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
       <h1>{t('Проверка выкладки')}</h1>
       <p>{t('Загрузите фото, чтобы посчитать видимые фрукты.')}</p>
     </header>
+    <NutritionSurvey t={t} />
     <div className="workspace">
       <section className="panel preview" aria-labelledby="photo-heading">
         <div className="panel-heading">

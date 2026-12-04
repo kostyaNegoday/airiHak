@@ -223,3 +223,27 @@ h2 { font-size: 1.2rem; }
 .bot-copy { flex: 1 1 12rem; min-width: 0; }
 .bot-copy p { margin-top: .15rem; }
 .bot-link { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+
+.nutrition-panel { margin-bottom: calc(1.15 * var(--space)); }
+.nutrition-panel .panel-heading { margin-bottom: 0; align-items: flex-start; }
+.nutrition-panel .panel-heading p { max-width: 46rem; margin-top: .35rem; }
+.nutrition-form, .nutrition-result { margin-top: var(--space); padding-top: var(--space); border-top: 1px solid var(--border); }
+.nutrition-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
+.nutrition-fields label, .other-allergies { display: grid; gap: .35rem; min-width: 0; }
+.nutrition-form input:not([type='checkbox']), .nutrition-form select, .nutrition-form textarea {
+  width: 100%; color: var(--text); background: var(--subtle); border: 1px solid var(--control-border);
+  border-radius: .55rem; min-height: 2.5rem; padding: .5rem .65rem; font: inherit;
+}
+.nutrition-form :is(select, textarea):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.nutrition-form textarea { resize: vertical; }
+.nutrition-allergies { border: 0; margin: var(--space) 0; padding: 0; min-width: 0; }
+.nutrition-allergies legend { padding: 0; font-weight: 680; }
+.nutrition-allergies p, .nutrition-form-note { font-size: .9rem; margin: .4rem 0 .75rem; }
+.nutrition-allergies input { accent-color: var(--accent); }
+.nutrition-allergies .other-allergies { margin-top: .75rem; }
+.nutrition-result { display: grid; gap: .8rem; }
+.nutrition-result h3 { margin: 0; font-size: 1.15rem; }
+.nutrition-target { padding: .8rem; border-radius: .75rem; background: var(--raised); }
+.nutrition-target strong { color: var(--accent); }
+.nutrition-sources { display: flex; flex-wrap: wrap; gap: .4rem .8rem; color: var(--muted); font-size: .875rem; }
+.nutrition-result .secondary { justify-self: start; }
