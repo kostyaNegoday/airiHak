@@ -9,5 +9,6 @@
     "pear",
     "orange"
   ],
-  "config": "ml/fruit-detector-v1.json"
+  "config": "ml/fruit-detector-v1.json",
+  "config_sha256": "45b0f43161a6d021505ff27b5b3eb70c9753eae7e539dcee2c850ac4ca276cef"
 }
