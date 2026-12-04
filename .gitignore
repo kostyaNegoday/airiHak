@@ -1,0 +1,31 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# JavaScript build output
+node_modules/
+dist/
+
+# Local runtime data, datasets and training output
+/var/
+/dataset/
+/data/
+/runs/
+*.pt
+*.pth
+*.onnx
+
+# OS files
+.DS_Store
