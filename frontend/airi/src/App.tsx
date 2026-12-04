@@ -48,5 +48,21 @@ export default function App() {
       {page === 'history' && <History t={t} language={language} />}
       {page === 'settings' && <Settings preferences={preferences} update={setPreferences} t={t} />}
     </main>
+    <footer className="bot-footer">
+      <div className="bot-card">
+        <span className="bot-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21.3 4.1 3.2 11.2c-.9.4-.9.9-.2 1.1l4.6 1.5 10.8-6.9c.5-.3.9-.1.5.3l-8.8 8-.4 4.8c.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.4 1.3.2 1.5-.8L22 5c.2-.8-.3-1.2-.7-.9Z" />
+          </svg>
+        </span>
+        <div className="bot-copy">
+          <strong>{t('Удобнее в Telegram?')}</strong>
+          <p>{t('Отправьте фото фруктов боту прямо в чате.')}</p>
+        </div>
+        <a className="secondary bot-link" href="https://t.me/FruitDetectorBot" target="_blank" rel="noopener noreferrer">
+          {t('Открыть бота')}
+        </a>
+      </div>
+    </footer>
   </>
 }
