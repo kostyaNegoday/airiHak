@@ -1,0 +1,13 @@
+{
+  "repository": "kostyaNegoday/airiHak",
+  "tag": "fruit-detector-v1",
+  "asset": "fruit-detector.pt",
+  "sha256": "eaa1205e05f1f6baa184e3d5f61adecb5600ec75d0d4a41bea91b5abfa879246",
+  "classes": [
+    "apple",
+    "banana",
+    "pear",
+    "orange"
+  ],
+  "config": "ml/fruit-detector-v1.json"
+}
