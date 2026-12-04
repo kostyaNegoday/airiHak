@@ -51,7 +51,7 @@ async function request(path: string, init?: RequestInit) {
     response = await fetch(new URL(path, origin), init)
   } catch (error) {
     if (init?.signal?.aborted) throw error
-    throw new Error('Не удалось подключиться к серверу. Повторите попытку позже.')
+    throw new Error('Не удалось подключиться к серверу. Повторите попытку позже.', { cause: error })
   }
   if (!response.ok) {
     const body = await response.json().catch(() => null)

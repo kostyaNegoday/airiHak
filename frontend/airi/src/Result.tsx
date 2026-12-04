@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { fruits, imageUrl } from './api'
+import { fruits, imageUrl, mockMode } from './api'
 import type { Scene } from './api'
 
 export function Counts({ scene }: { scene: Scene | null }) {
   return <dl className="counts">
     {fruits.map(fruit => <div key={fruit.key} className="count">
       <dt><span className="dot" style={{ background: fruit.color }} />{fruit.label}</dt>
-      <dd>{scene ? scene.counts[fruit.key] : '—'}</dd>
+      <dd>{scene && (mockMode || fruit.key !== 'pear') ? scene.counts[fruit.key] : '—'}</dd>
     </div>)}
   </dl>
 }
