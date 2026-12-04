@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { api, errorMessage } from './api'
+import Camera from './Camera'
 import type { Scene } from './api'
 import { Counts, SceneImage } from './Result'
 import { translateError } from './preferences'
@@ -7,7 +8,12 @@ import type { Language, Translate } from './preferences'
 
 const maxBytes = 15 * 1024 * 1024
 
-export default function Scan({ language, t }: { language: Language; t: Translate }) {
+export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
+  language: Language
+  t: Translate
+  cameraOpen: boolean
+  setCameraOpen: (open: boolean) => void
+}) {
   const input = useRef<HTMLInputElement>(null)
   const busy = useRef(false)
   const [scene, setScene] = useState<Scene | null>(null)
@@ -18,6 +24,7 @@ export default function Scan({ language, t }: { language: Language; t: Translate
 
   async function detect(file: File) {
     if (busy.current) return
+    setCameraOpen(false)
     setScene(null)
     setFilename(file.name)
     setError('')
@@ -66,14 +73,18 @@ export default function Scan({ language, t }: { language: Language; t: Translate
       <section className="panel preview" aria-labelledby="photo-heading">
         <div className="panel-heading">
           <h2 id="photo-heading">{t('Фото выкладки')}</h2>
-          {scene && <button className="secondary" disabled={phase !== 'idle'} onClick={() => input.current?.click()}>{t('Заменить фото')}</button>}
+          {scene && !cameraOpen && <div className="photo-actions">
+            <button className="secondary" disabled={phase !== 'idle'} onClick={() => input.current?.click()}>{t('Заменить фото')}</button>
+            <button className="secondary" disabled={phase !== 'idle'} onClick={() => setCameraOpen(true)}>{t('Открыть камеру')}</button>
+          </div>}
         </div>
         <input ref={input} hidden type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onChange={event => {
           const file = event.currentTarget.files?.[0]
           event.currentTarget.value = ''
           if (file) void detect(file)
         }} />
-        {scene ? <SceneImage t={t} key={scene.id + scene.image.url} scene={scene} /> :
+        {cameraOpen ? <Camera t={t} onCapture={file => void detect(file)} onClose={() => setCameraOpen(false)} /> :
+          scene ? <SceneImage t={t} key={scene.id + scene.image.url} scene={scene} /> :
           <div className={`drop-zone ${dragging ? 'dragging' : ''}`}
             onDragOver={event => { event.preventDefault(); if (!busy.current) setDragging(true) }}
             onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false) }}
@@ -86,9 +97,12 @@ export default function Scan({ language, t }: { language: Language; t: Translate
             <span className="upload-icon" aria-hidden="true"><span>＋</span></span>
             <strong>{phase === 'detecting' ? t('Обрабатываем фото…') : t('Перетащите фото сюда')}</strong>
             <p>{t('JPEG или PNG · до 15 МиБ')}</p>
-            <button className="primary" disabled={phase !== 'idle'} onClick={() => input.current?.click()}>{t('Выбрать файл')}</button>
+            <div className="photo-actions">
+              <button className="primary" disabled={phase !== 'idle'} onClick={() => input.current?.click()}>{t('Выбрать файл')}</button>
+              <button className="secondary" disabled={phase !== 'idle'} onClick={() => setCameraOpen(true)}>{t('Открыть камеру')}</button>
+            </div>
           </div>}
-        {!scene && phase === 'idle' && <aside className="photo-tip">
+        {!cameraOpen && !scene && phase === 'idle' && <aside className="photo-tip">
           <span className="tip-icon" aria-hidden="true">✦</span>
           <div><strong>{t('Весь лоток в кадре')}</strong>
             <p>{t('Снимайте при ровном освещении.')} {t('Разложите фрукты так, чтобы их было видно.')}</p>
@@ -105,7 +119,7 @@ export default function Scan({ language, t }: { language: Language; t: Translate
             scene ? (scene.detections.length ? `${t('Всего обнаружено')} · ${scene.detections.length}` : t('На фото не обнаружено целевых фруктов')) :
             t('Здесь появятся результаты распознавания')}
         </p>
-        <button className="primary" disabled={!scene || scene.status === 'saved' || phase !== 'idle'} onClick={() => void save()}>
+        <button className="primary" disabled={cameraOpen || !scene || scene.status === 'saved' || phase !== 'idle'} onClick={() => void save()}>
           {phase === 'saving' ? t('Сохраняем…') : scene?.status === 'saved' ? t('Сохранено') : t('Сохранить сцену')}
         </button>
       </section>
