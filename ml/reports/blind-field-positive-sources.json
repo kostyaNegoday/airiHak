@@ -1,0 +1,758 @@
+{
+  "retrieved": "2026-12-05",
+  "classes": [
+    "apple",
+    "banana",
+    "pear",
+    "orange"
+  ],
+  "images": [
+    {
+      "filename": "apple-and-pear.jpg",
+      "width": 1280,
+      "height": 960,
+      "sha256": "2588521b4b7199285bbde3b28083c5f28487d15a32a67df33aad20e399a5badc",
+      "page": "https://commons.wikimedia.org/wiki/File:Apple_and_pear.jpg",
+      "creator": "Yves Geissbühler (Pw1k177)",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "group": "commons:Yves Geissbühler (Pw1k177):Apple_and_pear.jpg",
+      "split": "blind_test",
+      "all_four_classes_reviewed": true,
+      "notes": "One whole apple and one pear in an isolated still life.",
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.335,
+            0.675,
+            0.33,
+            0.65
+          ]
+        },
+        {
+          "class_id": 2,
+          "class": "pear",
+          "yolo_xywh": [
+            0.655,
+            0.52,
+            0.35,
+            0.94
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "bowl-of-fruit.jpg",
+      "width": 798,
+      "height": 921,
+      "sha256": "c387748aecacd5e8ab8334690a128b29f9681bfd0b52e4309a4a1e5f4ffe29f6",
+      "page": "https://commons.wikimedia.org/wiki/File:Bowl_of_fruit.jpg",
+      "creator": "PaulCharlesSmith",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "group": "commons:PaulCharlesSmith:Bowl_of_fruit.jpg",
+      "split": "blind_test",
+      "all_four_classes_reviewed": true,
+      "notes": "Whole apples and oranges; all clear target fruits boxed.",
+      "boxes": [
+        {
+          "class_id": 3,
+          "class": "orange",
+          "yolo_xywh": [
+            0.583,
+            0.235,
+            0.283,
+            0.227
+          ]
+        },
+        {
+          "class_id": 3,
+          "class": "orange",
+          "yolo_xywh": [
+            0.246,
+            0.389,
+            0.335,
+            0.191
+          ]
+        },
+        {
+          "class_id": 3,
+          "class": "orange",
+          "yolo_xywh": [
+            0.526,
+            0.471,
+            0.3,
+            0.213
+          ]
+        },
+        {
+          "class_id": 3,
+          "class": "orange",
+          "yolo_xywh": [
+            0.811,
+            0.401,
+            0.278,
+            0.216
+          ]
+        },
+        {
+          "class_id": 3,
+          "class": "orange",
+          "yolo_xywh": [
+            0.724,
+            0.6,
+            0.264,
+            0.207
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.277,
+            0.595,
+            0.338,
+            0.291
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.528,
+            0.684,
+            0.291,
+            0.216
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.638,
+            0.425,
+            0.162,
+            0.196
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "fruit-bowl-yosarian.jpg",
+      "width": 960,
+      "height": 867,
+      "sha256": "ea75318396a116434b4daa58e96bb8b2579a8c5ef1ffbf2b3d3f76f9609ef990",
+      "page": "https://commons.wikimedia.org/wiki/File:Fruit_bowl.jpg",
+      "creator": "Yosarian",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "group": "commons:Yosarian:Fruit_bowl.jpg",
+      "split": "blind_test",
+      "all_four_classes_reviewed": true,
+      "notes": "Mixed bowl with pears, apples, bananas and orange; substantial occlusion; target instances manually boxed.",
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.37,
+            0.12,
+            0.25,
+            0.24
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.28,
+            0.8,
+            0.22,
+            0.4
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.72,
+            0.81,
+            0.29,
+            0.34
+          ]
+        },
+        {
+          "class_id": 1,
+          "class": "banana",
+          "yolo_xywh": [
+            0.25,
+            0.37,
+            0.25,
+            0.42
+          ]
+        },
+        {
+          "class_id": 1,
+          "class": "banana",
+          "yolo_xywh": [
+            0.28,
+            0.49,
+            0.25,
+            0.46
+          ]
+        },
+        {
+          "class_id": 1,
+          "class": "banana",
+          "yolo_xywh": [
+            0.26,
+            0.31,
+            0.25,
+            0.4
+          ]
+        },
+        {
+          "class_id": 2,
+          "class": "pear",
+          "yolo_xywh": [
+            0.49,
+            0.62,
+            0.27,
+            0.28
+          ]
+        },
+        {
+          "class_id": 2,
+          "class": "pear",
+          "yolo_xywh": [
+            0.52,
+            0.87,
+            0.35,
+            0.26
+          ]
+        },
+        {
+          "class_id": 3,
+          "class": "orange",
+          "yolo_xywh": [
+            0.64,
+            0.18,
+            0.3,
+            0.32
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "fruit-basket-jwh.jpg",
+      "width": 1280,
+      "height": 850,
+      "sha256": "be77060fbbbd4121b171b5854f2aebfe07a653678f3811b8413eaeb2e5a76feb",
+      "page": "https://commons.wikimedia.org/wiki/File:Fruit_basket.jpg",
+      "creator": "Jwh",
+      "license": "CC BY-SA 3.0 Luxembourg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/lu/",
+      "group": "commons:Jwh:Fruit_basket.jpg",
+      "split": "blind_test",
+      "all_four_classes_reviewed": true,
+      "notes": "Close-up pear and partially frame-cropped orange; grapes are non-target.",
+      "boxes": [
+        {
+          "class_id": 2,
+          "class": "pear",
+          "yolo_xywh": [
+            0.245,
+            0.463,
+            0.49,
+            0.926
+          ]
+        },
+        {
+          "class_id": 3,
+          "class": "orange",
+          "yolo_xywh": [
+            0.818,
+            0.6,
+            0.364,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "pear-x2-unuplusunu.jpg",
+      "width": 853,
+      "height": 1280,
+      "sha256": "325b273b6d9252994285b9ec2df8f8d5dd3e319f20233d1bd89c60ba02878984",
+      "page": "https://commons.wikimedia.org/wiki/File:Pear_--_fruit_x2.jpg",
+      "creator": "Unuplusunu",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "group": "commons:Unuplusunu:Pear_--_fruit_x2.jpg",
+      "split": "blind_test",
+      "all_four_classes_reviewed": true,
+      "notes": "Two whole pears, isolated on white.",
+      "boxes": [
+        {
+          "class_id": 2,
+          "class": "pear",
+          "yolo_xywh": [
+            0.341,
+            0.401,
+            0.564,
+            0.298
+          ]
+        },
+        {
+          "class_id": 2,
+          "class": "pear",
+          "yolo_xywh": [
+            0.824,
+            0.276,
+            0.267,
+            0.404
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "pear-red-nobbip.jpg",
+      "width": 1280,
+      "height": 853,
+      "sha256": "f837270acdacf97f81537104704c327dd0ddfec64a24d43b418dc406bbb1e2e2",
+      "page": "https://commons.wikimedia.org/wiki/File:Pear_rötliche_85.jpg",
+      "creator": "NobbiP",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "group": "commons:NobbiP:Pear_rötliche_85.jpg",
+      "split": "blind_test",
+      "all_four_classes_reviewed": true,
+      "notes": "Two whole pears in a still life.",
+      "boxes": [
+        {
+          "class_id": 2,
+          "class": "pear",
+          "yolo_xywh": [
+            0.233,
+            0.603,
+            0.38,
+            0.457
+          ]
+        },
+        {
+          "class_id": 2,
+          "class": "pear",
+          "yolo_xywh": [
+            0.601,
+            0.381,
+            0.281,
+            0.68
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "banana-image-satish.jpg",
+      "width": 1131,
+      "height": 1280,
+      "sha256": "b14272ed13acf569e7ff4ce38418d5b5ef323ced8ef1a0f9f9b4163537eeb27b",
+      "page": "https://commons.wikimedia.org/wiki/File:Banana_image.jpg",
+      "creator": "Dr. Satish Upalkar",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "group": "commons:Dr. Satish Upalkar:Banana_image.jpg",
+      "split": "blind_test",
+      "all_four_classes_reviewed": true,
+      "notes": "Four individual bananas in a bunch; all boxed.",
+      "boxes": [
+        {
+          "class_id": 1,
+          "class": "banana",
+          "yolo_xywh": [
+            0.34,
+            0.31,
+            0.5,
+            0.4
+          ]
+        },
+        {
+          "class_id": 1,
+          "class": "banana",
+          "yolo_xywh": [
+            0.49,
+            0.37,
+            0.67,
+            0.33
+          ]
+        },
+        {
+          "class_id": 1,
+          "class": "banana",
+          "yolo_xywh": [
+            0.51,
+            0.57,
+            0.84,
+            0.21
+          ]
+        },
+        {
+          "class_id": 1,
+          "class": "banana",
+          "yolo_xywh": [
+            0.47,
+            0.81,
+            0.72,
+            0.35
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "apples-still-life-alonso.jpg",
+      "width": 1280,
+      "height": 850,
+      "sha256": "12b26911de36b98677fc056fafb6804f2cd50068ef56a31f5bb1d8c6775d2da7",
+      "page": "https://commons.wikimedia.org/wiki/File:Apples_still_life.jpg",
+      "creator": "Alonso Anderson",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "group": "commons:Alonso Anderson:Apples_still_life.jpg",
+      "split": "blind_test",
+      "all_four_classes_reviewed": true,
+      "notes": "Six apples in a bowl; all visible instances boxed.",
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.31,
+            0.49,
+            0.18,
+            0.28
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.31,
+            0.61,
+            0.22,
+            0.33
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.48,
+            0.46,
+            0.23,
+            0.42
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.49,
+            0.6,
+            0.23,
+            0.38
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.68,
+            0.39,
+            0.22,
+            0.38
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.72,
+            0.61,
+            0.22,
+            0.42
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "apples-bananas-djgalaxy.jpg",
+      "width": 1280,
+      "height": 960,
+      "sha256": "867f211406ae9c778141fa7341fb8ece3472a74d627f66988649dba57ec8b628",
+      "page": "https://commons.wikimedia.org/wiki/File:Apples_and_bananas_in_bowl.jpg",
+      "creator": "Dj Galaxy",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+      "group": "commons:Dj Galaxy:Apples_and_bananas_in_bowl.jpg",
+      "split": "blind_test",
+      "all_four_classes_reviewed": true,
+      "notes": "Mixed bowl of apples and bananas; partly occluded instances boxed.",
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.39,
+            0.31,
+            0.3,
+            0.4
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.64,
+            0.22,
+            0.33,
+            0.41
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.89,
+            0.34,
+            0.18,
+            0.28
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.74,
+            0.5,
+            0.38,
+            0.45
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.44,
+            0.63,
+            0.3,
+            0.3
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.57,
+            0.52,
+            0.16,
+            0.22
+          ]
+        },
+        {
+          "class_id": 1,
+          "class": "banana",
+          "yolo_xywh": [
+            0.17,
+            0.41,
+            0.13,
+            0.48
+          ]
+        },
+        {
+          "class_id": 1,
+          "class": "banana",
+          "yolo_xywh": [
+            0.2,
+            0.53,
+            0.18,
+            0.4
+          ]
+        },
+        {
+          "class_id": 1,
+          "class": "banana",
+          "yolo_xywh": [
+            0.34,
+            0.43,
+            0.14,
+            0.42
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "bowl-apples-naybear.jpg",
+      "width": 960,
+      "height": 1280,
+      "sha256": "a7655c07b7da2129e8d1c785d8518c658177c0b911d67014f7884fb14ae674e7",
+      "page": "https://commons.wikimedia.org/wiki/File:Bowl_of_apples.jpg",
+      "creator": "Naybear",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "group": "commons:Naybear:Bowl_of_apples.jpg",
+      "split": "blind_test",
+      "all_four_classes_reviewed": true,
+      "notes": "Bowl of apples; visible fruits manually boxed.",
+      "boxes": [
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.67,
+            0.18,
+            0.25,
+            0.25
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.31,
+            0.34,
+            0.26,
+            0.23
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.8,
+            0.36,
+            0.25,
+            0.25
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.55,
+            0.42,
+            0.31,
+            0.29
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.27,
+            0.54,
+            0.27,
+            0.25
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.56,
+            0.58,
+            0.26,
+            0.25
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.85,
+            0.58,
+            0.2,
+            0.27
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.12,
+            0.63,
+            0.21,
+            0.19
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.28,
+            0.72,
+            0.33,
+            0.26
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.69,
+            0.76,
+            0.26,
+            0.29
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.43,
+            0.84,
+            0.28,
+            0.3
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.58,
+            0.9,
+            0.2,
+            0.18
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.15,
+            0.82,
+            0.22,
+            0.24
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "apple",
+          "yolo_xywh": [
+            0.78,
+            0.49,
+            0.15,
+            0.2
+          ]
+        }
+      ]
+    }
+  ],
+  "object_counts": {
+    "apple": 33,
+    "banana": 10,
+    "pear": 8,
+    "orange": 7
+  },
+  "status": "frozen_initial_batch"
+}

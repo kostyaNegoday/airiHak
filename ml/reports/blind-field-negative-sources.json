@@ -1,0 +1,62 @@
+{
+  "retrieved": "2026-12-05",
+  "images": [
+    {
+      "filename": "plastic-apples-and-lemons.jpg",
+      "width": 960,
+      "height": 1280,
+      "sha256": "1662120814e77ffc9857cad13964a4564a37790611f3f3040670169314ae4812",
+      "page": "https://commons.wikimedia.org/wiki/File:Plastic_apples_and_lemons_in_sunshine_as_home_staging.jpg",
+      "creator": "Daniel Case",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "group": "commons:Daniel Case:Plastic_apples_and_lemons_in_sunshine_as_home_staging.jpg",
+      "split": "blind_test_negative",
+      "ground_truth": "empty",
+      "notes": "Artificial plastic apple and lemon props only; no real target fruit or people."
+    },
+    {
+      "filename": "sliced-orange-whitescreen.jpg",
+      "width": 1280,
+      "height": 854,
+      "sha256": "9e58b97691473f1b7cbda39d22d58480ed9213e8dbd9af92ce4710601c4c7ae3",
+      "page": "https://commons.wikimedia.org/wiki/File:Sliced_orange_whitescreen.jpg",
+      "creator": "AGermanBeck",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "group": "commons:AGermanBeck:Sliced_orange_whitescreen.jpg",
+      "split": "blind_test_negative",
+      "ground_truth": "empty",
+      "notes": "Sliced orange only; no intact orange."
+    },
+    {
+      "filename": "fake-fruit-auckland-museum.jpg",
+      "width": 1280,
+      "height": 916,
+      "sha256": "1e26cdd73de44e0cf604ac4724e33ccecd3de78ee4c1ab91febacae480dabecf",
+      "page": "https://commons.wikimedia.org/wiki/File:Fake_fruit_(AM_641320).jpg",
+      "creator": "Auckland Museum",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "group": "commons:Auckland Museum:Fake_fruit_(AM_641320).jpg",
+      "split": "blind_test_negative",
+      "ground_truth": "empty",
+      "notes": "Museum photograph of an artificial fruit object; no real target fruit."
+    },
+    {
+      "filename": "gala-apple-half.jpg",
+      "width": 1280,
+      "height": 850,
+      "sha256": "8fafad55d8908e68cf2fb4951a9744e86e333ae4e216808cd26f2cff1cfa693f",
+      "page": "https://commons.wikimedia.org/wiki/File:Gala_13.01.2013_13-47-54.jpg",
+      "creator": "Dirk Ingo Franke",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "group": "commons:Dirk Ingo Franke:Gala_13.01.2013_13-47-54.jpg",
+      "split": "blind_test_negative",
+      "ground_truth": "empty",
+      "notes": "One apple cut in half; no whole apple."
+    }
+  ],
+  "status": "frozen_initial_batch"
+}

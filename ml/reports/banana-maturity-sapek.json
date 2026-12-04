@@ -1,0 +1,132 @@
+{
+  "training_source": {
+    "dataset": "InriaXagriscienceFM/bananaid_classification",
+    "revision": "19c13248aca96e9000f7357ec64bc17a22815f9e",
+    "license": "CC BY 4.0",
+    "rows": 1960,
+    "label_counts": {
+      "half-ripe": 488,
+      "overripe": 448,
+      "ripe": 616,
+      "green": 408
+    }
+  },
+  "test_source": {
+    "dataset": "Sapek007/banana-ripeness",
+    "revision": "1ae50a4e9ffa7c026dfcea4daf7df88b06770b5c",
+    "license": "CC BY 4.0 (per dataset card)",
+    "provenance": "Course-project release sourced from Roboflow, as stated in card; less established than BananaImageBD. Test split retained, no random resplitting.",
+    "zip_bytes": 234641843
+  },
+  "mapping": {
+    "unripe": "green",
+    "ripe": "ripe",
+    "overripe": "overripe",
+    "rotten": "excluded, not a maturity stage",
+    "BananaID Half_Ripe": "half-ripe, model output retained; mismatch with 3-class test is counted as incorrect."
+  },
+  "procedure": "Fit one four-class alpha=1 linear ridge head on BananaID training groups only. Feature vector concatenates frozen ImageNet MobileNetV3-small pooled features (96px) with HSV histograms from a saturation/value mask and summary stats. Input resolution, mask threshold, scaling, and alpha fixed before scoring test; no third-source test used in model selection.",
+  "split": {
+    "seed": 314159,
+    "bananaid_train_counts": {
+      "green": 326,
+      "half-ripe": 390,
+      "ripe": 493,
+      "overripe": 358
+    },
+    "bananaid_dev_counts": {
+      "green": 82,
+      "half-ripe": 98,
+      "ripe": 123,
+      "overripe": 90
+    },
+    "sapek_test_counts_included": {
+      "overripe": 113,
+      "ripe": 154,
+      "green": 110
+    },
+    "sapek_rotten_test_images_excluded_from_evaluation": 185,
+    "sapek_exact_or_dhash_le1_overlaps_with_bananaid_train_excluded": 0,
+    "sapek_test_images_scored": 377
+  },
+  "bananaid_internal_dev": {
+    "n": 393,
+    "accuracy": 0.7837150127226463,
+    "macro_recall": 0.7957234113157458,
+    "confusion_true_rows_predicted_columns": [
+      [
+        78,
+        4,
+        0,
+        0
+      ],
+      [
+        18,
+        58,
+        17,
+        5
+      ],
+      [
+        0,
+        18,
+        91,
+        14
+      ],
+      [
+        0,
+        4,
+        5,
+        81
+      ]
+    ],
+    "per_class_recall": {
+      "green": 0.9512195121951219,
+      "half-ripe": 0.5918367346938775,
+      "ripe": 0.7398373983739838,
+      "overripe": 0.9
+    }
+  },
+  "sapek_independent_test": {
+    "n": 377,
+    "accuracy": 0.7214854111405835,
+    "macro_recall": 0.7272382484771865,
+    "confusion_true_rows_predicted_columns": [
+      [
+        101,
+        5,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        13,
+        25,
+        106,
+        10
+      ],
+      [
+        9,
+        0,
+        39,
+        65
+      ]
+    ],
+    "per_class_recall": {
+      "green": 0.9181818181818182,
+      "half-ripe": null,
+      "ripe": 0.6883116883116883,
+      "overripe": 0.5752212389380531
+    }
+  },
+  "limitations": [
+    "Labels are provided by source dataset and were not manually reviewed.",
+    "Sapek release is course-project/Roboflow derived; possible source overlap with BananaID not established beyond exact and dHash distance <=1.",
+    "The test evaluates three classes only; half-ripe remains a model output and is incorrect when predicted for any of the three.",
+    "Overripe is a maturity stage, not spoilage; rotten folder is excluded. No safety claims or confidence calibration."
+  ]
+}
