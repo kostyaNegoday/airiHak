@@ -1,0 +1,438 @@
+{
+  "model": "Frozen MobileNetV3-small IMAGENET1K_V1 + per-fruit ridge, alpha=1",
+  "source_heldout_reproduction": {
+    "apple": {
+      "n": 48,
+      "accuracy": 1.0
+    },
+    "banana": {
+      "n": 47,
+      "accuracy": 0.9787234042553191
+    },
+    "orange": {
+      "n": 48,
+      "accuracy": 0.9375
+    }
+  },
+  "external_source": "Wikimedia Commons",
+  "duplicate_audit": {
+    "source_images": 288,
+    "external_images": 18,
+    "excluded": 0,
+    "policy": "Exclude matching SHA-256, dHash distance ≤1, or pHash distance ≤4"
+  },
+  "per_fruit": {
+    "apple": {
+      "correct": 5,
+      "support": 6,
+      "accuracy_95_wilson": [
+        0.43649717781352987,
+        0.9699466302516935
+      ],
+      "accuracy": 0.8333333333333334,
+      "macro_f1": 0.8285714285714285,
+      "per_class": {
+        "fresh": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 3
+        },
+        "rotten": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "support": 3
+        }
+      },
+      "confusion_matrix_true_rows_predicted_columns_fresh_rotten": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "banana": {
+      "correct": 4,
+      "support": 6,
+      "accuracy_95_wilson": [
+        0.299993315138392,
+        0.9032285888942195
+      ],
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.6666666666666666,
+      "per_class": {
+        "fresh": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "support": 3
+        },
+        "rotten": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "support": 3
+        }
+      },
+      "confusion_matrix_true_rows_predicted_columns_fresh_rotten": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "orange": {
+      "correct": 6,
+      "support": 6,
+      "accuracy_95_wilson": [
+        0.6096657120978346,
+        1
+      ],
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "fresh": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "rotten": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        }
+      },
+      "confusion_matrix_true_rows_predicted_columns_fresh_rotten": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    }
+  },
+  "overall": {
+    "correct": 15,
+    "support": 18,
+    "accuracy_95_wilson": [
+      0.6077796189608428,
+      0.9416342319413856
+    ],
+    "accuracy": 0.8333333333333334,
+    "macro_f1": 0.8328173374613004,
+    "per_class": {
+      "fresh": {
+        "precision": 0.875,
+        "recall": 0.7777777777777778,
+        "f1": 0.823529411764706,
+        "support": 9
+      },
+      "rotten": {
+        "precision": 0.8,
+        "recall": 0.8888888888888888,
+        "f1": 0.8421052631578948,
+        "support": 9
+      }
+    },
+    "confusion_matrix_true_rows_predicted_columns_fresh_rotten": [
+      [
+        7,
+        2
+      ],
+      [
+        1,
+        8
+      ]
+    ]
+  },
+  "limits": [
+    "Small convenience sample of visibly intact or degraded fruit; photographer framing varies.",
+    "Scores are uncalibrated. No evidence about maturity, internal quality, or edibility."
+  ],
+  "predictions": [
+    {
+      "file": "images/apple-degraded-01.jpg",
+      "fruit": "apple",
+      "visual_label": "degraded",
+      "gold_binary_mapping": "rotten",
+      "predicted_state": "rotten",
+      "score_margin_uncalibrated": 0.5499483537978727,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Vera Buhl",
+      "license": "CC BY-SA 3.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:2009-11-25%20%2814%29%20Apple.JPG",
+      "image_sha256": "a373681ba8ca4deec474ffb77cf88cb4402f2b866a07d03ac51c5454353217ce",
+      "reviewed_evidence": "Wrinkled, collapsed fruit surface with broad dark/mold-like lesions."
+    },
+    {
+      "file": "images/apple-degraded-02.jpg",
+      "fruit": "apple",
+      "visual_label": "degraded",
+      "gold_binary_mapping": "rotten",
+      "predicted_state": "rotten",
+      "score_margin_uncalibrated": 0.44406639306304496,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Fornax",
+      "license": "CC BY-SA 3.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Apfel%20Schimmel.jpg",
+      "image_sha256": "5d1bfd312b0195bc040846b5e7596ee0dce8f6ce17384d73ab90a917f8a8884f",
+      "reviewed_evidence": "Dense visible white fungal growth over the fruit surface."
+    },
+    {
+      "file": "images/apple-degraded-03.jpg",
+      "fruit": "apple",
+      "visual_label": "degraded",
+      "gold_binary_mapping": "rotten",
+      "predicted_state": "rotten",
+      "score_margin_uncalibrated": 0.1953865929083468,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Nickomargolies  at  English Wikipedia     ( Original text:   Photographer:  Nicko Margolies    )",
+      "license": "CC BY 2.5",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Rotting%20apple.jpg",
+      "image_sha256": "e69f317ee6f35edcd411ffdb59dcbcaad99152d2b09db529708543f952413685",
+      "reviewed_evidence": "Collapsed fruit with a large open decayed area and insect damage."
+    },
+    {
+      "file": "images/apple-intact-04.jpg",
+      "fruit": "apple",
+      "visual_label": "intact",
+      "gold_binary_mapping": "fresh",
+      "predicted_state": "rotten",
+      "score_margin_uncalibrated": 0.13262509192737398,
+      "correct": false,
+      "source_overlap": [],
+      "author": "Amada44",
+      "license": "Public domain",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Apple-002.jpg",
+      "image_sha256": "7981a3813ab87428aab2c0a4d5467f7dd7e4aeed179718ad709cfe2bb6a9be16",
+      "reviewed_evidence": "Whole fruit with continuous skin and no visible major damage or growth."
+    },
+    {
+      "file": "images/apple-intact-05.jpg",
+      "fruit": "apple",
+      "visual_label": "intact",
+      "gold_binary_mapping": "fresh",
+      "predicted_state": "fresh",
+      "score_margin_uncalibrated": -0.45639649106092095,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Fresh%20red%20apple%20closeup.jpg",
+      "image_sha256": "bdd3c7c3b4bce56c0166344371d5127394218cb7f211e3933153763c5804691d",
+      "reviewed_evidence": "Whole fruit with continuous skin and no visible major damage or growth."
+    },
+    {
+      "file": "images/apple-intact-06.jpg",
+      "fruit": "apple",
+      "visual_label": "intact",
+      "gold_binary_mapping": "fresh",
+      "predicted_state": "fresh",
+      "score_margin_uncalibrated": -0.5183894785485501,
+      "correct": true,
+      "source_overlap": [],
+      "author": "AmaliaGonsalves",
+      "license": "CC BY-SA 4.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Raw%20apple.JPG",
+      "image_sha256": "9760c8031d5d22658165fe2890fb6c42ce01c2f32e33988293ed1c99510778a2",
+      "reviewed_evidence": "Whole fruit on tree with continuous skin and no visible major damage or growth."
+    },
+    {
+      "file": "images/banana-degraded-07.jpg",
+      "fruit": "banana",
+      "visual_label": "degraded",
+      "gold_binary_mapping": "rotten",
+      "predicted_state": "rotten",
+      "score_margin_uncalibrated": 0.5415083962833465,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Plant pests and diseases",
+      "license": "CC0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Banana%20anthracnose.jpg",
+      "image_sha256": "17ad2631d2ffe07a69dbf1beaaae141650068e1df041982ae923fd175934c0d6",
+      "reviewed_evidence": "Single banana with broad dark lesion and visible pale fuzzy growth."
+    },
+    {
+      "file": "images/banana-degraded-08.jpg",
+      "fruit": "banana",
+      "visual_label": "degraded",
+      "gold_binary_mapping": "rotten",
+      "predicted_state": "rotten",
+      "score_margin_uncalibrated": 0.28857569220390344,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Plant pests and diseases",
+      "license": "CC0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Banana-%20Anthracnose%2C%20crown%20rot%20and%20sugarcane%20bud%20moth%20injury.jpg",
+      "image_sha256": "9b2a6633f322a1357ba80825fef77475c591a9bb4c7b21e37c1077bb79a7a345",
+      "reviewed_evidence": "Bunch shows multiple deep dark lesions and damaged crowns; label is based on visible tissue damage, not yellow color."
+    },
+    {
+      "file": "images/banana-degraded-09.jpg",
+      "fruit": "banana",
+      "visual_label": "degraded",
+      "gold_binary_mapping": "rotten",
+      "predicted_state": "fresh",
+      "score_margin_uncalibrated": -0.042164134053672184,
+      "correct": false,
+      "source_overlap": [],
+      "author": "ABHIJEET",
+      "license": "CC BY-SA 3.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Rotting%20bananas%20in%20farm%20.jpg",
+      "image_sha256": "2f0632392c7bd2b38c4400c2231386a63135bde1562d9bb044b6f9113c13c8ba",
+      "reviewed_evidence": "Discarded bunch with widespread blackened and collapsed areas."
+    },
+    {
+      "file": "images/banana-intact-10.jpg",
+      "fruit": "banana",
+      "visual_label": "intact",
+      "gold_binary_mapping": "fresh",
+      "predicted_state": "fresh",
+      "score_margin_uncalibrated": -0.2899382084288262,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Abdul Ganiyu Dasana",
+      "license": "CC BY-SA 4.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:FRESH%20BANANA%20IN%20GHANA.jpg",
+      "image_sha256": "bf1da4617a2b85e2b0968e3e479a3347e503dbfbceec53478c9a083a88db6b5d",
+      "reviewed_evidence": "Whole bunches with continuous peel and no visible major lesions or growth."
+    },
+    {
+      "file": "images/banana-intact-11.jpg",
+      "fruit": "banana",
+      "visual_label": "intact",
+      "gold_binary_mapping": "fresh",
+      "predicted_state": "fresh",
+      "score_margin_uncalibrated": -0.3258762556011821,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Kellychard kariuki",
+      "license": "CC BY-SA 4.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Fresh%20banana.jpg",
+      "image_sha256": "718cbb209c2f439ac3e6662fbac7d60119960419a0d7fe9c52970d2207fd5229",
+      "reviewed_evidence": "Whole bunch on plant with continuous peel and no visible major lesions or growth."
+    },
+    {
+      "file": "images/banana-intact-12.jpg",
+      "fruit": "banana",
+      "visual_label": "intact",
+      "gold_binary_mapping": "fresh",
+      "predicted_state": "rotten",
+      "score_margin_uncalibrated": 0.009868223348566563,
+      "correct": false,
+      "source_overlap": [],
+      "author": "Patrickwest12",
+      "license": "CC BY-SA 4.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Igitoki%20cyo%20guteka.jpg",
+      "image_sha256": "ef0c2c4314fc390dddaa5f4efc7bcd869a523ca6af10229861cc4ecb8b1fa971",
+      "reviewed_evidence": "Whole cooking bananas with continuous peel and no visible major lesions or growth."
+    },
+    {
+      "file": "images/orange-degraded-13.jpg",
+      "fruit": "orange",
+      "visual_label": "degraded",
+      "gold_binary_mapping": "rotten",
+      "predicted_state": "rotten",
+      "score_margin_uncalibrated": 0.8715184226237401,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Veronidae",
+      "license": "CC BY-SA 3.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Citrus%20sinensis%20cubierta%20con%20moho%202013%20000.JPG",
+      "image_sha256": "841d6f42364ec399f49beb9cc089b6ecc6a1e6132189c3ffcea9a9fdedffcee0",
+      "reviewed_evidence": "Single orange extensively covered by visible white/green fungal growth."
+    },
+    {
+      "file": "images/orange-degraded-14.jpg",
+      "fruit": "orange",
+      "visual_label": "degraded",
+      "gold_binary_mapping": "rotten",
+      "predicted_state": "rotten",
+      "score_margin_uncalibrated": 0.49625595064514766,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Luispihormiguero",
+      "license": "Public domain",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:MohoNaranja.JPG",
+      "image_sha256": "2cd5d6a143fa837bc60a254973ccb8626ba03340656556e2199fe60c029f2c61",
+      "reviewed_evidence": "Single orange with extensive white fuzzy growth and damaged peel."
+    },
+    {
+      "file": "images/orange-degraded-15.jpg",
+      "fruit": "orange",
+      "visual_label": "degraded",
+      "gold_binary_mapping": "rotten",
+      "predicted_state": "rotten",
+      "score_margin_uncalibrated": 0.5059407007266006,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Filo gèn'",
+      "license": "CC BY-SA 4.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Orange%20en%20d%C3%A9composition%20sur%20fond%20blanc.jpg",
+      "image_sha256": "e68a5f1cf11b38e4deefc040aee46ab80035295d45188b72b52e22668eef328a",
+      "reviewed_evidence": "Single orange is severely shriveled, darkened, and structurally collapsed."
+    },
+    {
+      "file": "images/orange-intact-16.jpg",
+      "fruit": "orange",
+      "visual_label": "intact",
+      "gold_binary_mapping": "fresh",
+      "predicted_state": "fresh",
+      "score_margin_uncalibrated": -0.22488859675647432,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Sumasa",
+      "license": "CC BY-SA 4.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Fresh%20Oranges.jpg",
+      "image_sha256": "7b7e267520aa1bf2b805b78ddadb7977680d0284cda0ae8c7ab487bddfd33394",
+      "reviewed_evidence": "Several whole oranges with intact peel and no visible major lesions or growth."
+    },
+    {
+      "file": "images/orange-intact-17.jpg",
+      "fruit": "orange",
+      "visual_label": "intact",
+      "gold_binary_mapping": "fresh",
+      "predicted_state": "fresh",
+      "score_margin_uncalibrated": -0.03831689008910215,
+      "correct": true,
+      "source_overlap": [],
+      "author": "freestock.ca",
+      "license": "CC BY-SA 3.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Orange%20Fruit%20Close-up.jpg",
+      "image_sha256": "48fc00cdfb5486af4648c1c888e71480bdbb4828113e0f19b895865bb7d8ea1c",
+      "reviewed_evidence": "Whole orange with continuous peel and no visible major damage or growth."
+    },
+    {
+      "file": "images/orange-intact-18.jpg",
+      "fruit": "orange",
+      "visual_label": "intact",
+      "gold_binary_mapping": "fresh",
+      "predicted_state": "fresh",
+      "score_margin_uncalibrated": -0.10582364070207799,
+      "correct": true,
+      "source_overlap": [],
+      "author": "Augustus Binu  :  flickr",
+      "license": "CC BY-SA 3.0",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Single%20Orange%20%28Fruit%29.jpg",
+      "image_sha256": "e1b33f558662183c5b3c9b05ad39e562c82fa22f6775e3d49ea42eb5bec711bb",
+      "reviewed_evidence": "Whole orange with continuous peel and no visible major damage or growth."
+    }
+  ]
+}
