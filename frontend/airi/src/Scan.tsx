@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import RecipePicker from './RecipePicker'
 import { api, errorMessage } from './api'
 import Camera from './Camera'
 import FruitReport from './FruitReport'
@@ -128,5 +129,6 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
       </section>
     </div>
     {error && <p className="error" role="alert">{translateError(language, error)}</p>}
+    <RecipePicker t={t} language={language} />
   </>
 }

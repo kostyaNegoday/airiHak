@@ -1,0 +1,41 @@
+.recipe-picker { margin-top: 1.4rem; }
+.recipe-intro { margin-bottom: 1.1rem; }
+.recipe-intro h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); }
+.recipe-intro p { margin-top: .35rem; }
+.recipe-form { display: grid; gap: .75rem; justify-items: start; }
+.recipe-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem; width: 100%; }
+.recipe-fields label { display: grid; gap: .4rem; font-weight: 650; min-width: 0; }
+.recipe-fields textarea {
+  width: 100%; min-height: 4.65rem; padding: .65rem .8rem; resize: vertical;
+  font: inherit; font-weight: 400; color: var(--text); background: var(--subtle);
+  border: 1px solid var(--control-border); border-radius: .65rem;
+}
+.recipe-fields textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.recipe-status { margin-top: 1rem; }
+.recipe-results { margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.recipe-results-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; margin-bottom: .85rem; }
+.recipe-results-header h3 { margin: 0; font-size: 1.2rem; }
+.recipe-pagination { display: flex; flex-wrap: wrap; gap: .5rem; }
+.recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .9rem; }
+.recipe-card { border: 1px solid var(--border); border-radius: .85rem; overflow: hidden; min-width: 0; }
+.recipe-photo {
+  aspect-ratio: 1;
+  background-color: var(--subtle);
+  background-image: url('./assets/recipe-atlas.png');
+  background-size: 400% 400%;
+}
+.recipe-card-body { padding: .85rem; }
+.recipe-card h4 { margin: 0; font-size: 1.07rem; overflow-wrap: anywhere; }
+.recipe-card h5 { margin: .85rem 0 .35rem; font-size: .94rem; }
+.recipe-availability { margin: .15rem 0 .65rem; font-size: .85rem; }
+.recipe-macros {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: .5rem;
+  padding: .55rem; background: var(--subtle); border-radius: .6rem; font-variant-numeric: tabular-nums;
+}
+.recipe-macros dt { color: var(--muted); font-size: .8rem; }
+.recipe-macros dd { font-weight: 700; }
+.recipe-ingredients { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.recipe-ingredients li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .6rem; }
+.recipe-ingredients small { color: var(--accent); font-size: .8rem; }
+.recipe-card-body > p:last-child { font-size: .94rem; }
+.recipe-note { margin-top: .8rem; font-size: .875rem; }
