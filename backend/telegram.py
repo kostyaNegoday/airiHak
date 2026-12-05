@@ -108,7 +108,7 @@ def format_report(report: dict) -> str:
     lines.append("Масса рассчитана по типичной съедобной порции на фрукт, а не измерена по фото.")
     statuses = Counter((item['class_name'], item.get('status', 'unknown'))
                        for item in report.get('condition', []))
-    labels = {"green_peel": "зелёная кожура", "yellow_peel": "жёлтая кожура", "unknown": "состояние неизвестно"}
+    labels = {"green_peel": "зелёная кожура", "yellow_peel": "жёлтая кожура", "suspected_spoilage": "похоже на гнилой плод: сильно потемневшая кожура", "unknown": "состояние неизвестно"}
     if statuses:
         lines.append("Внешний вид:")
         for name, label in names.items():
@@ -116,7 +116,7 @@ def format_report(report: dict) -> str:
                      for status, description in labels.items() if statuses[(name, status)]]
             if parts:
                 lines.append(f"{label}: " + "; ".join(parts))
-    lines.append("Цвет кожуры не определяет зрелость или порчу. По фото нельзя подтвердить безопасность еды.")
+    lines.append("Сильное потемнение может указывать на порчу. По фото нельзя подтвердить состояние мякоти и безопасность еды.")
     return "\n".join(lines)
 
 

@@ -21,10 +21,10 @@ FIELDS = ('kcal', 'protein_g', 'fat_g', 'carbs_g')
 
 
 def _peel_status(image, detection, detections):
-    if detection.get('class_name') != 'banana':
+    if detection.get('class_name') not in ('banana', 'apple'):
         return 'unknown'
     confidence = detection.get('confidence', 0)
-    if not isinstance(confidence, (int, float)) or not math.isfinite(confidence) or confidence < .75:
+    if not isinstance(confidence, (int, float)) or not math.isfinite(confidence) or confidence < .55:
         return 'unknown'
     try:
         box = list(map(float, detection['bbox_xyxy']))
@@ -46,10 +46,22 @@ def _peel_status(image, detection, detections):
             overlap = max(0, min(central[2], ox2)-max(central[0], ox1)) * max(0, min(central[3], oy2)-max(central[1], oy1))
             if overlap > .05*area:
                 return 'unknown'
-        hsv = np.asarray(image.convert('RGB').crop(central).resize((32, 32)).convert('HSV'), dtype=float)
+        rgb = image.convert('RGB')
+        hsv = np.asarray(rgb.crop(central).resize((32, 32)).convert('HSV'), dtype=float)
+        whole = np.asarray(rgb.crop((x1, y1, x2, y2)).resize((96, 96)).convert('HSV'), dtype=float)
     except (KeyError, TypeError, ValueError):
         return 'unknown'
     hue, saturation, value = hsv[..., 0]/255, hsv[..., 1]/255, hsv[..., 2]/255
+    # Report only pronounced dark patches in an otherwise lit photograph.
+    # Darkness alone is not evidence of spoilage in an underexposed image.
+    frame = np.asarray(image.convert('RGB').resize((64, 64)).convert('HSV'))[..., 2] / 255
+    dark = (whole[..., 2] / 255 < .48) & (whole[..., 1] / 255 > .10)
+    if dark.mean() >= .20 and (frame > .55).mean() >= .12:
+        return 'suspected_spoilage'
+    if detection['class_name'] == 'apple':
+        return 'unknown'
+    if confidence < .75:
+        return 'unknown'
     visible = (saturation >= .40) & (value >= .35) & (value <= .98)
     if visible.mean() < .70:
         return 'unknown'

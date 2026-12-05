@@ -1,4 +1,9 @@
 import { useRef, useState } from 'react'
+import RecipePicker, { PhotoRecipeSuggestions } from './RecipePicker'
+import NutritionSurvey from './NutritionSurvey'
+import DailyFruit from './DailyFruit'
+import { fruitPlan, useDailyFruit } from './fruitTracking'
+import type { SurveyAnswers } from './fruitTracking'
 import { api, errorMessage } from './api'
 import Camera from './Camera'
 import FruitReport from './FruitReport'
@@ -15,6 +20,9 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
   cameraOpen: boolean
   setCameraOpen: (open: boolean) => void
 }) {
+  const [surveyAnswers, setSurveyAnswers] = useState<SurveyAnswers | null>(null)
+  const daily = useDailyFruit()
+  const plan = fruitPlan(surveyAnswers)
   const [showBoxes, setShowBoxes] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const busy = useRef(false)
@@ -42,6 +50,7 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
     try {
       const next = await api.detect(file)
       setScene(next)
+      daily.record(next, file.name)
       setFilename(file.name)
       setShowBoxes(next.detections.length > 0)
     } catch (error) {
@@ -128,5 +137,9 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
       </section>
     </div>
     {error && <p className="error" role="alert">{translateError(language, error)}</p>}
+    {scene && <PhotoRecipeSuggestions key={scene.id} t={t} language={language} scene={scene} />}
+    <NutritionSurvey t={t} answers={surveyAnswers} plan={plan} onAnswersChange={setSurveyAnswers} />
+    <DailyFruit t={t} entries={daily.entries} plan={plan} onRemove={daily.remove} />
+    <RecipePicker t={t} language={language} />
   </>
 }

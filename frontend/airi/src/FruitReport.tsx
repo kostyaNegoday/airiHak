@@ -25,10 +25,10 @@ export default function FruitReport({ scene, language, t }: { scene: Scene; lang
       <strong>{t('Внешний вид')}</strong>
       <ul>{report.condition.filter(item => item.status !== 'unknown').map(item => <li key={`${item.class_name}-${item.ordinal}`}>
         <span className={`peel-cue ${item.status}`} aria-hidden="true" />
-        {t(fruits.find(fruit => fruit.key === item.class_name)!.singular)} {item.ordinal}: {t(item.status === 'green_peel' ? 'Зелёная кожура' : 'Жёлтая кожура')}
+        {t(fruits.find(fruit => fruit.key === item.class_name)!.singular)} {item.ordinal}: {t(item.status === 'suspected_spoilage' ? 'Похоже на гнилой плод: сильно потемневшая кожура' : item.status === 'green_peel' ? 'Зелёная кожура' : 'Жёлтая кожура')}
       </li>)}
       {unknown.length > 0 && <li>{t('Внешний вид не определён')}: {unknown.length}</li>}</ul>
-      <p>{t('Цвет кожуры — видимый признак. Он не определяет спелость, порчу или пригодность в пищу.')}</p>
+      <p>{t('Сильное потемнение может указывать на порчу, но по фото нельзя подтвердить состояние мякоти и безопасность еды.')}</p>
     </div>
   </details>
 }

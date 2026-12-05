@@ -293,3 +293,70 @@ h2 { font-size: 1.12rem; letter-spacing: -.025em; }
 .peel-cue { display: inline-block; width: .7rem; height: .7rem; margin-inline-end: .4rem; border: 1px solid var(--control-border); border-radius: 50%; }
 .peel-cue.green_peel { background: #7a9b55; }
 .peel-cue.yellow_peel { background: #dfc358; }
+.peel-cue.suspected_spoilage { background: #59382e; }
+
+.nutrition-panel { margin-top: calc(1.15 * var(--space)); }
+.nutrition-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  background: var(--subtle);
+  color: var(--text);
+  text-align: start;
+}
+.nutrition-toggle:hover { background: var(--raised); border-color: var(--control-border); }
+.nutrition-intro { display: grid; flex: 1 1 21rem; gap: .3rem; min-width: 0; overflow-wrap: anywhere; }
+.nutrition-description { color: var(--muted); font-size: .9375rem; font-weight: 400; line-height: 1.5; }
+.nutrition-action { display: inline-flex; align-items: center; gap: .6rem; color: var(--accent); font-size: .9375rem; font-weight: 680; }
+.nutrition-chevron {
+  width: .5em;
+  height: .5em;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-.1em) rotate(45deg);
+}
+.nutrition-toggle[aria-expanded='true'] .nutrition-chevron { transform: translateY(.1em) rotate(225deg); }
+.nutrition-form, .nutrition-result { margin-top: var(--space); padding-top: var(--space); border-top: 1px solid var(--border); }
+.nutrition-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
+.nutrition-fields label, .other-allergies { display: grid; gap: .35rem; min-width: 0; }
+.nutrition-form input:not([type='checkbox']), .nutrition-form select, .nutrition-form textarea {
+  width: 100%; color: var(--text); background: var(--subtle); border: 1px solid var(--control-border);
+  border-radius: .55rem; min-height: 2.5rem; padding: .5rem .65rem; font: inherit;
+}
+.nutrition-form :is(select, textarea):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.nutrition-form textarea { resize: vertical; }
+.nutrition-allergies { border: 0; margin: var(--space) 0; padding: 0; min-width: 0; }
+.nutrition-allergies legend { padding: 0; font-weight: 680; }
+.nutrition-allergies p, .nutrition-form-note { font-size: .9rem; margin: .4rem 0 .75rem; }
+.nutrition-allergies input { accent-color: var(--accent); }
+.nutrition-allergies .other-allergies { margin-top: .75rem; }
+.nutrition-result { display: grid; gap: .8rem; }
+.nutrition-result h3 { margin: 0; font-size: 1.15rem; }
+.nutrition-target { padding: .8rem; border-radius: .75rem; background: var(--raised); }
+.nutrition-target strong { color: var(--accent); }
+.nutrition-sources { display: flex; flex-wrap: wrap; gap: .4rem .8rem; color: var(--muted); font-size: .875rem; }
+.nutrition-result .secondary { justify-self: start; }
+
+.daily-fruit { margin-top: calc(1.15 * var(--space)); }
+.daily-fruit .panel-heading p { margin-top: .35rem; }
+.daily-total { background: var(--raised); color: var(--accent); border-radius: .65rem; padding: .5rem .75rem; font-weight: 680; }
+.daily-counts { display: grid; column-gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin-block: .65rem; }
+.daily-counts dd { white-space: nowrap; font-size: 1rem; }
+.daily-photos { margin-top: var(--space); }
+.daily-photos summary { cursor: pointer; font-weight: 650; }
+.daily-photos .scene-list { margin-top: .6rem; }
+.daily-photos li { grid-template-columns: minmax(0, 1fr) max-content max-content; }
+.daily-photos li > span:first-child { overflow-wrap: anywhere; }
+.daily-remainder { margin-top: var(--space); padding-top: var(--space); border-top: 1px solid var(--border); }
+.daily-remainder h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+@media (max-width: 33em) {
+  .daily-photos li { grid-template-columns: minmax(0, 1fr) max-content; }
+  .daily-photos li button { grid-column: 1 / -1; justify-self: start; }
+}

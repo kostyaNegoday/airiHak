@@ -11,7 +11,7 @@ export type Scene = {
   fruit_report?: {
     rows: (NutritionValues & { class_name: keyof Counts; count: number })[]
     total: NutritionValues
-    condition: { class_name: keyof Counts; ordinal: number; status: 'green_peel' | 'yellow_peel' | 'unknown' }[]
+    condition: { class_name: keyof Counts; ordinal: number; status: 'green_peel' | 'yellow_peel' | 'suspected_spoilage' | 'unknown' }[]
     mass_basis: 'usda_typical_edible_portion'
   }
   id: string
