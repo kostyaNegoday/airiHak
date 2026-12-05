@@ -1,5 +1,6 @@
 """Fine-tune a local YOLO detector with explicit data, seed, device and output path."""
 import argparse
+import json
 import os
 from pathlib import Path
 
@@ -9,6 +10,7 @@ def main():
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--weights", type=Path, default=Path("var/artifacts/models/yolo11n.pt"))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--provenance", type=Path, help="Write input audit JSON to a new path outside --out before training")
     parser.add_argument("--epochs", type=int, default=12)
     parser.add_argument("--image-size", type=int, default=416)
     parser.add_argument("--batch", type=int, default=8)
@@ -20,12 +22,25 @@ def main():
         parser.error("--data and --weights must be existing local files")
     if args.out.exists():
         parser.error("--out must be a new directory")
+    if args.provenance:
+        if args.provenance.resolve().is_relative_to(args.out.resolve()):
+            parser.error("--provenance must be outside the new --out directory")
+        if args.provenance.exists():
+            parser.error("--provenance must be a new file")
     os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
     os.environ["YOLO_AUTOINSTALL"] = "false"
     os.environ["YOLO_OFFLINE"] = "true"
     from ultralytics import YOLO, settings
 
     settings.update({"sync": False})
+    if args.provenance:
+        from scripts.training_provenance import training_manifest
+
+        manifest = training_manifest(args.data, args.weights)
+        args.provenance.parent.mkdir(parents=True, exist_ok=True)
+        with args.provenance.open("x") as stream:
+            json.dump(manifest, stream, indent=2)
+            stream.write("\n")
     model = YOLO(str(args.weights.resolve()), task="detect")
     optimizer = {"optimizer": "AdamW", "lr0": args.learning_rate, "warmup_epochs": 1.0} if args.learning_rate else {}
     model.train(
