@@ -4,7 +4,7 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event
-from unittest.mock import patch
+from unittest.mock import AsyncMock, Mock, patch
 
 import httpx
 from anyio import sleep_forever
@@ -13,7 +13,7 @@ from PIL import Image
 
 from backend.main import create_app
 from backend.settings import Settings
-from backend.telegram import Telegram, handle_message
+from backend.telegram import Telegram, TelegramError, handle_message
 
 
 class TelegramTests(unittest.IsolatedAsyncioTestCase):
@@ -26,6 +26,9 @@ class TelegramTests(unittest.IsolatedAsyncioTestCase):
         def transport(request):
             calls.append(request)
             method = request.url.path.rsplit("/", 1)[-1]
+            if method == "sendChatAction":
+                self.assertEqual(json.loads(request.content), {"chat_id": 123, "action": "typing"})
+                return httpx.Response(200, json={"ok": True, "result": True})
             if method == "getFile":
                 self.assertEqual(json.loads(request.content), {"file_id": "large"})
                 return httpx.Response(200, json={"ok": True, "result": {"file_path": "photos/photo.jpg"}})
@@ -52,7 +55,8 @@ class TelegramTests(unittest.IsolatedAsyncioTestCase):
         ]}
         async with httpx.AsyncClient(transport=httpx.MockTransport(transport)) as client:
             await handle_message(Telegram(client, "123:test"), message, analyze, 10_000)
-        self.assertEqual(len(calls), 3)
+        self.assertEqual([r.url.path.rsplit("/", 1)[-1] for r in calls],
+                         ["sendChatAction", "getFile", "photo.jpg", "sendMessage"])
 
     async def test_start_explains_the_photo_flow_without_running_model(self):
         def transport(request):
@@ -61,6 +65,10 @@ class TelegramTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(reply["chat_id"], 123)
             self.assertIn("Привет! Пришли фото", reply["text"])
             self.assertIn("JPEG/PNG", reply["text"])
+            for fruit in ("яблоки", "бананы", "груши", "апельсины"):
+                self.assertIn(fruit, reply["text"])
+            self.assertIn("целых", reply["text"])
+            self.assertIn("оригинала как файла", reply["text"])
             return httpx.Response(200, json={"ok": True, "result": {}})
 
         async def unexpected_analysis(*args):
@@ -89,6 +97,53 @@ class TelegramTests(unittest.IsolatedAsyncioTestCase):
             await handle_message(bot, message, unexpected_analysis, 100)
             message["chat"]["type"] = "group"
             await handle_message(bot, message, unexpected_analysis, 100)
+
+    async def test_action_failure_does_not_block_scan_and_zero_is_success(self):
+        events = []
+
+        async def call(method, **kwargs):
+            events.append(method)
+            if method == "sendChatAction":
+                raise TelegramError(503)
+            self.assertIn("Фото обработано", kwargs["text"])
+            self.assertIn("не обнаружены", kwargs["text"])
+            self.assertNotIn("Не удалось", kwargs["text"])
+
+        async def download(*args):
+            events.append("download")
+            return b"photo"
+
+        async def analyze(*args):
+            events.append("analyze")
+            return dict.fromkeys(("apple", "banana", "pear", "orange"), 0), ["apple", "banana", "pear", "orange"]
+
+        bot = Mock(call=AsyncMock(side_effect=call), download=AsyncMock(side_effect=download))
+        await handle_message(bot, {"chat": {"type": "private", "id": 1},
+                                  "document": {"file_id": "a", "mime_type": "image/png", "file_size": 10}},
+                             analyze, 100)
+        self.assertEqual(events, ["sendChatAction", "download", "analyze", "sendMessage"])
+
+    async def test_help_and_unsupported_file_do_not_signal_processing(self):
+        bot = Mock(call=AsyncMock(), download=AsyncMock())
+        analyze = AsyncMock()
+        for body in ({"text": "/help"}, {"document": {"file_id": "a", "mime_type": "application/pdf"}}):
+            await handle_message(bot, {"chat": {"type": "private", "id": 1}, **body}, analyze, 100)
+        self.assertEqual(bot.call.await_count, 2)
+        for call in bot.call.await_args_list:
+            self.assertEqual(call.args[0], "sendMessage")
+            self.assertIn("целых", call.kwargs["text"])
+            self.assertIn("оригинала как файла", call.kwargs["text"])
+        bot.download.assert_not_awaited()
+        analyze.assert_not_awaited()
+
+    async def test_inference_failure_is_distinct_from_zero_result(self):
+        bot = Mock(call=AsyncMock(), download=AsyncMock(return_value=b"photo"))
+        await handle_message(bot, {"chat": {"type": "private", "id": 1},
+                                  "document": {"file_id": "a", "mime_type": "image/png"}},
+                             AsyncMock(side_effect=RuntimeError("inference failed")), 100)
+        reply = bot.call.await_args.kwargs["text"]
+        self.assertIn("Не удалось обработать", reply)
+        self.assertNotIn("не обнаружены", reply)
 
 
 class TelegramLifecycleTests(unittest.TestCase):

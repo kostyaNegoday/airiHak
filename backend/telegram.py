@@ -4,7 +4,7 @@ from collections.abc import Awaitable, Callable
 from typing import Any
 
 import httpx
-from anyio import sleep
+from anyio import move_on_after, sleep
 
 from ml.detector import ImageError
 
@@ -13,10 +13,15 @@ API = "https://api.telegram.org"
 START = (
     "Привет! Пришли фото, и я посчитаю фрукты.\n\n"
     "Пришли снимок или файл JPEG/PNG до 15 МиБ. "
-    "Я посчитаю фрукты и пришлю результат текстом.\n\n"
+    "Распознаю четыре вида целых фруктов: яблоки, бананы, груши и апельсины.\n"
+    "Отправка оригинала как файла сохраняет качество снимка.\n\n"
     "Для нового подсчёта просто пришли следующее фото."
 )
-HELP = "Пришли фото или файл JPEG/PNG до 15 МиБ. Чтобы результат был точнее, сними весь лоток при ровном освещении."
+HELP = (
+    "Пришли фото или файл JPEG/PNG до 15 МиБ. Распознаю четыре вида целых фруктов: "
+    "яблоки, бананы, груши и апельсины. Отправка оригинала как файла сохраняет качество. "
+    "Чтобы результат был точнее, сними весь лоток при ровном освещении."
+)
 COMMANDS = [
     {"command": "start", "description": "Начать проверку фруктов"},
     {"command": "help", "description": "Как отправить фото"},
@@ -77,7 +82,7 @@ def format_result(counts: dict[str, int], supported: list[str]) -> str:
     names = {"apple": "Яблоки", "banana": "Бананы", "pear": "Груши", "orange": "Апельсины"}
     lines = [f"{label}: {counts[name]}" for name, label in names.items() if name in supported]
     if not any(counts.values()):
-        lines.insert(0, "Поддерживаемые фрукты не обнаружены.")
+        lines.insert(0, "Фото обработано: поддерживаемые целые фрукты не обнаружены.")
     if "pear" not in supported:
         lines.append("Груши пока не распознаются.")
     return "\n".join(lines)
@@ -93,6 +98,9 @@ async def handle_message(bot: Telegram, message: dict, analyze: Analyze, max_byt
         await bot.call("sendMessage", chat_id=chat_id, text=START)
         logger.info("Telegram responded to /start")
         return
+    if command and command[0].split("@", 1)[0].lower() == "/help":
+        await bot.call("sendMessage", chat_id=chat_id, text=HELP)
+        return
     if message.get("photo"):
         file = max(message["photo"], key=lambda item: item["width"] * item["height"])
         mime = "image/jpeg"
@@ -105,6 +113,12 @@ async def handle_message(bot: Telegram, message: dict, analyze: Analyze, max_byt
     try:
         if file.get("file_size", 0) > max_bytes:
             raise ImageError(413, "upload_too_large", "Фото слишком большое. Пришлите файл до 15 МиБ.")
+        # The optional indicator has a short timeout and cannot fail a scan.
+        try:
+            with move_on_after(2):
+                await bot.call("sendChatAction", chat_id=chat_id, action="typing")
+        except TelegramError:
+            logger.debug("Telegram processing indicator unavailable")
         data = await bot.download(file["file_id"], max_bytes)
         counts, supported = await analyze(data, mime)
     except ImageError as exc:
