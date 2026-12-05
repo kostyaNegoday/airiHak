@@ -22,42 +22,65 @@ function parseMass(value: string | undefined): number | null {
   return Number.isFinite(mass) && mass >= 0 && mass <= 1e9 ? mass : null
 }
 
-function readMasses(id: string): Masses {
+type FruitKey = keyof Scene['counts']
+function readSaved(scene: Scene): { masses: Masses; selected: FruitKey[] } {
+  const defaults = { masses: {}, selected: fruits.filter(fruit => scene.counts[fruit.key] > 0).map(fruit => fruit.key) }
   try {
-    const saved = JSON.parse(localStorage.getItem(`airi.nutrition.${id}`) ?? 'null')
-    if (saved?.version !== version || saved?.source !== source) return {}
-    return Object.fromEntries(fruits.flatMap(({ key }) => typeof saved.masses?.[key] === 'string'
-      ? [[key, saved.masses[key]]] : []))
-  } catch { return {} }
+    const saved = JSON.parse(localStorage.getItem(`airi.nutrition.${scene.id}`) ?? 'null')
+    if (saved?.version !== version || saved?.source !== source) return defaults
+    return {
+      masses: Object.fromEntries(fruits.flatMap(({ key }) => typeof saved.masses?.[key] === 'string'
+        ? [[key, saved.masses[key]]] : [])),
+      selected: Array.isArray(saved.selected)
+        ? fruits.filter(fruit => saved.selected.includes(fruit.key)).map(fruit => fruit.key)
+        : defaults.selected,
+    }
+  } catch { return defaults }
 }
 
 export default function Nutrition({ scene, language, t }: { scene: Scene; language: Language; t: Translate }) {
-  const [masses, setMasses] = useState<Masses>(() => readMasses(scene.id))
+  const [saved, setSaved] = useState(() => readSaved(scene))
+  const { masses, selected } = saved
   const [storageFailed, setStorageFailed] = useState(false)
   const detected = fruits.filter(fruit => scene.counts[fruit.key] > 0)
   if (!detected.length) return null
   const format = (value: number) => value.toLocaleString(language === 'ru' ? 'ru-RU' : 'en', { maximumFractionDigits: 2 })
   const nutrients = (values: readonly number[]) => `${format(values[0])} ${t('ккал')} · ${t('Б')}: ${format(values[1])} ${t('г')} · ${t('Ж')}: ${format(values[2])} ${t('г')} · ${t('У')}: ${format(values[3])} ${t('г')}`
-  const rows = detected.map(fruit => {
+  const rows = fruits.filter(fruit => selected.includes(fruit.key)).map(fruit => {
     const mass = parseMass(masses[fruit.key])
     return { fruit, mass, values: mass === null ? null : reference[fruit.key].values.map(value => value * mass / 100) }
   })
   const completed = rows.filter(row => row.values !== null)
   const total = completed.reduce((sum, row) => sum.map((value, index) => value + row.values![index]), [0, 0, 0, 0])
 
-  function update(key: keyof Scene['counts'], value: string) {
-    const next = { ...masses, [key]: value }
-    setMasses(next)
+  function persist(next: typeof saved) {
+    setSaved(next)
     try {
-      localStorage.setItem(`airi.nutrition.${scene.id}`, JSON.stringify({ version, source, reference, masses: next }))
+      localStorage.setItem(`airi.nutrition.${scene.id}`, JSON.stringify({ version, source, reference, ...next }))
       setStorageFailed(false)
     } catch { setStorageFailed(true) }
+  }
+
+  function update(key: FruitKey, value: string) {
+    persist({ selected, masses: { ...masses, [key]: value } })
   }
 
   return <details className="nutrition">
     <summary>{t('Примерное КБЖУ')}</summary>
     <p>{t('Введите общую съедобную массу каждого вида. Количество на фото не определяет массу.')}</p>
     <p>{t('Белки (Б), жиры (Ж), углеводы (У). Оценка по справочнику, состав плодов различается.')}</p>
+    <details className="nutrition-types">
+      <summary>{t('Уточнить виды для расчёта')}</summary>
+      <fieldset>
+        <legend>{t('Только для КБЖУ; распознавание не меняется.')}</legend>
+        {fruits.map(fruit => <label key={fruit.key}>
+          <input type="checkbox" checked={selected.includes(fruit.key)} onChange={event => {
+            persist({ masses, selected: event.currentTarget.checked
+              ? [...selected, fruit.key] : selected.filter(key => key !== fruit.key) })
+          }} />{t(fruit.label)}
+        </label>)}
+      </fieldset>
+    </details>
     {rows.map(({ fruit, mass, values }) => {
       const inputId = `mass-${scene.id}-${fruit.key}`
       const invalid = Boolean(masses[fruit.key]?.trim()) && mass === null
@@ -72,7 +95,7 @@ export default function Nutrition({ scene, language, t }: { scene: Scene; langua
       </div>
     })}
     <div className="nutrition-total" aria-live="polite">
-      <strong>{completed.length === rows.length ? t('Примерный итог') : t('Частичный итог — только введённая масса')}</strong>
+      <strong>{!rows.length ? t('Выберите виды для расчёта') : completed.length === rows.length ? t('Примерный итог') : t('Частичный итог — только введённая масса')}</strong>
       <p>{completed.length ? nutrients(total) : '—'}</p>
     </div>
     <p><a href={source} target="_blank" rel="noreferrer">USDA FoodData Central · SR Legacy 2018</a></p>

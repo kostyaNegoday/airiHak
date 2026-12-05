@@ -41,6 +41,10 @@ export function savePreferences(preferences: Preferences) {
 }
 
 const english = {
+  'Уточнить виды для расчёта': 'Adjust fruit types for calculation',
+  'Только для КБЖУ; распознавание не меняется.': 'Calories and macros only; detection stays unchanged.',
+  'Выберите виды для расчёта': 'Select fruit types to calculate',
+
   'Состояние плодов · вручную': 'Fruit condition · manual notes',
   'Автоматическая оценка пока недоступна. Выберите плод и отметьте то, что видно на фото.': 'Automatic assessment is not available yet. Select a fruit and record what is visible in the photo.',
   'Плод на фото': 'Fruit in the photo',
