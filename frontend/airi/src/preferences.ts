@@ -41,6 +41,10 @@ export function savePreferences(preferences: Preferences) {
 }
 
 const english = {
+  'Что приготовить из этих фруктов?': 'What can I cook with this fruit?',
+  'Фрукты с фото': 'Fruit from the photo',
+  'Сначала покажем блюда, для которых нужно докупить меньше всего.': 'Recipes that need the fewest extra ingredients come first.',
+  'Что ещё есть дома': 'What else do you have?',
   'Узнайте больше о фруктах в своём рационе': 'Learn more about fruit in your diet',
   'Короткая анкета покажет дневной ориентир, примеры порций и витамины в разных фруктах.': 'A short survey shows a daily guideline, example portions and vitamins in different fruits.',
   'Заполнить анкету': 'Fill in survey',

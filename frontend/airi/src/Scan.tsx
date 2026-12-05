@@ -137,8 +137,8 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
       </section>
     </div>
     {error && <p className="error" role="alert">{translateError(language, error)}</p>}
+    <RecipePicker t={t} language={language} scene={scene} />
     <NutritionSurvey t={t} answers={surveyAnswers} plan={plan} onAnswersChange={setSurveyAnswers} />
     <DailyFruit t={t} entries={daily.entries} plan={plan} onRemove={daily.remove} />
-    <RecipePicker t={t} language={language} />
   </>
 }

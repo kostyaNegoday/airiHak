@@ -83,8 +83,10 @@ const groups: Array<[RegExp, Ingredient[]]> = [
 const entries = Object.entries(ingredients) as Array<[Ingredient, (typeof ingredients)[Ingredient]]>
 const normalize = (value: string) => value.toLowerCase().replaceAll('ё', 'е').trim()
 
-export function matchRecipes(availableText: string, excludedText: string) {
+export function matchRecipes(availableText: string, excludedText: string, detectedIngredients: readonly Ingredient[] = []) {
+  const detected = new Set(detectedIngredients)
   const available = new Set(entries.filter(([, item]) => item.pattern.test(normalize(availableText))).map(([id]) => id))
+  detected.forEach(id => available.add(id))
   const excluded = new Set<Ingredient>()
   const unknown: string[] = []
   for (const raw of excludedText.split(/[,;\n]+|\s+(?:и|and)\s+/iu)) {
@@ -101,9 +103,11 @@ export function matchRecipes(availableText: string, excludedText: string) {
 
   const matches = recipes.map((recipe, index) => {
     const matched = recipe.portions.filter(([id]) => available.has(id)).length
-    return { recipe, index, matched, missing: recipe.portions.length - matched }
-  }).filter(({ recipe, matched }) => matched > 0 && recipe.portions.every(([id]) => !excluded.has(id)))
-    .sort((a, b) => a.missing - b.missing || b.matched - a.matched || a.index - b.index)
+    const photographed = recipe.portions.filter(([id]) => detected.has(id)).length
+    return { recipe, index, matched, photographed, missing: recipe.portions.length - matched }
+  }).filter(({ recipe, matched, photographed }) => matched > 0 && (detected.size === 0 || photographed > 0)
+    && recipe.portions.every(([id]) => !excluded.has(id)))
+    .sort((a, b) => a.missing - b.missing || b.photographed - a.photographed || b.matched - a.matched || a.index - b.index)
   return { matches, unknown, available }
 }
 
