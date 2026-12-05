@@ -1,0 +1,194 @@
+{
+  "source": "https://www.kaggle.com/api/v1/datasets/download/kritikseth/fruit-and-vegetable-image-recognition?datasetVersionNumber=8",
+  "source_version": 8,
+  "folder_counts": {
+    "test/kiwi": 10,
+    "test/pear": 10,
+    "train/kiwi": 88,
+    "train/pear": 89,
+    "validation/kiwi": 10,
+    "validation/pear": 10
+  },
+  "group_rule": "Transitive exact SHA256 or grayscale dHash Hamming <=2; protect official test then validation; one representative per group; exclude conflicting-label groups",
+  "split_manifest": "var/artifacts/pear-kiwi-v1/split-manifest.json",
+  "model": "ImageNet MobileNetV3-small frozen 224px CPU features; train standardized and L2-normalized; alpha=1 dual ridge; two CPU threads; no hyperparameter search",
+  "metrics": {
+    "validation": {
+      "n": 0,
+      "note": "No independent representatives after duplicate-group protection of test"
+    },
+    "test": {
+      "n": 17,
+      "accuracy": 1.0,
+      "per_class": {
+        "kiwi": {
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "pear": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_true_rows_pred_columns": [
+        [
+          10,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    }
+  },
+  "external_pear_crops": [
+    {
+      "file": "var/datasets/positive-field-test/images/pear-red-nobbip.jpg",
+      "ordinal": 0,
+      "truth": "pear",
+      "prediction": "pear"
+    },
+    {
+      "file": "var/datasets/positive-field-test/images/pear-red-nobbip.jpg",
+      "ordinal": 1,
+      "truth": "pear",
+      "prediction": "pear"
+    },
+    {
+      "file": "var/datasets/positive-field-test/images/pear-x2-unuplusunu.jpg",
+      "ordinal": 0,
+      "truth": "pear",
+      "prediction": "pear"
+    },
+    {
+      "file": "var/datasets/positive-field-test/images/pear-x2-unuplusunu.jpg",
+      "ordinal": 1,
+      "truth": "pear",
+      "prediction": "pear"
+    }
+  ],
+  "predictions": [
+    {
+      "file": "test/kiwi/Image_1.jpg",
+      "split": "test",
+      "truth": "kiwi",
+      "prediction": "kiwi"
+    },
+    {
+      "file": "test/kiwi/Image_10.jpg",
+      "split": "test",
+      "truth": "kiwi",
+      "prediction": "kiwi"
+    },
+    {
+      "file": "test/kiwi/Image_2.jpg",
+      "split": "test",
+      "truth": "kiwi",
+      "prediction": "kiwi"
+    },
+    {
+      "file": "test/kiwi/Image_3.jpg",
+      "split": "test",
+      "truth": "kiwi",
+      "prediction": "kiwi"
+    },
+    {
+      "file": "test/kiwi/Image_4.jpg",
+      "split": "test",
+      "truth": "kiwi",
+      "prediction": "kiwi"
+    },
+    {
+      "file": "test/kiwi/Image_5.jpg",
+      "split": "test",
+      "truth": "kiwi",
+      "prediction": "kiwi"
+    },
+    {
+      "file": "test/kiwi/Image_6.jpg",
+      "split": "test",
+      "truth": "kiwi",
+      "prediction": "kiwi"
+    },
+    {
+      "file": "test/kiwi/Image_7.jpg",
+      "split": "test",
+      "truth": "kiwi",
+      "prediction": "kiwi"
+    },
+    {
+      "file": "test/kiwi/Image_8.jpg",
+      "split": "test",
+      "truth": "kiwi",
+      "prediction": "kiwi"
+    },
+    {
+      "file": "test/kiwi/Image_9.jpg",
+      "split": "test",
+      "truth": "kiwi",
+      "prediction": "kiwi"
+    },
+    {
+      "file": "test/pear/Image_1.jpg",
+      "split": "test",
+      "truth": "pear",
+      "prediction": "pear"
+    },
+    {
+      "file": "test/pear/Image_10.jpg",
+      "split": "test",
+      "truth": "pear",
+      "prediction": "pear"
+    },
+    {
+      "file": "test/pear/Image_2.jpg",
+      "split": "test",
+      "truth": "pear",
+      "prediction": "pear"
+    },
+    {
+      "file": "test/pear/Image_4.jpg",
+      "split": "test",
+      "truth": "pear",
+      "prediction": "pear"
+    },
+    {
+      "file": "test/pear/Image_5.jpg",
+      "split": "test",
+      "truth": "pear",
+      "prediction": "pear"
+    },
+    {
+      "file": "test/pear/Image_6.jpg",
+      "split": "test",
+      "truth": "pear",
+      "prediction": "pear"
+    },
+    {
+      "file": "test/pear/Image_7.jpg",
+      "split": "test",
+      "truth": "pear",
+      "prediction": "pear"
+    }
+  ],
+  "limitations": [
+    "Not the exact 78-image images.cv curated ZIP; this is pinned Kaggle kritikseth source version8.",
+    "Whole-image binary classification cannot localize fruit.",
+    "Arbitrary inputs, generic negatives, other fruit and mixed scenes cannot be accepted by forced binary inference.",
+    "Source labels are not manually audited; dHash grouping does not establish independence of different views or transformations.",
+    "Small test; perfect performance on 17 examples does not establish robust generalization. External pear crops have no matched external kiwi control; cross-source transformed overlap is not audited.",
+    "User images-4 is a mixed scene, excluded from fitting and from whole-image binary metrics."
+  ],
+  "command": "python -m scripts.train_pear_kiwi_classifier",
+  "torch_version": "2.15.0",
+  "training_counts": {
+    "kiwi": 72,
+    "pear": 71
+  },
+  "excluded_duplicate_records": 57
+}
