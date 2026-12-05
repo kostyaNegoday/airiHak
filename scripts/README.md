@@ -20,3 +20,7 @@ uv run --with pyarrow==26.0.1 python -m scripts.appearance_banana_mendeley_eval
 ```
 
 Вторая команда использует сохранённый `var/datasets/banana-maturity/sapek-linear-ridge-head.npz` и `bananaid.parquet`, извлекает признаки на CPU и пишет `ml/reports/banana-maturity-mendeley-v2.json`. Сначала выполните существующий эксперимент Sapek для получения головы. Источники train/val Mendeley не скачиваются: межчастевую независимость этих данных такая проверка не подтверждает. Параметр загрузчика `--out` меняет папку выгрузки; оценщик ожидает путь по умолчанию.
+
+## Сбалансированный набор для повторного обучения
+
+Команда `uv run --locked python -m scripts.prepare_balanced_replay` собирает `var/datasets/fruit-balanced-v10` из `fruit-domain-v9`. В train остаётся по одной садовой плитке из 12 разных исходных фото Pear640. Остальные обучающие примеры и val копируются побайтно. В `replay_recipe.json` записываются правило отбора, хеши и распределение классов.
