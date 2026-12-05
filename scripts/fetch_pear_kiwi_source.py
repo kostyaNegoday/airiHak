@@ -17,6 +17,7 @@ SOURCE = (
     "kritikseth/fruit-and-vegetable-image-recognition?datasetVersionNumber=8"
 )
 MEMBER = re.compile(r"(train|test|validation)/(pear|kiwi)/Image_\d+\.(jpeg|jpg|png|webp)", re.IGNORECASE)
+NEGATIVE_SAMPLE_CLASSES = ("apple", "banana", "orange", "lemon")
 CONTENT_RANGE = re.compile(r"bytes (\d+)-(\d+)/(\d+)")
 
 
@@ -39,7 +40,7 @@ def read_range(client, url, request_range, maximum):
         return bytes(data), (start, end, size), response.url
 
 
-def fetch(out, list_only):
+def fetch(out, list_only, hard_negative_sample=False):
     with httpx.Client(follow_redirects=True, timeout=25) as client:
         tail, (offset, end, size), signed_url = read_range(
             client, SOURCE, "bytes=-1048576", 1048576,
@@ -47,14 +48,21 @@ def fetch(out, list_only):
         if signed_url.host != "storage.googleapis.com" or end != size - 1:
             raise ValueError("Unexpected upstream archive response")
         with zipfile.ZipFile(io.BytesIO(tail)) as archive:
-            items = [i for i in archive.infolist() if MEMBER.fullmatch(i.filename)]
+            entries = sorted(archive.infolist(), key=lambda item: item.filename)
+        if hard_negative_sample:
+            items = []
+            for name in NEGATIVE_SAMPLE_CLASSES:
+                pattern = re.compile(rf"train/{name}/Image_\d+\.(jpeg|jpg|png|webp)", re.IGNORECASE)
+                items.extend([item for item in entries if pattern.fullmatch(item.filename)][:20])
+        else:
+            items = [item for item in entries if MEMBER.fullmatch(item.filename)]
         size_limit = 125_000_000
         if (not items or len({i.filename for i in items}) != len(items)
                 or sum(i.compress_size for i in items) > size_limit
                 or sum(i.file_size for i in items) > size_limit):
             raise ValueError("Unexpected archive inventory or size")
         if list_only:
-            print(f"{len(items)} upstream pear/kiwi files")
+            print(f"{len(items)} selected upstream files")
             return
 
         def read(start, end):
@@ -88,15 +96,17 @@ def fetch(out, list_only):
 
         with ThreadPoolExecutor(max_workers=8) as pool:
             list(pool.map(extract, items))
-        print(f"Verified {len(items)} pear and kiwi files in {out}")
+        print(f"Verified {len(items)} upstream files in {out}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("var/datasets/imagescv-pear/original-v8"))
     parser.add_argument("--list-only", action="store_true", help="Inspect the ZIP directory without extracting files")
+    parser.add_argument("--hard-negative-sample", action="store_true",
+                        help="Fetch the first 20 train images from each hard-negative source class")
     args = parser.parse_args()
-    fetch(args.out, args.list_only)
+    fetch(args.out, args.list_only, args.hard_negative_sample)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,127 @@
+{
+  "source": "https://www.kaggle.com/datasets/kritikseth/fruit-and-vegetable-image-recognition",
+  "version": 8,
+  "source_api": "https://www.kaggle.com/api/v1/datasets/download/kritikseth/fruit-and-vegetable-image-recognition?datasetVersionNumber=8",
+  "source_dataset_license": "CC0: Public Domain (published source dataset metadata)",
+  "sample_scope": "First 20 lexicographically sorted train members per apple, banana, orange, lemon; other splits untouched",
+  "review": "Reviewed 80 images; retain only lemons or sliced core fruit with zero visible whole core fruit.",
+  "images": [
+    {
+      "file": "train/apple/Image_21.jpg",
+      "sha256": "e626e2d03238a425fcc6da14103231e7d97723b6e13b6359b68376184424a5c0",
+      "width": 3200,
+      "height": 2400,
+      "kind": "cut_core_fruit",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/orange/Image_1.png",
+      "sha256": "506e9c1151e4e13de9f18f84e3e9f1444e57f224bae639d40e8b8376beeae31c",
+      "width": 1173,
+      "height": 1200,
+      "kind": "cut_core_fruit",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/orange/Image_100.jpg",
+      "sha256": "509c2868cc269919b3758dd90046920fc7090e69f12c82a7ddaa2824830fdab0",
+      "width": 3008,
+      "height": 2000,
+      "kind": "cut_core_fruit",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/orange/Image_21.jpg",
+      "sha256": "bcc52406f486f81d13c085044fd93c32655d4a006d1f8e248936ca6a3aa54c60",
+      "width": 721,
+      "height": 590,
+      "kind": "cut_core_fruit",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/orange/Image_22.jpg",
+      "sha256": "7427560e4747808cd62b2a877e4c5a7ca05162bc8b1ba5b747a7d02959acc4e0",
+      "width": 1024,
+      "height": 750,
+      "kind": "cut_core_fruit",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/orange/Image_26.jpg",
+      "sha256": "bce731ca3e79caf4e3c0ab2a9f30f9aa71486513d7e4fa93f80536fc46813c70",
+      "width": 3888,
+      "height": 2592,
+      "kind": "cut_core_fruit",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/lemon/Image_12.jpg",
+      "sha256": "d991ad87250a2832bc7f4c7f8a9d9d59f14f25ca5f716da2392a7fbe7d1c0db6",
+      "width": 4608,
+      "height": 3072,
+      "kind": "lemon",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/lemon/Image_16.jpg",
+      "sha256": "76f5100762575ceb171dbb6b1a789df56ccead073b22ce442bc4db310b6269e5",
+      "width": 420,
+      "height": 326,
+      "kind": "lemon",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/lemon/Image_17.jpg",
+      "sha256": "fa7d8bcbb276021bb4b693311150ee4c7ce2f13d1aa0a7e5c34ce9bcc3d4a9c2",
+      "width": 1024,
+      "height": 1024,
+      "kind": "lemon",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/lemon/Image_18.jpg",
+      "sha256": "b813fb49cddc0b6482677e98f1a69b1d9c69517a10338be3fd1a9f6b579e9488",
+      "width": 1200,
+      "height": 902,
+      "kind": "lemon",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/lemon/Image_19.jpg",
+      "sha256": "206e8e318946e73ba4430479b6920caccce6ed8f7e1af2c7f4349ee0998dd197",
+      "width": 1200,
+      "height": 785,
+      "kind": "lemon",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/lemon/Image_23.jpg",
+      "sha256": "2c45211b8f370bef6e406eb25c9ee1d9cb8fa2a50c6071baaf405445bc710da8",
+      "width": 230,
+      "height": 234,
+      "kind": "lemon",
+      "image_license": null,
+      "boxes": []
+    },
+    {
+      "file": "train/lemon/Image_27.jpg",
+      "sha256": "0594ad567b2b7993f297f8783b9a9416816fe20282f1cb503aa91bdbb0e48ab3",
+      "width": 4608,
+      "height": 3456,
+      "kind": "lemon",
+      "image_license": null,
+      "boxes": []
+    }
+  ]
+}

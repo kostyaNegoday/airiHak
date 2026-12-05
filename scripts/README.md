@@ -47,3 +47,7 @@ uv run --locked python -m scripts.train_detector --data var/datasets/fruit-revie
 ```
 
 Для сравнения в рабочей точке используйте `uv run --locked python -m scripts.compare_detector_profiles --weights var/runs/crowd-v11/weights/best.pt --out var/evaluation/crowd-v11-adaptive.json`. Порог и разрешение берутся из профиля каждого детектора.
+
+## Срезы и лимоны
+
+`scripts/data/reviewed_citrus_slices_v8.json` содержит список вручную проверенных отрицательных кадров. Чтобы восстановить скачивание, используйте `scripts.fetch_pear_kiwi_source --hard-negative-sample --out var/scratch/kaggle-negatives/original-v8`. При сборке `scripts.data.add_reviewed_pear_kiwi` передайте этот манифест и разрешите отрицательные source-папки отдельными флагами `--negative-class apple --negative-class orange --negative-class lemon`. Сборщик сохраняет пустые боксовые метки и исключает точные или близкие копии отложенных кадров.

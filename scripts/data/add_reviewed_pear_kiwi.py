@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Append manually reviewed train-only pears/kiwi negatives, protecting held-out images.
+"""Append manually reviewed train-only pears and negatives, protecting held-out images.
 
 uv run --locked python -m scripts.data.add_reviewed_pear_kiwi --base PATH --out PATH
 The output must be new. No training or network access is performed.
@@ -7,7 +7,6 @@ The output must be new. No training or network access is performed.
 from __future__ import annotations
 
 import argparse
-import re
 import hashlib
 import json
 import math
@@ -15,7 +14,9 @@ import shutil
 import tempfile
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageOps
+from ultralytics.utils import YAML
 
 ROOT = Path(__file__).resolve().parents[2]
 SUFFIXES = {'.jpg', '.jpeg', '.png'}
@@ -32,8 +33,8 @@ def signature(path):
         image.load()
         size = image.size
         normalized = ImageOps.exif_transpose(image).convert('RGB')
-        pixels = list(normalized.convert('L').resize((9, 8), Image.Resampling.BICUBIC).getdata())
-        hashed = sum((pixels[y * 9 + x] > pixels[y * 9 + x + 1]) << (y * 8 + x)
+        pixels = np.asarray(normalized.convert('L').resize((9, 8), Image.Resampling.BICUBIC))
+        hashed = sum(int(pixels[y, x] > pixels[y, x + 1]) << (y * 8 + x)
                      for y in range(8) for x in range(8))
         return digest(path), hashed, size, image.getexif().get(274, 1)
 
@@ -59,12 +60,15 @@ def build(args):
     rows = manifest['images']
     if not isinstance(rows, list) or not rows:
         raise ValueError('Expected nonempty images list')
-    config_text = (base / 'data.yaml').read_text()
-    names_line = re.search(r'^names:\s*\[([^\]]+)\]\s*$', config_text, re.MULTILINE)
-    if not names_line or [name.strip().strip("\"'") for name in names_line[1].split(',')] != ['apple', 'banana', 'pear', 'orange']:
-        raise ValueError('Base must use inline names: [apple, banana, pear, orange]')
-    if not re.search(r'^train:\s*[\"\']?images/train[\"\']?\s*$', config_text, re.MULTILINE) or not re.search(r'^val:\s*[\"\']?images/val[\"\']?\s*$', config_text, re.MULTILINE):
+    config = YAML.load(base / 'data.yaml')
+    names = config.get('names')
+    if isinstance(names, dict):
+        names = [names.get(i, names.get(str(i))) for i in range(len(names))]
+    if names != ['apple', 'banana', 'pear', 'orange']:
+        raise ValueError('Base classes must be apple, banana, pear, orange')
+    if config.get('train') != 'images/train' or config.get('val') != 'images/val':
         raise ValueError('Base train/val paths must be images/train and images/val')
+    allowed_sources = {'pear', 'kiwi', *args.negative_class}
     roots = [base / 'images/val'] + [ROOT / 'var/datasets' / name for name in PROTECTED] + args.protect
     protected = []
     for path in sorted(set(p.resolve() for root in roots for p in files(root))):
@@ -75,8 +79,9 @@ def build(args):
     for row in sorted(rows, key=lambda row: row['file']):
         relative = Path(row['file'])
         path = (source / relative).resolve()
-        if relative.is_absolute() or source not in path.parents or len(relative.parts) < 3 or relative.parts[0] != 'train' or relative.parts[1] not in ('pear', 'kiwi'):
-            raise ValueError(f'Only train/pear or train/kiwi allowed: {relative}')
+        if (relative.is_absolute() or source not in path.parents or len(relative.parts) != 3
+                or relative.parts[0] != 'train' or relative.parts[1] not in allowed_sources):
+            raise ValueError(f'Expected an enabled train source class: {relative}')
         if str(relative) in seen_files or path.suffix.lower() not in SUFFIXES:
             raise ValueError(f'Duplicate path or unsupported format: {relative}')
         seen_files.add(str(relative))
@@ -88,8 +93,8 @@ def build(args):
         if any(key in row and row[key] != value for key, value in (('width', width), ('height', height))):
             raise ValueError(f'Source dimensions mismatch: {relative}')
         boxes, labels = row['boxes'], []
-        if not isinstance(boxes, list) or (relative.parts[1] == 'kiwi' and boxes) or (relative.parts[1] == 'pear' and not boxes):
-            raise ValueError(f'Pear requires boxes; kiwi requires empty boxes: {relative}')
+        if not isinstance(boxes, list) or bool(boxes) != (relative.parts[1] == 'pear'):
+            raise ValueError(f'Pear requires boxes; reviewed negatives require empty boxes: {relative}')
         for box in boxes:
             coords = box['bbox_xyxy']
             if box['class_name'] != 'pear' or not isinstance(coords, list) or len(coords) != 4 or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in coords):
@@ -128,16 +133,15 @@ def build(args):
             record['output_label'] = str(label_path.relative_to(staging))
         if before != validation_hashes(staging):
             raise ValueError('Validation changed during copy')
-        rewritten = re.sub(r'^path:.*$', 'path: ' + json.dumps(str(out)), config_text, flags=re.MULTILINE)
-        if rewritten == config_text:
-            rewritten = 'path: ' + json.dumps(str(out)) + '\n' + config_text
-        (staging / 'data.yaml').write_text(rewritten)
-        (staging / 'reviewed_pear_kiwi_source.json').write_bytes(manifest_bytes)
+        config['path'] = str(out)
+        YAML.save(staging / 'data.yaml', config)
+        manifest_label = args.manifest.stem
+        (staging / f'{manifest_label}_source.json').write_bytes(manifest_bytes)
         report = dict(source_root=str(source), base=str(base), manifest_sha256=hashlib.sha256(manifest_bytes).hexdigest(),
                       source_metadata={k: v for k, v in manifest.items() if k != 'images'},
                       protected_roots=[str(root) for root in roots], validation_sha256=before,
                       added=[record for _, _, _, record in accepted], skipped=skipped)
-        (staging / 'reviewed_pear_kiwi_build.json').write_text(json.dumps(report, indent=2) + '\n')
+        (staging / f'{manifest_label}_build.json').write_text(json.dumps(report, indent=2) + '\n')
         staging.rename(out)
     except BaseException:
         shutil.rmtree(staging)
@@ -152,6 +156,8 @@ def main():
     parser.add_argument('--source', type=Path, default=ROOT / 'var/datasets/imagescv-pear/original-v8')
     parser.add_argument('--manifest', type=Path, default=ROOT / 'scripts/data/reviewed_pear_kiwi_v8.json')
     parser.add_argument('--protect', type=Path, action='append', default=[], help='Additional protected image root')
+    parser.add_argument('--negative-class', choices=('apple', 'banana', 'lemon', 'orange'), action='append',
+                        default=[], help='Enable a reviewed train source class that has no whole core fruit')
     build(parser.parse_args())
 
 

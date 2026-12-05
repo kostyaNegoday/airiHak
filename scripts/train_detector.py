@@ -19,7 +19,10 @@ def main():
     parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--close-mosaic", type=int, default=10, help="Disable mosaic for the last N epochs")
     parser.add_argument("--save-period", type=int, default=-1, help="Keep an intermediate checkpoint every N epochs")
+    parser.add_argument("--freeze", type=int, default=0, help="Freeze the first N model layers")
     args = parser.parse_args()
+    if args.freeze < 0:
+        parser.error("--freeze must be non-negative")
     if not args.data.is_file() or not args.weights.is_file():
         parser.error("--data and --weights must be existing local files")
     if args.out.exists():
@@ -49,7 +52,7 @@ def main():
         data=str(args.data.resolve()), project=str(args.out.parent.resolve()), name=args.out.name,
         epochs=args.epochs, imgsz=args.image_size, batch=args.batch, device=args.device,
         seed=args.seed, workers=0, amp=False, patience=8, cache=False,
-        save=True, save_period=args.save_period, close_mosaic=args.close_mosaic,
+        save=True, save_period=args.save_period, close_mosaic=args.close_mosaic, freeze=args.freeze,
         plots=False, deterministic=args.device != "mps", **optimizer,
     )
 
