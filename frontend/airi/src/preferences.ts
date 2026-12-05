@@ -41,6 +41,16 @@ export function savePreferences(preferences: Preferences) {
 }
 
 const english = {
+  'Автоматический отчёт для этой сцены недоступен.': 'The automatic report is unavailable for this scene.',
+  'Примерное КБЖУ и внешний вид': 'Approximate nutrition and appearance',
+  'Масса рассчитана по типичной съедобной порции USDA, а не измерена по фото. Размер плодов и состав различаются.': 'Weight is estimated from USDA typical edible portions, not measured from the photo. Fruit size and composition vary.',
+  'Белки (Б), жиры (Ж), углеводы (У).': 'Protein (P), fat (F), carbohydrates (C).',
+  'Внешний вид': 'Appearance',
+  'Зелёная кожура': 'Green peel',
+  'Жёлтая кожура': 'Yellow peel',
+  'Внешний вид не определён': 'Appearance undetermined',
+  'Цвет кожуры — видимый признак. Он не определяет спелость, порчу или пригодность в пищу.': 'Peel color is a visible feature. It does not determine ripeness, spoilage, or whether fruit is safe to eat.',
+
   'Уточнить виды для расчёта': 'Adjust fruit types for calculation',
   'Только для КБЖУ; распознавание не меняется.': 'Calories and macros only; detection stays unchanged.',
   'Выберите виды для расчёта': 'Select fruit types to calculate',

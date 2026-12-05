@@ -278,3 +278,18 @@ h2 { font-size: 1.12rem; letter-spacing: -.025em; }
 .nutrition-types legend { font-size: .82rem; color: var(--muted); }
 .nutrition-types label { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; font-size: .9rem; }
 .nutrition-types input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+
+.fruit-report { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--border); }
+.fruit-report summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 2rem; }
+.fruit-report p { font-size: .82rem; margin-block: .6rem; }
+.fruit-report a { color: var(--accent); text-underline-offset: .15em; }
+.fruit-report-rows { margin: 0; font-size: .9rem; }
+.fruit-report-rows > div { padding-block: .7rem; border-bottom: 1px solid var(--border); }
+.fruit-report-rows dt { font-weight: 620; }
+.fruit-report-rows dd { margin: .3rem 0 0; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.fruit-report-condition { padding-top: .7rem; }
+.fruit-report-condition ul { list-style: none; padding: 0; margin: .5rem 0; font-size: .9rem; }
+.fruit-report-condition li { margin-block: .35rem; }
+.peel-cue { display: inline-block; width: .7rem; height: .7rem; margin-inline-end: .4rem; border: 1px solid var(--control-border); border-radius: 50%; }
+.peel-cue.green_peel { background: #7a9b55; }
+.peel-cue.yellow_peel { background: #dfc358; }

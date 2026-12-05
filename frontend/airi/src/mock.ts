@@ -36,6 +36,7 @@ export const mock = {
         bbox_xyxy: [x, y, x + width * .35, y + height * .25] as Scene['detections'][number]['bbox_xyxy'],
       }
     })
+    // Mock intentionally omits fruit_report to exercise older-scene fallback.
     const scene: Scene = {
       id: crypto.randomUUID(), created_at: new Date().toISOString(), saved_at: null,
       status: 'draft', image: { url, width, height }, detections, counts,
@@ -49,6 +50,7 @@ export const mock = {
   async save(id: string): Promise<Scene> {
     const previous = await mock.detail(id)
     if (previous.status === 'saved') return previous
+    // Mock intentionally omits fruit_report to exercise older-scene fallback.
     const scene: Scene = { ...previous, status: 'saved', saved_at: new Date().toISOString() }
     saved.set(id, scene)
     drafts.delete(id)

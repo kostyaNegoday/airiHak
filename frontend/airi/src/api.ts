@@ -6,7 +6,14 @@ export const fruits = [
 ] as const
 
 export type Counts = Record<(typeof fruits)[number]['key'], number>
+type NutritionValues = { mass_g: number; kcal: number; protein_g: number; fat_g: number; carbs_g: number }
 export type Scene = {
+  fruit_report?: {
+    rows: (NutritionValues & { class_name: keyof Counts; count: number })[]
+    total: NutritionValues
+    condition: { class_name: keyof Counts; ordinal: number; status: 'green_peel' | 'yellow_peel' | 'unknown' }[]
+    mass_basis: 'usda_typical_edible_portion'
+  }
   id: string
   created_at: string
   saved_at: string | null

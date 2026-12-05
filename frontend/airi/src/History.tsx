@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 import { api, errorMessage, imageUrl } from './api'
 import type { Scene } from './api'
 import { Counts, SceneImage } from './Result'
-import Nutrition from './Nutrition'
-import ConditionNotes from './ConditionNotes'
+import FruitReport from './FruitReport'
 import { translateError } from './preferences'
 import type { Language, Translate } from './preferences'
 
@@ -124,7 +123,7 @@ export default function History({ language, t }: { language: Language; t: Transl
     {openId && <section className="panel details" aria-labelledby="details-heading">
       <div className="panel-heading"><h2 id="details-heading">{t('Детали сцены')}</h2></div>
       {detailError ? <p className="error" role="alert">{translateError(language, detailError)}</p> : detail ?
-        <div className="workspace"><SceneImage t={t} key={detail.id} scene={detail} /><div><Counts t={t} scene={detail} /><Nutrition key={detail.id} scene={detail} language={language} t={t} /><ConditionNotes key={`condition-${detail.id}`} scene={detail} t={t} /></div></div> :
+        <div className="workspace"><SceneImage t={t} key={detail.id} scene={detail} /><div><Counts t={t} scene={detail} /><FruitReport scene={detail} language={language} t={t} /></div></div> :
         <p role="status">{t('Загружаем сцену…')}</p>}
     </section>}
   </>
