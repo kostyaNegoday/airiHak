@@ -11,3 +11,12 @@
 - `uv run --with pyarrow==26.0.1 python -m scripts.appearance_banana_maturity` повторяет эксперимент по стадиям банана. Положите два Parquet из [отчёта](../ml/reports/banana-maturity-v1.json) в `var/datasets/banana-maturity/` под именами `bananaid.parquet` и `bananaimagebd-raw.parquet`.
 
 В [отчёте модели](../MODEL_REPORT.md) приведены источники наборов, параметры обучения, метрики и происхождение результатов.
+
+Внешняя проверка зрелости бананов Mendeley v2 (только объявленный test, около 199 MB по HTTP Range):
+
+```bash
+uv run python -m scripts.fetch_banana_mendeley_test
+uv run --with pyarrow==26.0.1 python -m scripts.appearance_banana_mendeley_eval
+```
+
+Вторая команда использует сохранённый `var/datasets/banana-maturity/sapek-linear-ridge-head.npz` и `bananaid.parquet`, извлекает признаки на CPU и пишет `ml/reports/banana-maturity-mendeley-v2.json`. Сначала выполните существующий эксперимент Sapek для получения головы. Источники train/val Mendeley не скачиваются: межчастевую независимость этих данных такая проверка не подтверждает. Параметр загрузчика `--out` меняет папку выгрузки; оценщик ожидает путь по умолчанию.

@@ -1,0 +1,401 @@
+{
+  "source": "https://data.mendeley.com/datasets/56c75hvm7r/2",
+  "head_sha256": "7bb3045eea81914aef4a06fab17a847b405004a44a77a4f916ea468015deff82",
+  "method": "Existing fixed four-output BananaID-trained Sapek ridge head; CPU 96px MobileNet+HSV, declared test bbox crops; no fitting or threshold selection",
+  "classes": [
+    "green",
+    "half-ripe",
+    "ripe",
+    "overripe"
+  ],
+  "class_mapping": {
+    "0": "green",
+    "1": "ripe",
+    "2": "overripe"
+  },
+  "conflicting_labels_excluded": [
+    {
+      "file": "overripe_250.jpg",
+      "filename_stage": "overripe",
+      "annotation_stage": "ripe"
+    }
+  ],
+  "n_crops": 63,
+  "n_images": 63,
+  "accuracy": 0.6349206349206349,
+  "macro_recall": 0.6955128205128206,
+  "per_class_recall": {
+    "green": 0.46153846153846156,
+    "half-ripe": null,
+    "ripe": 1.0,
+    "overripe": 0.625
+  },
+  "confusion_true_rows_pred_columns": [
+    [
+      12,
+      14,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      13,
+      0
+    ],
+    [
+      2,
+      1,
+      6,
+      15
+    ]
+  ],
+  "excluded_images": [],
+  "invalid_boxes_excluded": [
+    {
+      "file": "ripe_136.jpg",
+      "label": "1 0.621862 0.507700 0.766159 0.263179"
+    },
+    {
+      "file": "unripe_085.jpg",
+      "label": "0 0.418932 0.403469 0.430550 0.958647"
+    },
+    {
+      "file": "unripe_114.jpg",
+      "label": "0 0.403610 0.498382 0.289890 1.137403"
+    },
+    {
+      "file": "unripe_136.jpg",
+      "label": "0 0.532438 0.586367 0.350027 0.973574"
+    }
+  ],
+  "limitations": [
+    "Only declared test images downloaded; source train/val near-duplicate audit unavailable under 250 MB budget.",
+    "All BananaID source images screened by exact SHA and whole-image dHash <=1; test images deduplicated with whole-image dHash <=1.",
+    "Crop-level transformed overlap remains possible; dataset-provided labels not manually reviewed.",
+    "Half-ripe predictions retained and counted incorrect for three-stage test."
+  ],
+  "predictions": [
+    {
+      "file": "overripe_003.jpg",
+      "truth": "overripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "overripe_013.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_025.jpg",
+      "truth": "overripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "overripe_037.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_040.jpg",
+      "truth": "overripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "overripe_061.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_094.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_097.jpg",
+      "truth": "overripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "overripe_107.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_108.jpg",
+      "truth": "overripe",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "overripe_119.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_121.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_149.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_170.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_173.jpg",
+      "truth": "overripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "overripe_178.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_186.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_215.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_218.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_226.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "overripe_229.jpg",
+      "truth": "overripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "overripe_239.jpg",
+      "truth": "overripe",
+      "prediction": "green"
+    },
+    {
+      "file": "overripe_243.jpg",
+      "truth": "overripe",
+      "prediction": "green"
+    },
+    {
+      "file": "overripe_245.jpg",
+      "truth": "overripe",
+      "prediction": "overripe"
+    },
+    {
+      "file": "ripe_027.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_037.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_038.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_090.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_097.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_130.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_132.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_143.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_149.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_166.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_177.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_179.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "ripe_192.jpg",
+      "truth": "ripe",
+      "prediction": "ripe"
+    },
+    {
+      "file": "unripe_002.jpg",
+      "truth": "green",
+      "prediction": "green"
+    },
+    {
+      "file": "unripe_006.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_012.jpg",
+      "truth": "green",
+      "prediction": "green"
+    },
+    {
+      "file": "unripe_020.jpg",
+      "truth": "green",
+      "prediction": "green"
+    },
+    {
+      "file": "unripe_046.jpg",
+      "truth": "green",
+      "prediction": "green"
+    },
+    {
+      "file": "unripe_049.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_070.jpg",
+      "truth": "green",
+      "prediction": "green"
+    },
+    {
+      "file": "unripe_074.jpg",
+      "truth": "green",
+      "prediction": "green"
+    },
+    {
+      "file": "unripe_099.jpg",
+      "truth": "green",
+      "prediction": "green"
+    },
+    {
+      "file": "unripe_101.jpg",
+      "truth": "green",
+      "prediction": "green"
+    },
+    {
+      "file": "unripe_119.jpg",
+      "truth": "green",
+      "prediction": "green"
+    },
+    {
+      "file": "unripe_123.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_125.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_128.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_129.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_142.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_143.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_153.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_160.jpg",
+      "truth": "green",
+      "prediction": "green"
+    },
+    {
+      "file": "unripe_163.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_177.jpg",
+      "truth": "green",
+      "prediction": "green"
+    },
+    {
+      "file": "unripe_196.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_205.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_207.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_208.jpg",
+      "truth": "green",
+      "prediction": "half-ripe"
+    },
+    {
+      "file": "unripe_211.jpg",
+      "truth": "green",
+      "prediction": "green"
+    }
+  ]
+}
