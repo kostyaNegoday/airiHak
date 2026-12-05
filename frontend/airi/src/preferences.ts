@@ -41,6 +41,24 @@ export function savePreferences(preferences: Preferences) {
 }
 
 const english = {
+  'Состояние плодов · вручную': 'Fruit condition · manual notes',
+  'Автоматическая оценка пока недоступна. Выберите плод и отметьте то, что видно на фото.': 'Automatic assessment is not available yet. Select a fruit and record what is visible in the photo.',
+  'Плод на фото': 'Fruit in the photo',
+  'Фрагмент фото': 'Photo crop',
+  'Спелость · вручную': 'Ripeness · manual',
+  'Видимые дефекты · вручную': 'Visible defects · manual',
+  'Не указано': 'Not specified',
+  'Незрелый': 'Unripe',
+  'Спелый': 'Ripe',
+  'Перезрелый': 'Overripe',
+  'Без видимых следов': 'No visible marks',
+  'Повреждение': 'Damaged',
+  'Видимая плесень': 'Visible mold',
+  'Признаки порчи': 'Visible spoilage',
+  'Заметки описывают внешний вид и не определяют пригодность в пищу.': 'Notes describe appearance and do not determine whether the fruit is safe to eat.',
+  'Заметки сохраняются только в этом браузере для этого плода; в JSON-экспорт не входят.': 'Notes are stored only in this browser for this fruit; they are not included in JSON exports.',
+  'Браузер не сохранил заметки. Они доступны до закрытия сцены.': 'The browser could not save the notes. They remain available until this scene is closed.',
+
   'Примерное КБЖУ': 'Approximate calories and macros',
   'Введите общую съедобную массу каждого вида. Количество на фото не определяет массу.': 'Enter the total edible weight of each fruit type. Counts in the photo do not determine weight.',
   'Белки (Б), жиры (Ж), углеводы (У). Оценка по справочнику, состав плодов различается.': 'Protein (P), fat (F), carbohydrates (C). Reference estimate; individual fruit varies.',

@@ -264,3 +264,10 @@ h2 { font-size: 1.12rem; letter-spacing: -.025em; }
 .nutrition-total { margin-top: .8rem; }
 .nutrition-row .nutrition-error { color: var(--error-text); }
 @media (max-width: 24em) { .nutrition-row { grid-template-columns: minmax(0, 1fr); } }
+
+.condition-notes { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--border); }
+.condition-notes summary { cursor: pointer; color: var(--accent); font-weight: 650; min-height: 2rem; }
+.condition-notes p { margin-block: .6rem; font-size: .82rem; }
+.condition-notes label { display: block; margin-top: .7rem; font-size: .9rem; font-weight: 620; }
+.condition-notes select { display: block; width: 100%; min-width: 0; min-height: 2.75rem; margin-top: .35rem; padding: .5rem; border: 1px solid var(--control-border); border-radius: .3rem; background: var(--surface); color: var(--text); font: inherit; }
+.condition-crop { display: block; width: 100%; height: 9rem; margin-top: .8rem; border: 1px solid var(--border); border-radius: .3rem; background: var(--raised); overflow: hidden; }
