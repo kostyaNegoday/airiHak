@@ -105,7 +105,7 @@ export function matchRecipes(availableText: string, excludedText: string, detect
     const matched = recipe.portions.filter(([id]) => available.has(id)).length
     const photographed = recipe.portions.filter(([id]) => detected.has(id)).length
     return { recipe, index, matched, photographed, missing: recipe.portions.length - matched }
-  }).filter(({ recipe, matched, photographed }) => matched > 0 && (detected.size === 0 || [...detected].every(id => recipe.portions.some(([recipeId]) => recipeId === id)))
+  }).filter(({ recipe, matched }) => matched > 0 && (detected.size === 0 || [...detected].every(id => recipe.portions.some(([recipeId]) => recipeId === id)))
     && recipe.portions.every(([id]) => !excluded.has(id)))
     .sort((a, b) => a.missing - b.missing || b.photographed - a.photographed || b.matched - a.matched || a.index - b.index)
   return { matches, unknown, available }
