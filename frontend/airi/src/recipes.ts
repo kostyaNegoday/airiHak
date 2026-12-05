@@ -75,7 +75,7 @@ const groups: Array<[RegExp, Ingredient[]]> = [
   [/^(?:масл[оа]|растительное масло|oils?|cooking oil|vegetable oil)$/iu, ['oil']],
   [/^(?:сливочное масло|сливочного масла|butter)$/iu, []],
   [/^(?:специ\p{L}*|пряност\p{L}*|spices?)$/iu, ['cinnamon']],
-  [/^(?:сахар\p{L}*|sugar|added sugar)$/iu, ['bread']],
+  [/^(?:сахар\p{L}*|sugar|added sugar)$/iu, []],
   [/^(?:фрукты|фруктов|fruit|fruits)$/iu, ['apple', 'banana', 'pear', 'orange']],
   [/^(?:овощи|овощей|vegetables?)$/iu, ['tomato', 'cucumber', 'potato']],
   [/^(?:орех\p{L}*|арахис\p{L}*|фундук\p{L}*|миндал\p{L}*|nuts?|peanuts?|almonds?|hazelnuts?|рыб\p{L}*|рыбопродукт\p{L}*|морепродукт\p{L}*|fish|seafood|soy|соя|соевые продукты|соль|соли|salt|перец|pepper)$/iu, []],

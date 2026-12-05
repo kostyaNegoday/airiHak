@@ -40,3 +40,11 @@
 .recipe-card-body > p:last-child { font-size: .94rem; }
 .recipe-note { margin-top: .8rem; font-size: .875rem; }
 .recipe-availability[data-complete='true'] { color: var(--accent); font-weight: 720; }
+.photo-recipes-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  width: 100%; padding: .8rem 1rem; text-align: start; color: var(--text);
+  background: var(--subtle); border: 1px solid var(--border); border-radius: .75rem;
+}
+.photo-recipes-toggle:hover { background: var(--raised); border-color: var(--control-border); }
+.photo-recipes-toggle[aria-expanded='true'] .nutrition-chevron { transform: translateY(.1em) rotate(225deg); }
+.photo-recipe-hint { margin-block: .85rem; }

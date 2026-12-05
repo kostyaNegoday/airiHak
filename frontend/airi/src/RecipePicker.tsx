@@ -8,57 +8,20 @@ import './RecipePicker.css'
 
 const groupSize = 5
 
-export default function RecipePicker({ t, language, scene }: {
+const fruitCases = { apple: 'яблок', banana: 'бананов', pear: 'груш', orange: 'апельсинов' } as const
+
+function RecipeResults({ t, language, results, batch, setBatch }: {
   t: Translate
   language: Language
-  scene: Scene | null
+  results: ReturnType<typeof matchRecipes>
+  batch: number
+  setBatch: (batch: number) => void
 }) {
-  const [submitted, setSubmitted] = useState(false)
-  const [available, setAvailable] = useState('')
-  const [excluded, setExcluded] = useState('')
-  const [page, setPage] = useState({ sceneId: '', batch: 0 })
   const locale = language === 'ru' ? 0 : 1
   const format = new Intl.NumberFormat(language, { maximumFractionDigits: 1 })
-  const detected = fruits.filter(fruit => (scene?.counts[fruit.key] ?? 0) > 0)
-  const fromPhoto = detected.length > 0
-  const sceneId = fromPhoto ? (scene?.id ?? '') : ''
-  const batch = page.sceneId === sceneId ? page.batch : 0
   const start = batch * groupSize
-  const results = fromPhoto || submitted ? matchRecipes(available, excluded, detected.map(fruit => fruit.key)) : null
 
-  function goToBatch(next: number) {
-    setPage({ sceneId, batch: next })
-  }
-
-  function select(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setSubmitted(true)
-    goToBatch(0)
-  }
-
-  return <section className="panel recipe-picker" aria-labelledby="recipes-heading">
-    <div className="recipe-intro">
-      <h2 id="recipes-heading">{t(fromPhoto ? 'Что приготовить из этих фруктов?' : 'Что приготовить из того, что есть?')}</h2>
-      {fromPhoto ? <p>{t('Фрукты с фото')} · {detected.map(fruit => ingredients[fruit.key].name[locale]).join(', ')}.
-        {' '}{t('Сначала покажем блюда, для которых нужно докупить меньше всего.')}</p> :
-        <p>{t('Перечислите продукты, и мы подберём до пяти рецептов. Можно исключить ингредиенты.')}</p>}
-    </div>
-    <form className="recipe-form" onSubmit={select}>
-      <div className="recipe-fields">
-        <label>
-          <span>{t(fromPhoto ? 'Что ещё есть дома' : 'Какие продукты есть')}</span>
-          <textarea name="available" rows={2} maxLength={500} required={!fromPhoto} value={available}
-            onChange={event => { setAvailable(event.currentTarget.value); goToBatch(0) }} placeholder={t('Например: рис, яйца, помидоры, яблоки')} />
-        </label>
-        <label>
-          <span>{t('Что исключить')}</span>
-          <textarea name="excluded" rows={2} maxLength={500} value={excluded}
-            onChange={event => { setExcluded(event.currentTarget.value); goToBatch(0) }} placeholder={t('Например: молочные продукты, орехи')} />
-        </label>
-      </div>
-      {!fromPhoto && <button className="primary" type="submit">{t('Подобрать рецепты')}</button>}
-    </form>
-    {results && (results.unknown.length > 0 ?
+  return results.unknown.length > 0 ?
       <p className="error" role="status">{t('Проверьте названия исключений. Не удалось распознать')}: {results.unknown.join(', ')}</p> :
       results.matches.length === 0 ?
         <p className="recipe-status" role="status">{t('Подходящих рецептов нет. Попробуйте добавить продукты или уточнить список исключений.')}</p> :
@@ -69,9 +32,9 @@ export default function RecipePicker({ t, language, scene }: {
               <p role="status">{start + 1}–{Math.min(start + groupSize, results.matches.length)} / {results.matches.length}</p>
             </div>
             {results.matches.length > groupSize && <div className="recipe-pagination">
-              {batch > 0 && <button className="secondary" type="button" onClick={() => goToBatch(batch - 1)}>{t('Предыдущие рецепты')}</button>}
+              {batch > 0 && <button className="secondary" type="button" onClick={() => setBatch(batch - 1)}>{t('Предыдущие рецепты')}</button>}
               {start + groupSize < results.matches.length &&
-                <button className="secondary" type="button" onClick={() => goToBatch(batch + 1)}>{t('Другие рецепты')}</button>}
+                <button className="secondary" type="button" onClick={() => setBatch(batch + 1)}>{t('Другие рецепты')}</button>}
             </div>}
           </div>
           <div className="recipe-grid">
@@ -107,6 +70,79 @@ export default function RecipePicker({ t, language, scene }: {
             {t('КБЖУ рассчитано приблизительно на одну порцию. Состав готовых продуктов сверяйте по этикетке.')}{' '}
             <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener noreferrer">USDA FoodData Central</a>
           </p>
-        </div>)}
+        </div>
+}
+
+export function PhotoRecipeSuggestions({ t, language, scene }: {
+  t: Translate
+  language: Language
+  scene: Scene
+}) {
+  const [open, setOpen] = useState(false)
+  const [excluded, setExcluded] = useState('')
+  const [batch, setBatch] = useState(0)
+  const detected = fruits.filter(fruit => scene.counts[fruit.key] > 0)
+  if (detected.length === 0) return null
+
+  const fruitNames = new Intl.ListFormat(language).format(detected.map(({ key, label }) =>
+    language === 'ru' ? fruitCases[key] : t(label).toLowerCase()))
+  const heading = t('Что можно приготовить из {fruits}?').replace('{fruits}', fruitNames)
+
+  return <section className="panel recipe-picker photo-recipes" aria-labelledby="photo-recipes-heading">
+    <h2 id="photo-recipes-heading">
+      <button className="photo-recipes-toggle" type="button" onClick={() => setOpen(!open)}
+        aria-expanded={open} aria-controls="photo-recipe-results">
+        {heading}
+        <span className="nutrition-chevron" aria-hidden="true" />
+      </button>
+    </h2>
+    <div id="photo-recipe-results" hidden={!open}>
+      {open && <>
+        <p className="photo-recipe-hint">{t('Сначала покажем блюда, для которых нужно докупить меньше всего.')}</p>
+        <div className="recipe-fields">
+          <label>
+            <span>{t('Что исключить')}</span>
+            <textarea name="photo-excluded" rows={2} maxLength={500} value={excluded}
+              onChange={event => { setExcluded(event.currentTarget.value); setBatch(0) }}
+              placeholder={t('Например: молочные продукты, орехи')} />
+          </label>
+        </div>
+        <RecipeResults t={t} language={language} batch={batch} setBatch={setBatch}
+          results={matchRecipes('', excluded, detected.map(fruit => fruit.key))} />
+      </>}
+    </div>
+  </section>
+}
+
+export default function RecipePicker({ t, language }: { t: Translate; language: Language }) {
+  const [results, setResults] = useState<ReturnType<typeof matchRecipes> | null>(null)
+  const [batch, setBatch] = useState(0)
+
+  function select(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const fields = new FormData(event.currentTarget)
+    setResults(matchRecipes(String(fields.get('available') ?? ''), String(fields.get('excluded') ?? '')))
+    setBatch(0)
+  }
+
+  return <section className="panel recipe-picker" aria-labelledby="recipes-heading">
+    <div className="recipe-intro">
+      <h2 id="recipes-heading">{t('Что приготовить из того, что есть?')}</h2>
+      <p>{t('Перечислите продукты, и мы подберём до пяти рецептов. Можно исключить ингредиенты.')}</p>
+    </div>
+    <form className="recipe-form" onSubmit={select}>
+      <div className="recipe-fields">
+        <label>
+          <span>{t('Какие продукты есть')}</span>
+          <textarea name="available" rows={2} maxLength={500} required placeholder={t('Например: рис, яйца, помидоры, яблоки')} />
+        </label>
+        <label>
+          <span>{t('Что исключить')}</span>
+          <textarea name="excluded" rows={2} maxLength={500} placeholder={t('Например: молочные продукты, орехи')} />
+        </label>
+      </div>
+      <button className="primary" type="submit">{t('Подобрать рецепты')}</button>
+    </form>
+    {results && <RecipeResults t={t} language={language} results={results} batch={batch} setBatch={setBatch} />}
   </section>
 }
