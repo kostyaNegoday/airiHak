@@ -6,7 +6,7 @@ from pathlib import Path
 from time import perf_counter
 
 from PIL import Image, ImageOps
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 CLASSES = ("apple", "banana", "pear", "orange")
 IMAGE_TYPES = {"JPEG": "image/jpeg", "PNG": "image/png"}
@@ -47,6 +47,21 @@ class Preset(BaseModel):
     image_size: int = Field(ge=32)
     confidence_threshold: float = Field(ge=0, le=1)
     iou_threshold: float = Field(ge=0, le=1)
+    ambiguity_image_size: int | None = Field(default=None, ge=32, le=2048)
+
+    @model_validator(mode="after")
+    def validate_ambiguity_size(self):
+        if self.ambiguity_image_size is not None and self.ambiguity_image_size <= self.image_size:
+            raise ValueError("ambiguity_image_size must exceed image_size")
+        return self
+
+
+def _iou(first: dict, second: dict) -> float:
+    ax1, ay1, ax2, ay2 = first["bbox_xyxy"]
+    bx1, by1, bx2, by2 = second["bbox_xyxy"]
+    intersection = max(0, min(ax2, bx2) - max(ax1, bx1)) * max(0, min(ay2, by2) - max(ay1, by1))
+    union = (ax2 - ax1) * (ay2 - ay1) + (bx2 - bx1) * (by2 - by1) - intersection
+    return intersection / union if union else 0.0
 
 
 class Detector:
@@ -73,11 +88,10 @@ class Detector:
             raise ValueError("The detector has no supported fruit classes")
         self.predict(Image.new("RGB", (64, 64)))
 
-    def predict(self, image: Image.Image) -> tuple[list[dict], dict]:
-        start = perf_counter()
+    def _predict(self, image: Image.Image, image_size: int, confidence: float) -> list[dict]:
         result = self.model.predict(
-            image, device=self.device, imgsz=self.config.image_size,
-            conf=self.config.confidence_threshold, iou=self.config.iou_threshold,
+            image, device=self.device, imgsz=image_size,
+            conf=confidence, iou=self.config.iou_threshold,
             classes=list(self.labels), verbose=False, save=False,
         )[0]
         detections = []
@@ -94,10 +108,39 @@ class Detector:
                 if x1 < x2 and y1 < y2:
                     detections.append(dict(class_id=class_id, class_name=name, confidence=score,
                                            bbox_xyxy=[x1, y1, x2, y2]))
-        return detections, {
+        return detections
+
+    def predict(self, image: Image.Image) -> tuple[list[dict], dict]:
+        start = perf_counter()
+        threshold = self.config.confidence_threshold
+        adaptive = self.config.ambiguity_image_size is not None
+        image_size = self.config.image_size
+        candidates = self._predict(image, image_size, max(0, threshold - .15) if adaptive else threshold)
+        detections = [item for item in candidates if item["confidence"] >= threshold] if adaptive else candidates
+        ambiguous = adaptive and any(
+            accepted["confidence"] <= .65
+            and other["class_id"] != accepted["class_id"]
+            and 0 <= accepted["confidence"] - other["confidence"] <= .15 + 1e-12
+            and _iou(accepted, other) >= .80
+            for accepted in detections for other in candidates
+        )
+        if ambiguous:
+            image_size = self.config.ambiguity_image_size
+            second = self._predict(image, image_size, threshold)
+            detections = []
+            for candidate in sorted(second, key=lambda item: item["confidence"], reverse=True):
+                if candidate["confidence"] >= threshold and not any(
+                    candidate["class_id"] != kept["class_id"] and _iou(candidate, kept) >= .85
+                    for kept in detections
+                ):
+                    detections.append(candidate)
+        metadata = {
             "model_sha256": self.model_sha256,
             "config_sha256": self.config_sha256,
             "confidence_threshold": self.config.confidence_threshold,
             "supported_classes": [name for name in CLASSES if any(label == name for _, label in self.labels.values())],
             "duration_ms": round((perf_counter() - start) * 1000),
         }
+        if adaptive:
+            metadata["image_size"] = image_size
+        return detections, metadata
