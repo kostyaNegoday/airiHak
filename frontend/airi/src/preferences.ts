@@ -41,6 +41,19 @@ export function savePreferences(preferences: Preferences) {
 }
 
 const english = {
+  'Примерное КБЖУ': 'Approximate calories and macros',
+  'Введите общую съедобную массу каждого вида. Количество на фото не определяет массу.': 'Enter the total edible weight of each fruit type. Counts in the photo do not determine weight.',
+  'Белки (Б), жиры (Ж), углеводы (У). Оценка по справочнику, состав плодов различается.': 'Protein (P), fat (F), carbohydrates (C). Reference estimate; individual fruit varies.',
+  'съедобная масса, г': 'edible weight, g',
+  'На 100 г': 'Per 100 g',
+  'Введите число от 0 до 1 000 000 000 г.': 'Enter a number from 0 to 1,000,000,000 g.',
+  'Масса не указана': 'Weight not entered',
+  'Примерный итог': 'Approximate total',
+  'Частичный итог — только введённая масса': 'Partial total — entered weights only',
+  'Масса и справочник сохраняются только в этом браузере для этой сцены; в JSON-экспорт не входят.': 'Weights and reference data are stored only in this browser for this scene; they are not included in JSON exports.',
+  'Браузер не сохранил массу. Расчёт доступен до закрытия сцены.': 'The browser could not save the weight. The calculation remains available until this scene is closed.',
+  'ккал': 'kcal', 'г': 'g', 'Б': 'P', 'Ж': 'F', 'У': 'C',
+
   'Распознавание фруктов, главная': 'Fruit Detector, home',
   'Фрукты': 'Fruit Detector',
   'Основное меню': 'Main navigation',

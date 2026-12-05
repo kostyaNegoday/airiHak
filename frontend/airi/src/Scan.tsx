@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { api, errorMessage } from './api'
 import Camera from './Camera'
+import Nutrition from './Nutrition'
 import type { Scene } from './api'
 import { Counts, SceneImage } from './Result'
 import { translateError } from './preferences'
@@ -114,6 +115,7 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
       <section className="panel result" aria-labelledby="result-heading" aria-busy={phase !== 'idle'}>
         <div className="panel-heading"><h2 id="result-heading">{t('Результат')}</h2></div>
         <Counts t={t} scene={scene} />
+        {scene && <Nutrition key={scene.id} scene={scene} language={language} t={t} />}
         <p className="result-status" role="status">
           {phase === 'detecting' ? t('Распознавание в процессе') :
             scene?.status === 'saved' ? t('Сцена сохранена в истории') :
