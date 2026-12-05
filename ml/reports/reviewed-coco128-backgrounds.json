@@ -1,0 +1,59 @@
+{
+  "archive": "var/datasets/coco128.zip",
+  "archive_sha256": "61e5e3028863d8ffc3b81d6a514603954889f0edd5e4b44c4ce60b2da99aeb8e",
+  "archive_source": "https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128.zip",
+  "url_provenance": "Source IDs and train2017 subset come from archive member paths; COCO explore/image URLs are reconstructed, not embedded archive metadata.",
+  "base": "var/datasets/fruit-domain-v8",
+  "reviewed_on": "2026-12-05",
+  "holdout_manifests_checked": [
+    "var/datasets/coco2017/holdout/coco-source.json",
+    "var/datasets/coco2017/holdout-v2/coco-source.json"
+  ],
+  "review_scope": "Four original photographs inspected visually; no whole apple, banana, pear or orange. Existing val copied byte for byte. These are public photos, not own capture.",
+  "images": [
+    {
+      "image_id": 283,
+      "archive_path": "coco128/images/train2017/000000000283.jpg",
+      "sha256": "a668b293598b0097c9b38c136e54b8b43241df22d1c183f6f204a87eaf1f0724",
+      "group": "coco:train2017:000000000283",
+      "split": "train",
+      "output_image": "images/train/coco128_negative_000000000283.jpg",
+      "review": "Wine bottle and glass on a table",
+      "source_url": "https://cocodataset.org/#explore?id=283",
+      "image_url": "https://images.cocodataset.org/train2017/000000000283.jpg"
+    },
+    {
+      "image_id": 486,
+      "archive_path": "coco128/images/train2017/000000000486.jpg",
+      "sha256": "cb30e9ff9b1182fc9aa328f601f0ca640236eea29ec695b57edc11a572dfbfed",
+      "group": "coco:train2017:000000000486",
+      "split": "train",
+      "output_image": "images/train/coco128_negative_000000000486.jpg",
+      "review": "Commercial kitchen with empty preparation counter",
+      "source_url": "https://cocodataset.org/#explore?id=486",
+      "image_url": "https://images.cocodataset.org/train2017/000000000486.jpg"
+    },
+    {
+      "image_id": 605,
+      "archive_path": "coco128/images/train2017/000000000605.jpg",
+      "sha256": "9135dd0723240d2d4f64ce2173901a0f23a222dea98b72e1259c28f28fa2aab6",
+      "group": "coco:train2017:000000000605",
+      "split": "train",
+      "output_image": "images/train/coco128_negative_000000000605.jpg",
+      "review": "Coffee and pastries on a cafe table",
+      "source_url": "https://cocodataset.org/#explore?id=605",
+      "image_url": "https://images.cocodataset.org/train2017/000000000605.jpg"
+    },
+    {
+      "image_id": 620,
+      "archive_path": "coco128/images/train2017/000000000620.jpg",
+      "sha256": "4c7d0e5b1ac23a287f95640c4aaab93a0e120c384558e3fff70b96f6f1eb80ce",
+      "group": "coco:train2017:000000000620",
+      "split": "train",
+      "output_image": "images/train/coco128_negative_000000000620.jpg",
+      "review": "Pizza oven and kitchen equipment",
+      "source_url": "https://cocodataset.org/#explore?id=620",
+      "image_url": "https://images.cocodataset.org/train2017/000000000620.jpg"
+    }
+  ]
+}

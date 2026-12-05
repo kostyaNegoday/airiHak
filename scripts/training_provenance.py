@@ -22,8 +22,9 @@ def training_manifest(data: Path, weights: Path):
     if names != list(CLASSES):
         raise ValueError('Provenance requires apple/banana/pear/orange class order')
     root = Path(config['path']) if config.get('path') else data.resolve().parent
-    if not root.is_absolute():
+    if not root.exists() and not root.is_absolute():
         root = (DATASETS_DIR / root).resolve()
+    root = root.resolve()
     splits = {}
     for split in ('train', 'val'):
         value = config.get(split)
