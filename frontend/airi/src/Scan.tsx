@@ -26,9 +26,6 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
   async function detect(file: File) {
     if (busy.current) return
     setCameraOpen(false)
-    setScene(null)
-    setShowBoxes(false)
-    setFilename(file.name)
     setError('')
     if (!/^(image\/jpeg|image\/png)$/.test(file.type) && (file.type || !/\.(jpe?g|png)$/i.test(file.name))) {
       setError('Выберите изображение в формате JPEG или PNG.')
@@ -42,7 +39,10 @@ export default function Scan({ language, t, cameraOpen, setCameraOpen }: {
     busy.current = true
     setPhase('detecting')
     try {
-      setScene(await api.detect(file))
+      const next = await api.detect(file)
+      setScene(next)
+      setFilename(file.name)
+      setShowBoxes(next.detections.length > 0)
     } catch (error) {
       setError(errorMessage(error))
     } finally {
