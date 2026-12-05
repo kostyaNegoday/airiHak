@@ -1,0 +1,123 @@
+{
+  "source": "https://www.kaggle.com/datasets/kritikseth/fruit-and-vegetable-image-recognition",
+  "version": 8,
+  "notes": "Test-only classifier split representatives. Manual pear boxes; sliced fruit and all kiwi holdout frames have no core labels. Screened against the new reviewed detector training additions by exact hash and dHash <=4.",
+  "images": [
+    {
+      "file": "test/kiwi/Image_1.jpg",
+      "sha256": "26fe82ed2abff51ca349eab4c465efb4ffcf8c651d5f7ec2d565bd6ccf8e24dc",
+      "pear_boxes_xyxy": []
+    },
+    {
+      "file": "test/kiwi/Image_10.jpg",
+      "sha256": "96ce7e6843a309af10c514be617a81ca6afcfd085872b9b812c2e7147582a048",
+      "pear_boxes_xyxy": []
+    },
+    {
+      "file": "test/kiwi/Image_2.jpg",
+      "sha256": "178f828193d5c32871990560bdd3bd683d1817dd3fed2706d069215848f63e9b",
+      "pear_boxes_xyxy": []
+    },
+    {
+      "file": "test/kiwi/Image_3.jpg",
+      "sha256": "5474dd89c7a7a7cb870ddd013179a269e31106a1cd3b71b24afd5c415a0440ff",
+      "pear_boxes_xyxy": []
+    },
+    {
+      "file": "test/kiwi/Image_4.jpg",
+      "sha256": "42b48c6fd1f5e8c838594e6f1f87689aaca2c84ac54b75a77a85394a208ebe36",
+      "pear_boxes_xyxy": []
+    },
+    {
+      "file": "test/kiwi/Image_5.jpg",
+      "sha256": "5b65f7f5efde701383672bd98aee19b53167818b14eca49e66bd066c65810d8f",
+      "pear_boxes_xyxy": []
+    },
+    {
+      "file": "test/kiwi/Image_6.jpg",
+      "sha256": "ddb0fe9860b8ffcd2a5413e146f5a1bdced3098ba36cda6955e3653398bc12e0",
+      "pear_boxes_xyxy": []
+    },
+    {
+      "file": "test/kiwi/Image_7.jpg",
+      "sha256": "6586c3fa311be2dc52f82ec1ed27fc418de431c8aa028944b3c4302dfe45c345",
+      "pear_boxes_xyxy": []
+    },
+    {
+      "file": "test/kiwi/Image_8.jpg",
+      "sha256": "de527c692bc9e7f53043a1b93610c1f089c8b980c63d57223abe06af71654395",
+      "pear_boxes_xyxy": []
+    },
+    {
+      "file": "test/kiwi/Image_9.jpg",
+      "sha256": "dfa96f4f56a469aa45fa0c21e94f632ab559a919a1d734e01b3d7bea87dd0773",
+      "pear_boxes_xyxy": []
+    },
+    {
+      "file": "test/pear/Image_10.jpg",
+      "sha256": "5328cc9bc81b86f562d49122bfc02c8e4ca4f5720cfefbc4ca0df058a56ac32e",
+      "pear_boxes_xyxy": [
+        [
+          0.263158,
+          0.022727,
+          0.756579,
+          0.954545
+        ]
+      ]
+    },
+    {
+      "file": "test/pear/Image_2.jpg",
+      "sha256": "bbbf349daaeb72451e06ccd8c4ebe225ef32e5d869cb08c9cc7811db117988e8",
+      "pear_boxes_xyxy": [
+        [
+          0.123967,
+          0.311258,
+          0.628099,
+          0.900662
+        ],
+        [
+          0.512397,
+          0.384106,
+          0.909091,
+          0.966887
+        ]
+      ]
+    },
+    {
+      "file": "test/pear/Image_4.jpg",
+      "sha256": "bea3794071ead499e552cb5380b3dc97cf008be61a376f79905cdad040c6241b",
+      "pear_boxes_xyxy": [
+        [
+          0.269737,
+          0.037879,
+          0.743421,
+          0.939394
+        ]
+      ]
+    },
+    {
+      "file": "test/pear/Image_5.jpg",
+      "sha256": "de7b427980a878e084dd5346c5ab3494ffd996bf66c8075144c0fc2aa638fa6f",
+      "pear_boxes_xyxy": [
+        [
+          0.131579,
+          0.108911,
+          0.5,
+          0.920792
+        ]
+      ]
+    },
+    {
+      "file": "test/pear/Image_7.jpg",
+      "sha256": "5300ceeac1ef25ab15e720538c13e3af0f7933191addba360cc35a6d5efe85b3",
+      "pear_boxes_xyxy": [
+        [
+          0.176056,
+          0.019868,
+          0.816901,
+          0.966887
+        ]
+      ]
+    }
+  ]
+}
