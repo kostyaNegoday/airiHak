@@ -22,23 +22,24 @@ def main():
     parser.add_argument("images", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--weights", type=Path, default=ROOT / "var/artifacts/models/fruit-detector.pt")
-    parser.add_argument("--config", type=Path, default=ROOT / "ml/fruit-detector-v1.json")
+    parser.add_argument("--config", type=Path, help="Defaults to the configuration in the model manifest")
     parser.add_argument("--model-manifest", type=Path, default=ROOT / "ml/model-release.json")
     parser.add_argument("--device", default="cpu")
     args = parser.parse_args()
     if not args.images.is_dir():
         parser.error("Input must be an image directory")
     manifest = json.loads(args.model_manifest.read_text())
+    config = args.config or (ROOT / manifest.get("config", "ml/fruit-detector-v1.json"))
     for name in ("sha256", "config_sha256"):
         if not manifest.get(name):
             parser.error(f"Model manifest lacks {name}")
-    if sha256(args.weights) != manifest["sha256"] or sha256(args.config) != manifest["config_sha256"]:
+    if sha256(args.weights) != manifest["sha256"] or sha256(config) != manifest["config_sha256"]:
         parser.error("Weights or configuration do not match the model manifest")
     paths = sorted(path for path in args.images.rglob("*")
                    if path.is_file() and path.suffix.lower() in MIME)
     if not paths:
         parser.error("No JPEG or PNG files found")
-    detector = Detector(args.weights, args.config, args.device)
+    detector = Detector(args.weights, config, args.device)
     items = []
     durations = []
     for path in paths:

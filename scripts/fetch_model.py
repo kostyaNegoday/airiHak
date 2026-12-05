@@ -1,6 +1,7 @@
-"""Install the selected, checksum-pinned detector from the repository release."""
+"""Install the selected, checksum-pinned detector from the checkout or its release."""
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -13,9 +14,12 @@ def main():
     target = ROOT / "var/artifacts/models" / release["asset"]
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=target.parent) as directory:
-        subprocess.run(["gh", "release", "download", release["tag"], "--repo",
-                        release["repository"], "--pattern", release["asset"], "--dir", directory], check=True)
         weights = Path(directory) / release["asset"]
+        if "bundled_weights" in release:
+            shutil.copyfile(ROOT / release["bundled_weights"], weights)
+        else:
+            subprocess.run(["gh", "release", "download", release["tag"], "--repo",
+                            release["repository"], "--pattern", release["asset"], "--dir", directory], check=True)
         with weights.open("rb") as stream:
             actual = hashlib.file_digest(stream, "sha256").hexdigest()
         if actual != release["sha256"]:

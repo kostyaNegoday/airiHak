@@ -2,7 +2,7 @@
 
 Команды выполняются из корня репозитория после `uv sync --frozen`. Подготовленные фотографии, локальные веса и логи лежат в `var/`.
 
-- `uv run python -m scripts.fetch_model` скачивает выбранные веса из релиза и проверяет SHA-256 перед заменой локального файла.
+- `uv run python -m scripts.fetch_model` устанавливает выбранные веса из репозитория и проверяет SHA-256 перед заменой локального файла.
 - `uv run python -m scripts.predict_batch INPUT var/predictions.json` использует те же веса, EXIF-поворот и конфигурацию, что API. Параметр `INPUT` — папка с JPEG и PNG.
 - `uv run python -m scripts.train_detector --data DATA.yaml --weights INITIAL.pt --out var/runs/NAME --epochs 8 --device mps` обучает локальные веса. Для запуска без Apple GPU используйте `--device cpu`. Необязательный `--provenance var/runs/NAME-inputs.json` перед обучением сохраняет SHA-256 весов, изображений и разметки, число объектов и отрицательных кадров, версии ПО и проверяет точные совпадения между train/val. Укажите новый файл вне `--out`; поддерживаются плоские папки YOLO `images/...` с соответствующими `labels/...` и явными TXT для каждого изображения. Аудит не доказывает независимость похожих кадров или преобразованных копий.
 - `uv run python -m scripts.evaluate_detector --dataset DATA --weights CANDIDATE.pt --split val --confidence 0.4 --out var/evaluation/NAME.json` оценивает разметку YOLO. Для плоского набора `images/` и `labels/` добавьте `--flat`. С порогом 0.4 на тесте используйте `--split test`; подбор порога разрешён на отдельной проверочной части.

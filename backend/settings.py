@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     artifacts_root: Path = ROOT / "var/artifacts"
     dataset_root: Path = ROOT / "dataset"
     model_weights_path: Path = ROOT / "var/artifacts/models/fruit-detector.pt"
-    model_config_path: Path = ROOT / "ml/fruit-detector-v1.json"
+    model_config_path: Path = ROOT / "ml/fruit-detector-f1.json"
     model_device: str = "auto"
     max_upload_bytes: PositiveInt = 15_728_640
     max_image_pixels: PositiveInt = 25_000_000

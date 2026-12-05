@@ -15,7 +15,7 @@
 
 Поддерживаемый Python: **3.12–3.13** (`pyproject.toml`). Проверено локально на macOS/Apple Silicon, Python 3.12, CPU inference и MPS training. PostgreSQL **17** запускается через Docker Compose. Frontend проверен с Node **24.11.1**, npm **11.6.2**; uv **0.13.4**. Камера требует HTTPS или localhost; обычная загрузка работает без камеры.
 
-Зависимости фиксируют `uv.lock` и `frontend/airi/package-lock.json`. Проверенные версии: FastAPI 0.165.1, Ultralytics 8.4.226, PyTorch 2.15.0, Pillow 12.3.0, SQLAlchemy 2.0.58, Alembic 1.20.1, psycopg 3.3.9, Uvicorn 0.55.0; React 19.3.1, Vite 8.4.1, TypeScript 6.0.3. Нужны Docker с Compose и GitHub CLI с доступом к приватному релизу весов.
+Зависимости фиксируют `uv.lock` и `frontend/airi/package-lock.json`. Проверенные версии: FastAPI 0.165.1, Ultralytics 8.4.226, PyTorch 2.15.0, Pillow 12.3.0, SQLAlchemy 2.0.58, Alembic 1.20.1, psycopg 3.3.9, Uvicorn 0.55.0; React 19.3.1, Vite 8.4.1, TypeScript 6.0.3. Для базы данных нужен Docker с Compose.
 
 Из корня репозитория:
 
@@ -23,7 +23,7 @@
 cp .env.example .env
 ```
 
-В `.env` задайте собственный `POSTGRES_PASSWORD` (например, результат `openssl rand -hex 24`). Остальные параметры описаны в [шаблоне](.env.example). При занятом 5432 задайте `POSTGRES_PORT=55432`. Для адаптивного веб/бот-профиля укажите `MODEL_CONFIG_PATH=ml/fruit-detector-adaptive.json`; исходный фиксированный профиль — `ml/fruit-detector-v1.json`. Секреты БД и токен бота не передаются в `VITE_*`.
+В `.env` задайте собственный `POSTGRES_PASSWORD` (например, результат `openssl rand -hex 24`). Остальные параметры описаны в [шаблоне](.env.example). При занятом 5432 задайте `POSTGRES_PORT=55432`. Для текущих весов используйте профиль `MODEL_CONFIG_PATH=ml/fruit-detector-f1.json`. Секреты БД и токен бота не передаются в `VITE_*`.
 
 ```sh
 uv sync --locked
@@ -88,14 +88,15 @@ curl -i http://127.0.0.1:8000/api/health
 
 ## Модель, веса и обучение
 
-База — **YOLO11n с предобучением COCO**, затем собственное дообучение на четырёх классах. Текущий релиз — `mixed-v2 / fruit-detector-v1`; поздние кандидаты не заменяют его без проверки регрессий.
+База — **YOLO11n с предобучением COCO**, затем собственное дообучение на четырёх классах. Текущие веса и профиль установлены по манифесту модели. Ниже также приведены параметры исходной версии `mixed-v2`.
 
 | Артефакт | Фиксация |
 | --- | --- |
-| [Релиз v1](https://github.com/kostyaNegoday/airiHak/releases/tag/fruit-detector-v1) | `var/artifacts/models/fruit-detector.pt` |
+| [Текущие веса](ml/weights/fruit-detector.pt) | `scripts.fetch_model` устанавливает их в `var/artifacts/models/fruit-detector.pt` |
+| [Текущий профиль](ml/fruit-detector-f1.json) | confidence 0.425, NMS IoU 0.50, вход 768 px |
 | SHA-256 весов v1 | `eaa1205e05f1f6baa184e3d5f61adecb5600ec75d0d4a41bea91b5abfa879246` |
 | SHA-256 фиксированного конфига v1 | `45b0f43161a6d021505ff27b5b3eb70c9753eae7e539dcee2c850ac4ca276cef` |
-| Параметры выдачи | confidence 0.40, NMS IoU 0.70, вход 416 px |
+| Параметры выдачи v1 | confidence 0.40, NMS IoU 0.70, вход 416 px |
 | Адаптивный профиль | 416 px; при конкурирующих метках повтор 640 px, фактический размер в `inference.image_size` |
 | SHA-256 базы YOLO11n/COCO | `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1` |
 | SHA-256 адаптивного конфига | `aa026edf414f26178e47eafb64bfbbbfdc7be95bad6d2eb299abe2120afae718` |
