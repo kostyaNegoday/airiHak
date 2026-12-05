@@ -24,3 +24,26 @@ uv run --with pyarrow==26.0.1 python -m scripts.appearance_banana_mendeley_eval
 ## Сбалансированный набор для повторного обучения
 
 Команда `uv run --locked python -m scripts.prepare_balanced_replay` собирает `var/datasets/fruit-balanced-v10` из `fruit-domain-v9`. В train остаётся по одной садовой плитке из 12 разных исходных фото Pear640. Остальные обучающие примеры и val копируются побайтно. В `replay_recipe.json` записываются правило отбора, хеши и распределение классов.
+
+## Груша, киви и плотные смешанные сцены
+
+Images.cv ссылается на классификационный набор `kritikseth/fruit-and-vegetable-image-recognition`. Следующие команды загружают только классы `pear` и `kiwi` из версии 8 первоисточника. Это подмножество исходного архива, а не готовый ZIP Images.cv.
+
+```sh
+uv run --locked python -m scripts.fetch_pear_kiwi_source
+uv run --locked python -m scripts.train_pear_kiwi_classifier
+```
+
+Второй эксперимент обучает линейную голову поверх замороженных признаков. В `split-manifest.json` сохраняются группы дубликатов. Эта голова сама не выдаёт координаты.
+
+Для боксового обучения проверенная разметка обучающей части лежит в `scripts/data/reviewed_pear_kiwi_v8.json`. Киви без четырёх целевых классов используются как отрицательные кадры.
+
+```sh
+uv run --locked python -m scripts.prepare_balanced_replay --orchard-sources 24 --out var/datasets/fruit-replay24
+uv run --locked python -m scripts.data.add_clustered_scenes --base var/datasets/fruit-replay24 --out var/datasets/fruit-crowd-banana --focus banana --count 88 --seed 15543
+uv run --locked python -m scripts.data.add_clustered_scenes --base var/datasets/fruit-crowd-banana --out var/datasets/fruit-crowd-v11 --focus orange --count 88 --seed 15544
+uv run --locked python -m scripts.data.add_reviewed_pear_kiwi --base var/datasets/fruit-crowd-v11 --out var/datasets/fruit-reviewed-pear-kiwi-v11 --protect var/datasets/pear640/holdout
+uv run --locked python -m scripts.train_detector --data var/datasets/fruit-reviewed-pear-kiwi-v11/data.yaml --weights var/artifacts/models/fruit-detector.pt --out var/runs/crowd-v11 --provenance var/runs/crowd-v11-inputs.json --epochs 10 --image-size 512 --batch 8 --device mps --seed 15543 --learning-rate .00015 --close-mosaic 3 --save-period 2
+```
+
+Для сравнения в рабочей точке используйте `uv run --locked python -m scripts.compare_detector_profiles --weights var/runs/crowd-v11/weights/best.pt --out var/evaluation/crowd-v11-adaptive.json`. Порог и разрешение берутся из профиля каждого детектора.

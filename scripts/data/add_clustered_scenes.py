@@ -36,10 +36,16 @@ def board(rng):
     return Image.fromarray(colors)
 
 
-def compose(pool, rng):
+def compose(pool, rng, focus=None):
     canvas = board(rng)
-    classes = rng.sample(CLASSES, rng.choice((2, 3, 4)))
-    classes += rng.choices(classes, k=rng.randint(1, 3))
+    if focus is None:
+        classes = rng.sample(CLASSES, rng.choice((2, 3, 4)))
+        classes += rng.choices(classes, k=rng.randint(1, 3))
+    else:
+        classes = [focus] * rng.randint(3, 5)
+        classes += rng.sample([fruit for fruit in CLASSES if fruit != focus], rng.randint(1, 2))
+        rng.shuffle(classes)
+    minimum_visible = .46 if focus is None else .30
     center = (rng.randint(160, 350), rng.randint(160, 350))
     visible = []
     objects = []
@@ -57,7 +63,7 @@ def compose(pool, rng):
             mask.paste(alpha.point([0] * 128 + [255] * 128), (left, top))
             clipped = int(np.count_nonzero(mask))
             remaining = occluded_masks(visible, mask)
-            if any(np.count_nonzero(area) < row["initial_visible_px"] * 0.46
+            if any(np.count_nonzero(area) < row["initial_visible_px"] * minimum_visible
                    for row, area in zip(objects, remaining)):
                 continue
             if clipped < 0.64 * np.count_nonzero(np.asarray(alpha) >= 128):
@@ -97,6 +103,7 @@ def main():
     parser.add_argument("--source", type=Path, default=Path("var/datasets/fruits360-source"))
     parser.add_argument("--count", type=int, default=120)
     parser.add_argument("--seed", type=int, default=721)
+    parser.add_argument("--focus", choices=CLASSES, help="Require repeated instances of this fruit")
     args = parser.parse_args()
     if args.count < 1:
         parser.error("--count must be positive")
@@ -119,10 +126,15 @@ def main():
     rng = random.Random(args.seed)
     records = []
     for _ in range(args.count * 10):
-        image, boxes = compose(pool, rng)
+        image, boxes = compose(pool, rng, args.focus)
         if len({row["class"] for row in boxes}) < 2 or not any(row["fraction_visible"] < .82 for row in boxes):
             continue
-        stem = f"cluster_{len(records):05d}"
+        if args.focus and sum(row["class"] == args.focus for row in boxes) < 3:
+            continue
+        prefix = f"cluster_{args.focus}" if args.focus else "cluster"
+        stem = f"{prefix}_{len(records):05d}"
+        if (args.out / "images/train" / (stem + ".jpg")).exists():
+            raise ValueError(f"Existing training image: {stem}.jpg")
         image.save(args.out / "images/train" / (stem + ".jpg"), quality=90)
         (args.out / "labels/train" / (stem + ".txt")).write_text(labels(boxes))
         records.append({"image": stem + ".jpg", "objects": boxes})
@@ -130,7 +142,8 @@ def main():
             break
     else:
         raise ValueError(f"Only generated {len(records)} usable scenes")
-    (args.out / "cluster_sources.json").write_text(json.dumps({
+    source_name = f"cluster_{args.focus}_sources.json" if args.focus else "cluster_sources.json"
+    (args.out / source_name).write_text(json.dumps({
         "seed": args.seed, "fruits360_revision": manifest["revision"], "images": records,
     }, indent=2) + "\n")
     (args.out / "data.yaml").write_text(

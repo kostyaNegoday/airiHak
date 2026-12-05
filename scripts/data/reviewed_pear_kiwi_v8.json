@@ -1,0 +1,388 @@
+{
+  "source": "https://www.kaggle.com/datasets/kritikseth/fruit-and-vegetable-image-recognition",
+  "source_version": 8,
+  "license": "CC0: Public Domain (source dataset metadata)",
+  "imagescv_reference": "https://images.cv/dataset/pear-image-classification-dataset",
+  "review": "Manual whole-fruit boxes from the upstream train partition. Reviewed kiwi frames lack any core-class whole fruit. Cropped/halved pears are left unboxed. Only independent classifier-train representatives were eligible.",
+  "images": [
+    {
+      "file": "train/pear/Image_72.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.26087,
+            0.289773,
+            0.76087,
+            0.920455
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_65.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.059829,
+            0.017045,
+            0.957265,
+            0.971591
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_16.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.119658,
+            0.073864,
+            0.91453,
+            0.880682
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_8.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.094017,
+            0.323864,
+            0.504274,
+            0.789773
+          ]
+        },
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.504274,
+            0.431818,
+            0.974359,
+            0.852273
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_39.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.253247,
+            0.025974,
+            0.733766,
+            0.961039
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_70.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.033058,
+            0.102273,
+            0.892562,
+            0.988636
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_58.png",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.188312,
+            0.012987,
+            0.792208,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_32.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.142857,
+            0.086705,
+            0.824675,
+            0.924855
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_30.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.058442,
+            0.116505,
+            0.474026,
+            1
+          ]
+        },
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.331169,
+            0.106796,
+            0.642857,
+            0.92233
+          ]
+        },
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.441558,
+            0.058252,
+            0.74026,
+            0.747573
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_60.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.292208,
+            0.077586,
+            0.694805,
+            0.931034
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_87.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.19708,
+            0.130682,
+            0.832117,
+            0.920455
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_85.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.071429,
+            0.054545,
+            0.597403,
+            0.957576
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_13.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.207792,
+            0.038961,
+            0.837662,
+            0.987013
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_24.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.084416,
+            0.11811,
+            0.551948,
+            0.913386
+          ]
+        },
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.532468,
+            0.314961,
+            0.948052,
+            0.952756
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_22.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.30303,
+            0.238636,
+            0.734848,
+            0.840909
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_54.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.188312,
+            0.126214,
+            0.493506,
+            0.883495
+          ]
+        },
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.448052,
+            0.436893,
+            0.772727,
+            0.854369
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_31.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.084416,
+            0.042683,
+            0.844156,
+            0.969512
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_76.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.233766,
+            0.025974,
+            0.75974,
+            0.844156
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/pear/Image_11.jpg",
+      "boxes": [
+        {
+          "class_name": "pear",
+          "bbox_xyxy": [
+            0.25974,
+            0.12987,
+            0.688312,
+            0.863636
+          ]
+        }
+      ]
+    },
+    {
+      "file": "train/kiwi/Image_25.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_51.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_15.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_56.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_66.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_60.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_85.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_30.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_26.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_16.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_93.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_92.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_32.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_13.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_23.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_24.jpg",
+      "boxes": []
+    },
+    {
+      "file": "train/kiwi/Image_82.jpg",
+      "boxes": []
+    }
+  ]
+}

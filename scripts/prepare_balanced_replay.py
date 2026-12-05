@@ -46,6 +46,7 @@ def main():
     parser.add_argument('--base', type=Path, default=Path('var/datasets/fruit-domain-v9'))
     parser.add_argument('--out', type=Path, default=Path('var/datasets/fruit-balanced-v10'))
     parser.add_argument('--seed', type=int, default=1234)
+    parser.add_argument('--orchard-sources', type=int, default=12)
     args = parser.parse_args()
     if args.out.exists():
         parser.error('--out must be a new directory')
@@ -65,9 +66,9 @@ def main():
         tile, count = min(rows, key=lambda row: (row[1] > 15, rank(row[0].name)))
         candidates.append((group, tile, count))
     candidates.sort(key=lambda row: (row[2] > 15, rank(row[0])))
-    if len(candidates) < 12:
-        raise ValueError('Need at least twelve distinct orchard source frames')
-    selected = candidates[:12]
+    if not 1 <= args.orchard_sources <= len(candidates):
+        raise ValueError(f'--orchard-sources must be between 1 and {len(candidates)}')
+    selected = candidates[:args.orchard_sources]
     keep_orchard = {path.stem for _, path, _ in selected}
     args.out.mkdir(parents=True)
     inventory = []
@@ -101,7 +102,8 @@ def main():
             raise ValueError('Validation inventory changed')
     recipe = {
         'base': str(args.base.resolve()), 'seed': args.seed,
-        'selection': '12 distinct orchard source IDs; one tile per source; prefer <=15 boxes; SHA256(seed:name) ordering',
+        'selection': f'{args.orchard_sources} distinct orchard source IDs; one tile per source; '
+                     'prefer <=15 boxes; SHA256(seed:name) ordering',
         'unchanged': 'All non-orchard training files, all validation files, and source metadata copied byte-for-byte; copied source manifests describe original source collections, not replay sampling.',
         'orchard_source_groups': [
             {'group': group, 'tile': path.stem, 'pear_instances': count}
