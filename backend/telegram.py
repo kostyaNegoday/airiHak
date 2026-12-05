@@ -1,5 +1,6 @@
 import logging
 import re
+from collections import Counter
 from collections.abc import Awaitable, Callable
 from typing import Any
 
@@ -27,7 +28,8 @@ COMMANDS = [
     {"command": "help", "description": "Как отправить фото"},
 ]
 MAX_DOWNLOAD = 20_000_000
-Analyze = Callable[[bytes, str], Awaitable[tuple[dict[str, int], list[str]]]]
+AnalysisResult = tuple[dict[str, int], list[str], dict] | tuple[dict[str, int], list[str]]
+Analyze = Callable[[bytes, str], Awaitable[AnalysisResult]]
 
 
 class TelegramError(Exception):
@@ -88,6 +90,36 @@ def format_result(counts: dict[str, int], supported: list[str]) -> str:
     return "\n".join(lines)
 
 
+def format_report(report: dict) -> str:
+    names = {"apple": "Яблоки", "banana": "Бананы", "pear": "Груши", "orange": "Апельсины"}
+
+    def nutrients(row):
+        return (f"≈{row['mass_g']:.0f} г, {row['kcal']:.0f} ккал; "
+                f"Б {row['protein_g']:.1f} / Ж {row['fat_g']:.1f} / У {row['carbs_g']:.1f} г")
+
+    lines = ["Примерная съедобная масса и КБЖУ:"]
+    # One compact row per supported class, independent of the detection count.
+    rows = {row['class_name']: row for row in report.get('rows', [])}
+    for name, label in names.items():
+        row = rows.get(name)
+        if row and row.get('count', 0):
+            lines.append(f"{label}: {nutrients(row)}")
+    lines.append(f"Всего: {nutrients(report['total'])}")
+    lines.append("Масса рассчитана по типичной съедобной порции на фрукт, а не измерена по фото.")
+    statuses = Counter((item['class_name'], item.get('status', 'unknown'))
+                       for item in report.get('condition', []))
+    labels = {"green_peel": "зелёная кожура", "yellow_peel": "жёлтая кожура", "unknown": "состояние неизвестно"}
+    if statuses:
+        lines.append("Внешний вид:")
+        for name, label in names.items():
+            parts = [f"{description}: {statuses[(name, status)]}"
+                     for status, description in labels.items() if statuses[(name, status)]]
+            if parts:
+                lines.append(f"{label}: " + "; ".join(parts))
+    lines.append("Цвет кожуры не определяет зрелость или порчу. По фото нельзя подтвердить безопасность еды.")
+    return "\n".join(lines)
+
+
 async def handle_message(bot: Telegram, message: dict, analyze: Analyze, max_bytes: int) -> None:
     chat = message.get("chat", {})
     if chat.get("type") != "private":
@@ -120,7 +152,12 @@ async def handle_message(bot: Telegram, message: dict, analyze: Analyze, max_byt
         except TelegramError:
             logger.debug("Telegram processing indicator unavailable")
         data = await bot.download(file["file_id"], max_bytes)
-        counts, supported = await analyze(data, mime)
+        result = await analyze(data, mime)
+        counts, supported = result[:2]
+        report = result[2] if len(result) == 3 else None
+        text = format_result(counts, supported)
+        if report is not None:
+            text += "\n\n" + format_report(report)
     except ImageError as exc:
         await bot.call("sendMessage", chat_id=chat_id, text=str(exc))
         return
@@ -136,7 +173,7 @@ async def handle_message(bot: Telegram, message: dict, analyze: Analyze, max_byt
         reply["reply_parameters"] = {
             "message_id": message["message_id"], "allow_sending_without_reply": True,
         }
-    await bot.call("sendMessage", chat_id=chat_id, text=format_result(counts, supported), **reply)
+    await bot.call("sendMessage", chat_id=chat_id, text=text, **reply)
     logger.info("Telegram sent text counts")
 
 

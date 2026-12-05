@@ -145,6 +145,31 @@ class TelegramTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Не удалось обработать", reply)
         self.assertNotIn("не обнаружены", reply)
 
+    async def test_report_is_automatic_and_many_conditions_are_aggregated(self):
+        bot = Mock(call=AsyncMock(), download=AsyncMock(return_value=b"photo"))
+        report = {
+            "rows": [{"class_name": "banana", "count": 10000, "mass_g": 1200000,
+                      "kcal": 1068000, "protein_g": 13200, "fat_g": 3600, "carbs_g": 276000}],
+            "total": {"mass_g": 1200000, "kcal": 1068000, "protein_g": 13200,
+                      "fat_g": 3600, "carbs_g": 276000},
+            "mass_basis": "typical_edible_mass",
+            "condition": [{"class_name": "banana", "ordinal": i, "status": "green_peel"}
+                          for i in range(10000)],
+        }
+        await handle_message(bot, {"chat": {"type": "private", "id": 1},
+                                  "document": {"file_id": "a", "mime_type": "image/png"}},
+                             AsyncMock(return_value=({"apple": 0, "banana": 10000, "pear": 0, "orange": 0},
+                                                     ["apple", "banana", "pear", "orange"], report)), 100)
+        self.assertEqual(bot.call.await_count, 2)  # typing + one complete answer
+        text = bot.call.await_args.kwargs["text"]
+        self.assertIn("Бананы: 10000", text)
+        self.assertIn("Всего: ≈1200000 г, 1068000 ккал", text)
+        self.assertIn("Б 13200.0 / Ж 3600.0 / У 276000.0 г", text)
+        self.assertIn("зелёная кожура: 10000", text)
+        self.assertIn("не измерена по фото", text)
+        self.assertIn("нельзя подтвердить безопасность", text)
+        self.assertLess(len(text), 4096)
+
 
 class TelegramLifecycleTests(unittest.TestCase):
     def test_api_starts_and_stops_polling_with_detector(self):

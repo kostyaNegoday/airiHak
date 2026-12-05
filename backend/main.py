@@ -13,7 +13,7 @@ from starlette.concurrency import run_in_threadpool
 
 from backend.database import (create_draft, database_is_ready, export_scenes, get_scene,
                               list_scenes, make_engine, prune_drafts, save_scene)
-from backend.detection import analyze_image, detect_scene, read_upload
+from backend.detection import analyze_telegram_image, detect_scene, read_upload
 from backend.settings import Settings
 from ml.detector import Detector, ImageError
 
@@ -51,10 +51,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
                     async def telegram_analyze(data: bytes, mime: str):
                         async with app.state.scan_slots:
-                            _, _, counts, inference = await run_in_threadpool(
-                                analyze_image, app.state.detector, data, mime, settings.max_image_pixels,
+                            return await run_in_threadpool(
+                                analyze_telegram_image, app.state.detector, data, mime, settings.max_image_pixels,
                             )
-                            return counts, inference["supported_classes"]
 
                     tasks.start_soon(
                         poll_telegram, settings.telegram_bot_token.get_secret_value(),

@@ -7,6 +7,7 @@ from PIL import Image
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
+from backend.fruit_report import build_fruit_report
 from ml.detector import CLASSES, Detector, ImageError, decode_image
 
 
@@ -54,9 +55,16 @@ def analyze_image(detector: Detector, data: bytes, content_type: str, max_pixels
     return image, detections, counts, inference
 
 
+def analyze_telegram_image(detector: Detector, data: bytes, content_type: str, max_pixels: int
+                           ) -> tuple[dict[str, int], list[str], dict]:
+    image, detections, counts, inference = analyze_image(detector, data, content_type, max_pixels)
+    return counts, inference["supported_classes"], build_fruit_report(image, detections)
+
+
 def detect_scene(detector: Detector, media: Path, data: bytes, content_type: str,
                  max_pixels: int) -> dict:
     image, detections, counts, inference = analyze_image(detector, data, content_type, max_pixels)
+    report = build_fruit_report(image, detections)
     for detection in detections:
         detection["id"] = str(uuid4())
 
@@ -68,5 +76,6 @@ def detect_scene(detector: Detector, media: Path, data: bytes, content_type: str
         "saved_at": None, "status": "draft",
         "image": {"url": f"/media/{scene_id}.png", "width": image.width, "height": image.height},
         "detections": detections, "counts": counts, "inference": inference,
+        "fruit_report": report,
         "expected_counts": None, "comparison": None,
     }
