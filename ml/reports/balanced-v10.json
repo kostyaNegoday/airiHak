@@ -1,0 +1,321 @@
+{
+  "checkpoint_sha256": "3bd094754acfea3da64e6b6d92f3b27ba8bbe79db1995a58067c2ba90098986a",
+  "initial_weights_sha256": "eaa1205e05f1f6baa184e3d5f61adecb5600ec75d0d4a41bea91b5abfa879246",
+  "dataset": {
+    "train": {
+      "images": 805,
+      "negative_images": 110,
+      "instances": {
+        "apple": 461,
+        "banana": 420,
+        "pear": 572,
+        "orange": 425
+      },
+      "dataset_sha256": "a572aadb99faa49061b2177233b8aafeb524c38bbe9afa025cb7f0ba0baca3f7"
+    },
+    "val": {
+      "images": 140,
+      "negative_images": 16,
+      "instances": {
+        "apple": 56,
+        "banana": 64,
+        "pear": 55,
+        "orange": 66
+      },
+      "dataset_sha256": "ab60305f849763088882fa6948c9c05848c7bf818028eaa8f30b25e695f247d7"
+    }
+  },
+  "settings": {
+    "epochs": 2,
+    "image_size": 512,
+    "device": "mps",
+    "seed": 1234,
+    "batch": 8,
+    "learning_rate": 0.00015
+  },
+  "training_epochs": [
+    {
+      "epoch": 1.0,
+      "time": 139.723,
+      "train/box_loss": 0.69176,
+      "train/cls_loss": 0.80251,
+      "train/dfl_loss": 1.07834,
+      "metrics/precision(B)": 0.76225,
+      "metrics/recall(B)": 0.79988,
+      "metrics/mAP50(B)": 0.84022,
+      "metrics/mAP50-95(B)": 0.66538,
+      "val/box_loss": 0.68193,
+      "val/cls_loss": 0.90756,
+      "val/dfl_loss": 1.13376,
+      "lr/pg0": 0.000148515,
+      "lr/pg1": 0.000148515,
+      "lr/pg2": 0.00113861
+    },
+    {
+      "epoch": 2.0,
+      "time": 267.92,
+      "train/box_loss": 0.64825,
+      "train/cls_loss": 0.65482,
+      "train/dfl_loss": 1.06812,
+      "metrics/precision(B)": 0.81191,
+      "metrics/recall(B)": 0.82323,
+      "metrics/mAP50(B)": 0.86715,
+      "metrics/mAP50-95(B)": 0.70521,
+      "val/box_loss": 0.65531,
+      "val/cls_loss": 0.75747,
+      "val/dfl_loss": 1.10567,
+      "lr/pg0": 7.575e-05,
+      "lr/pg1": 7.575e-05,
+      "lr/pg2": 7.575e-05
+    }
+  ],
+  "fixed_416_field_label_confusions_matched_by_iou": {
+    "v1": {
+      "apple -> apple": 8,
+      "apple -> pear": 3,
+      "banana -> banana": 4,
+      "orange -> orange": 5,
+      "pear -> apple": 3,
+      "pear -> banana": 1,
+      "pear -> pear": 1
+    },
+    "balanced-v10": {
+      "apple -> apple": 11,
+      "apple -> pear": 2,
+      "banana -> banana": 4,
+      "orange -> orange": 7,
+      "pear -> apple": 2,
+      "pear -> pear": 2
+    }
+  },
+  "evaluation": {
+    "field": {
+      "dataset_sha256": "f4deca8492ea5d94facf4e9c5333a4d4caba62be219abf4efecf6abc22bdcc16",
+      "images": 10,
+      "map50": 0.4935522983100738,
+      "map50_95": 0.2561510989883107,
+      "macro_f1": 0.548339957914426,
+      "mae_count_total": 1.7,
+      "mae_count_per_image_class": 1.325,
+      "negative_images": 0,
+      "negative_images_with_false_positives": 0,
+      "per_class": {
+        "apple": {
+          "support": 33,
+          "tp": 11,
+          "fp": 3,
+          "fn": 22,
+          "precision": 0.7857142857142857,
+          "recall": 0.3333333333333333,
+          "f1": 0.46808510638297873,
+          "ap50": 0.3674855994916262,
+          "ap50_95": 0.17667192068349596
+        },
+        "banana": {
+          "support": 10,
+          "tp": 4,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "ap50": 0.520389565609013,
+          "ap50_95": 0.20173232141977526
+        },
+        "pear": {
+          "support": 8,
+          "tp": 2,
+          "fp": 16,
+          "fn": 6,
+          "precision": 0.1111111111111111,
+          "recall": 0.25,
+          "f1": 0.15384615384615385,
+          "ap50": 0.08633402813965609,
+          "ap50_95": 0.04539864512767067
+        },
+        "orange": {
+          "support": 7,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "ap50": 1.0,
+          "ap50_95": 0.6008015087223008
+        }
+      }
+    },
+    "kaggle": {
+      "dataset_sha256": "1408181184b1a17cf424856ece5fbc708acb6ca2a2bf62530155759d273c4f3d",
+      "images": 60,
+      "map50": 0.8762524534493542,
+      "map50_95": 0.6377210172518751,
+      "macro_f1": 0.7801461485037896,
+      "mae_count_total": 0.65,
+      "mae_count_per_image_class": 0.1625,
+      "negative_images": 0,
+      "negative_images_with_false_positives": 0,
+      "per_class": {
+        "apple": {
+          "support": 35,
+          "tp": 29,
+          "fp": 12,
+          "fn": 6,
+          "precision": 0.7073170731707317,
+          "recall": 0.8285714285714286,
+          "f1": 0.7631578947368421,
+          "ap50": 0.8423147143601557,
+          "ap50_95": 0.6948176638008482
+        },
+        "banana": {
+          "support": 40,
+          "tp": 24,
+          "fp": 6,
+          "fn": 16,
+          "precision": 0.8,
+          "recall": 0.6,
+          "f1": 0.6857142857142857,
+          "ap50": 0.8611452420638208,
+          "ap50_95": 0.5042640649931657
+        },
+        "pear": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "ap50": null,
+          "ap50_95": null
+        },
+        "orange": {
+          "support": 42,
+          "tp": 37,
+          "fp": 4,
+          "fn": 5,
+          "precision": 0.9024390243902439,
+          "recall": 0.8809523809523809,
+          "f1": 0.891566265060241,
+          "ap50": 0.9252974039240862,
+          "ap50_95": 0.714081322961612
+        }
+      }
+    },
+    "negative": {
+      "dataset_sha256": "30470a9eb5516d92afc9700ca4ad6c5213cc99d3a799105686784a9c0fc1f1e7",
+      "images": 17,
+      "map50": null,
+      "map50_95": null,
+      "macro_f1": null,
+      "mae_count_total": 0.5882352941176471,
+      "mae_count_per_image_class": 0.14705882352941177,
+      "negative_images": 17,
+      "negative_images_with_false_positives": 8,
+      "per_class": {
+        "apple": {
+          "support": 0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "ap50": null,
+          "ap50_95": null
+        },
+        "banana": {
+          "support": 0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "ap50": null,
+          "ap50_95": null
+        },
+        "pear": {
+          "support": 0,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "ap50": null,
+          "ap50_95": null
+        },
+        "orange": {
+          "support": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "ap50": null,
+          "ap50_95": null
+        }
+      }
+    },
+    "pear640": {
+      "dataset_sha256": "f3c2461ccf5ee76df7ed885d666e40a2bbdf30f9ee18f72421c68c1eba391818",
+      "images": 55,
+      "map50": 0.7717509415009725,
+      "map50_95": 0.4041417518691248,
+      "macro_f1": 0.6767441860465117,
+      "mae_count_total": 4.218181818181818,
+      "mae_count_per_image_class": 1.0545454545454545,
+      "negative_images": 0,
+      "negative_images_with_false_positives": 0,
+      "per_class": {
+        "apple": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "ap50": null,
+          "ap50_95": null
+        },
+        "banana": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "ap50": null,
+          "ap50_95": null
+        },
+        "pear": {
+          "support": 544,
+          "tp": 291,
+          "fp": 25,
+          "fn": 253,
+          "precision": 0.9208860759493671,
+          "recall": 0.5349264705882353,
+          "f1": 0.6767441860465117,
+          "ap50": 0.7717509415009725,
+          "ap50_95": 0.4041417518691248
+        },
+        "orange": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "ap50": null,
+          "ap50_95": null
+        }
+      }
+    }
+  }
+}
